@@ -179,7 +179,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 /* Ringed planet floating behind the signature */
 .about-text { position: relative; isolation: isolate; }
-.ringed-planet { display: block; position: relative; z-index: -1; width: 100%; max-width: 480px; height: auto; margin: -70px auto 0; opacity: .9; pointer-events: none;
+.ringed-planet { display: block; position: relative; z-index: -1; width: 100%; max-width: 480px; height: auto; margin: -70px auto 0; opacity: .6; pointer-events: none;
   filter: drop-shadow(0 0 30px rgba(230,200,150,.12)); animation: planetfloat 12s ease-in-out infinite; }
 @keyframes planetfloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .ringed-planet { animation: none; } }
