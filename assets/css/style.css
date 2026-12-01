@@ -203,7 +203,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* Post illustration: soft edges that fade into the page */
 .post-image { margin: 0 auto 44px; max-width: 520px; }
 .post-image img { display: block; width: 100%; height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%); }
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 46%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 56% 58% at 50% 46%, #000 50%, transparent 100%); }
 
 /* Audio player */
 .audio-card { display: flex; align-items: center; gap: 22px; max-width: 640px; margin: 0 auto 40px; padding: 18px; background: rgba(21,21,21,.7); border: 1px solid var(--line); }
