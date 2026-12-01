@@ -21,6 +21,20 @@ layout: default
     {{ content }}
   </div>
 
+  <div class="like-row">
+    <div class="like-btn"
+      data-lyket-type="like"
+      data-lyket-namespace="simply-sankofa"
+      data-lyket-id="{{ page.id | slugify }}"
+      data-lyket-template="twitter"
+      data-lyket-color-primary="#c9a227"
+      data-lyket-color-background="#151515"
+      data-lyket-color-text="#d9d6cf"
+      data-lyket-color-icon="#c9a227"
+      data-lyket-color-highlight="#e2c56b"></div>
+  </div>
+  <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
+
   <nav class="post-nav">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}

@@ -3,6 +3,8 @@ tagline: "Big Black Sugar’s Digital Juke Joint"
 description: Journal, poetry, spoken word, music, and academic work by Tariq.
 author: Tariq
 email: altariq1906@gmail.com
+# Lyket public key (meant to be public) for like buttons
+lyket_key: pt_27efb55ee006bcb63ed93e9b698018
 url: "https://saint-sankofa.github.io"
 baseurl: ""
 
