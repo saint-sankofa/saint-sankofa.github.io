@@ -1,0 +1,22 @@
+<aside class="entries" aria-label="Entries">
+  <h2 class="entries-title">ENTRIES</h2>
+  {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+  {% for m in months %}
+  <details class="entries-month" {% if forloop.first %}open{% endif %}>
+    <summary>{{ m.name }} <span class="count">{{ m.items.size }}</span></summary>
+    <ul>
+      {% for p in m.items %}
+      <li{% if p.url == page.url %} class="current"{% endif %}>
+        <a href="{{ p.url | relative_url }}">
+          <span class="e-date">{{ p.date | date: '%b %-d' }}</span>
+          <span class="e-title">{{ p.title }}</span>
+          <span class="e-type">{% include type-label.html post=p %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <p class="muted">No entries yet.</p>
+  {% endfor %}
+</aside>

@@ -28,9 +28,12 @@
     </div>
   </header>
 
-  <main class="wrap">
-    {{ content }}
-  </main>
+  <div class="wrap layout">
+    <main class="content">
+      {{ content }}
+    </main>
+    {% include entries.html %}
+  </div>
 
   <footer class="site-footer">
     <div class="wrap">
