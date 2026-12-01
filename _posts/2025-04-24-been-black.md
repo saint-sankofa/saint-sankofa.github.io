@@ -1,6 +1,6 @@
 ---
 layout: post
 title: "BEEN BLACK"
-categories: [poetry]
+categories: [spoken-word]
 youtube: TMM2kJLDlmc
 ---

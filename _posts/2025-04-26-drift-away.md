@@ -1,6 +1,6 @@
 ---
 layout: post
 title: "DRIFT AWAY"
-categories: [poetry]
+categories: [spoken-word]
 youtube: _waYMqkTC5I
 ---

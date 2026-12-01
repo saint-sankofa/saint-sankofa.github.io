@@ -15,7 +15,7 @@ layout: default
     {% include youtube.html id=page.youtube title=page.title %}
   {% endif %}
 
-  <div class="post-body {% if page.categories contains 'poetry' %}poem{% endif %}">
+  <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}">
     {{ content }}
   </div>
 

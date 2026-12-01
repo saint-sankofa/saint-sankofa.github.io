@@ -7,6 +7,10 @@
   label: Poetry
   url: /poetry/
   empty: The first poems are coming soon.
+- key: spoken-word
+  label: Spoken Word
+  url: /spoken-word/
+  empty: Spoken-word pieces are coming soon.
 - key: music
   label: Music
   url: /music/
