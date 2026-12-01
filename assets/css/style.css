@@ -10,7 +10,7 @@
   --white-dim: #d9d6cf;
   --muted: #9a958a;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --typewriter: "Cutive", "Courier New", serif;
+  --typewriter: "American Typewriter Condensed Light", "AmericanTypewriter-CondensedLight", "American Typewriter", "Cutive Mono", "Courier New", monospace;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -117,7 +117,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; }
 .video-card { color: var(--white); }
-.video-card h3 { font-family: var(--typewriter); font-weight: 400; font-size: 17px; line-height: 1.35; margin: 12px 0 4px; }
+.video-card h3 { font-family: var(--typewriter); font-size: 17px; line-height: 1.35; margin: 12px 0 4px; }
 .video-card:hover h3 { color: var(--gold); }
 .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: var(--black-2); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(25%); transition: filter .2s, transform .3s; }
@@ -132,6 +132,9 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-grid--vertical .video-card h3 { font-size: 15px; }
 .video-link { text-align: right; font-family: var(--typewriter); font-size: 14px; margin: 0 0 40px; }
 
+/* Typewriter text: light and narrow */
+.welcome, .iam, .creed, .post-body.journal, .post-body.caption, .video-card h3, .video-link { font-weight: 300; font-stretch: condensed; }
+
 /* About Me (home) */
 .about-me { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding-bottom: 48px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
 .about-photo img { display: block; width: auto; height: auto; max-width: 3in; max-height: 4in; }
@@ -142,8 +145,8 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 .welcome { font-family: var(--typewriter); font-size: 19px; line-height: 1.55; color: var(--white); margin: 0 0 18px; }
 .iam { font-family: var(--typewriter); font-size: 16px; line-height: 1.75; color: var(--white-dim); margin: 0 0 18px; }
-.iam-label { font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--gold); margin-right: 6px; }
-.creed { font-family: var(--typewriter); font-weight: 400; font-size: 22px; color: var(--white); margin: 0; }
+.iam-label { font-size: 13px; letter-spacing: .16em; color: var(--gold); margin-right: 6px; }
+.creed { font-family: var(--typewriter); font-size: 22px; color: var(--white); margin: 0; }
 
 /* Contact / Support (home) */
 .contact { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
