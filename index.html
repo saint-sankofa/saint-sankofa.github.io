@@ -37,7 +37,7 @@ title: Home
 <section class="follow">
   <h2 class="section-title">Follow</h2>
   <p class="follow-text">Get an email whenever something new goes up.</p>
-  <form class="follow-form" action="https://api.follow.it/subscribe?pub={{ site.followit_pub }}" method="post" target="_blank" referrerpolicy="unsafe-url">
+  <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
     <label class="visually-hidden" for="follow-email">Email address</label>
     <input id="follow-email" type="email" name="email" placeholder="Your email address" required>
     <button class="btn" type="submit">Follow</button>
