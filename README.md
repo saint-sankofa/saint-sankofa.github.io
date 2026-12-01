@@ -1,6 +1,6 @@
 # SIMPLY SANKOFA
 
-Live at https://saint-sankofa.github.io — built with Jekyll on GitHub Pages.
+Live at https://simplysankofa.com (also https://saint-sankofa.github.io) — built with Jekyll on GitHub Pages.
 
 Sections (set in `_data/sections.yml`): Journal (`journal`), Poetry (`poetry`), Spoken Word (`spoken-word`), Music (`music`), My Social Media (`social`), Academic (`academic`).
 
