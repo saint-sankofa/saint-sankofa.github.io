@@ -103,6 +103,14 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-card:hover .play { border-color: var(--teal); color: var(--teal); }
 .play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(11,11,11,.75); border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-size: 18px; padding-left: 3px; }
 
+/* About Me (home) */
+.about-me { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 40px; align-items: center; padding-bottom: 48px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
+.about-photo img { display: block; width: 100%; height: auto; }
+.about-text { font-size: 18px; }
+.about-text .section-title { position: relative; padding-bottom: 12px; }
+.about-text .section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 2px; background: var(--gold); }
+.about-text .placeholder { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 14px; text-align: center; }
 .site-footer p { margin: 4px 0; }
@@ -110,6 +118,9 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 @media (max-width: 600px) {
   .header-inner { justify-content: center; }
   .nav { justify-content: center; }
+  .about-me { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .about-photo { max-width: 260px; margin: 0 auto; }
+  .about-text .section-title::after { left: 50%; transform: translateX(-50%); }
   .post-list a { grid-template-columns: 1fr; gap: 2px; }
   .post-body.poem { font-size: 20px; }
 }
