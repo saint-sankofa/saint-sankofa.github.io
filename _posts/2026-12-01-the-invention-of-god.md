@@ -91,7 +91,7 @@ and called our curses a way to save
 but GOD
 is hijab and holy land
 crucifixion cross and buddhist chant
-african magic and carribean dance
+african magic and caribbean dance
 torah scroll and transcendental trance
 
 GOD is an eagle and a bull
@@ -150,7 +150,7 @@ GOD’s hands are stained with holocaust blood
 and tastes like middle passage sea salt
 because they held the torch and the oar
 
-GOD hands wielded the whip and the weapon
+GOD’s hands wielded the whip and the weapon
 they feed the wealthy and starve the poor
 
 GOD is a burning cross
