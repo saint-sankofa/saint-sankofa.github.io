@@ -1,0 +1,18 @@
+# The site's sections: nav order, category key, label, page URL
+- key: journal
+  label: Journal
+  url: /journal/
+  empty: Journal entries are on the way.
+- key: poetry
+  label: Poetry
+  url: /poetry/
+  empty: The first poems are coming soon.
+- key: music
+  label: Music
+  url: /music/
+  empty: Music is coming soon.
+- key: reflections
+  label: Academic Reflections
+  short: Reflection
+  url: /reflections/
+  empty: Academic reflections are on the way.

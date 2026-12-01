@@ -1,0 +1,26 @@
+{% assign sec = site.data.sections | where: "key", include.key | first %}
+<header class="page-header">
+  <h1>{{ sec.label }}</h1>
+</header>
+{% assign items = site.categories[sec.key] %}
+{% if items and items.size > 0 %}
+  {% assign vids = items | where_exp: "p", "p.youtube" %}
+  {% if include.grid and vids.size == items.size %}
+  <div class="video-grid">
+    {% for v in items %}
+    <a class="video-card" href="{{ v.url | relative_url }}">
+      <div class="thumb">
+        <img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true">▶</span>
+      </div>
+      <h3>{{ v.title }}</h3>
+      <p class="pl-date">{{ v.date | date: '%b %-d, %Y' }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+    {% include post-list.html posts=items %}
+  {% endif %}
+{% else %}
+  <p class="empty">{{ sec.empty }}</p>
+{% endif %}

@@ -1,0 +1,5 @@
+{%- assign tl = "Post" -%}
+{%- for s in site.data.sections -%}
+  {%- if include.post.categories contains s.key -%}{%- assign tl = s.short | default: s.label -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{{- tl -}}

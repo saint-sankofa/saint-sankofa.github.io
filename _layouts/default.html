@@ -20,8 +20,9 @@
       <nav class="nav">
         {% assign path = page.url %}
         <a href="{{ '/' | relative_url }}" {% if path == '/' %}class="active"{% endif %}>Home</a>
-        <a href="{{ '/poems/' | relative_url }}" {% if path == '/poems/' %}class="active"{% endif %}>Poems</a>
-        <a href="{{ '/videos/' | relative_url }}" {% if path == '/videos/' %}class="active"{% endif %}>Videos</a>
+        {% for s in site.data.sections %}
+        <a href="{{ s.url | relative_url }}" {% if path == s.url %}class="active"{% endif %}>{{ s.label }}</a>
+        {% endfor %}
         <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
       </nav>
     </div>

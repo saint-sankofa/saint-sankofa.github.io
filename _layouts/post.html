@@ -4,7 +4,7 @@ layout: default
 <article class="post">
   <header class="post-header">
     <p class="kicker">
-      {% if page.youtube %}Video{% elsif page.categories contains 'poems' %}Poem{% else %}Note{% endif %}
+      {% include type-label.html post=page %}
       &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
     </p>
     <h1>{{ page.title }}</h1>
@@ -15,7 +15,7 @@ layout: default
     {% include youtube.html id=page.youtube title=page.title %}
   {% endif %}
 
-  <div class="post-body {% if page.categories contains 'poems' %}poem{% endif %}">
+  <div class="post-body {% if page.categories contains 'poetry' %}poem{% endif %}">
     {{ content }}
   </div>
 
