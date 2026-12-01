@@ -17,7 +17,6 @@ timezone: America/New_York
 
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
 
 exclude:
   - README.md
