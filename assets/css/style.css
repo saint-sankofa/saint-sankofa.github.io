@@ -144,14 +144,14 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 /* Home: portrait cycles through the aliens */
 .morph { position: relative; width: 3in; max-width: 100%; aspect-ratio: 900 / 1189; }
-.morph img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; opacity: 0; animation: morph 28s infinite; }
+.morph img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; opacity: 0; animation: morph 14s infinite; }
 .morph img:nth-child(1) { animation-delay: 0s; }
-.morph img:nth-child(2) { animation-delay: 4s; }
-.morph img:nth-child(3) { animation-delay: 8s; }
-.morph img:nth-child(4) { animation-delay: 12s; }
-.morph img:nth-child(5) { animation-delay: 16s; }
-.morph img:nth-child(6) { animation-delay: 20s; }
-.morph img:nth-child(7) { animation-delay: 24s; }
+.morph img:nth-child(2) { animation-delay: 2s; }
+.morph img:nth-child(3) { animation-delay: 4s; }
+.morph img:nth-child(4) { animation-delay: 6s; }
+.morph img:nth-child(5) { animation-delay: 8s; }
+.morph img:nth-child(6) { animation-delay: 10s; }
+.morph img:nth-child(7) { animation-delay: 12s; }
 @keyframes morph { 0% { opacity: 0; } 4% { opacity: 1; } 14.3% { opacity: 1; } 18.3% { opacity: 0; } 100% { opacity: 0; } }
 .morph img:nth-child(1) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .morph img { animation: none; } .morph img:not(:first-child) { display: none; } }
