@@ -134,6 +134,9 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-grid--vertical .video-card h3 { font-size: 15px; }
 .video-link { text-align: right; font-family: var(--typewriter); font-size: 14px; margin: 0 0 40px; }
 
+/* Handwritten bio image */
+.bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
+
 /* Typewriter text: light and narrow */
 .welcome, .iam, .creed, .post-body.journal, .post-body.caption, .video-card h3, .video-link { font-weight: 300; font-stretch: condensed; }
 
