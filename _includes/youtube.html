@@ -1,4 +1,4 @@
-<div class="video-frame">
+<div class="video-frame{% if include.vertical %} video-frame--vertical{% endif %}">
   <iframe
     src="https://www.youtube-nocookie.com/embed/{{ include.id }}"
     title="{{ include.title | escape }}"

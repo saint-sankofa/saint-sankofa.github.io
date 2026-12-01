@@ -122,6 +122,11 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-card:hover .play { border-color: var(--teal); color: var(--teal); }
 .play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(11,11,11,.75); border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-size: 18px; padding-left: 3px; }
 
+.video-frame--vertical { aspect-ratio: 9 / 16; max-width: 360px; margin-left: auto; margin-right: auto; }
+.video-frame--vertical + .video-link { max-width: 360px; margin-left: auto; margin-right: auto; }
+.video-grid--vertical { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.video-grid--vertical .thumb { aspect-ratio: 9 / 16; }
+.video-grid--vertical .video-card h3 { font-size: 18px; }
 .video-link { text-align: right; font-size: 14px; margin: 0 0 40px; }
 
 /* About Me (home) */

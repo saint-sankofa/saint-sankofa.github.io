@@ -6,7 +6,7 @@
 {% if items and items.size > 0 %}
   {% assign vids = items | where_exp: "p", "p.youtube" %}
   {% if include.grid and vids.size == items.size %}
-  <div class="video-grid">
+  <div class="video-grid{% if sec.vertical %} video-grid--vertical{% endif %}">
     {% for v in items %}
     <a class="video-card" href="{{ v.url | relative_url }}">
       <div class="thumb">

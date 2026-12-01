@@ -19,3 +19,8 @@
   label: Academic
   url: /academic/
   empty: Academic work is on the way.
+- key: social
+  label: My Social Media
+  url: /social/
+  vertical: true
+  empty: Reels and videos are coming soon.

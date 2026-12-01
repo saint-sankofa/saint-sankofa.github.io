@@ -12,7 +12,9 @@ layout: default
   </header>
 
   {% if page.youtube %}
-    {% include youtube.html id=page.youtube title=page.title %}
+    {% assign vert = page.vertical %}
+    {% if vert == nil and page.categories contains 'social' %}{% assign vert = true %}{% endif %}
+    {% include youtube.html id=page.youtube title=page.title vertical=vert %}
   {% endif %}
 
   <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}">
