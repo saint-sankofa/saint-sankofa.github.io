@@ -11,8 +11,7 @@
   label: Music
   url: /music/
   empty: Music is coming soon.
-- key: reflections
-  label: Academic Reflections
-  short: Reflection
-  url: /reflections/
-  empty: Academic reflections are on the way.
+- key: academic
+  label: Academic
+  url: /academic/
+  empty: Academic work is on the way.
