@@ -169,7 +169,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 /* Northern-lights banner over the name */
 .aurora-banner { grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate; border-radius: 4px; padding: 34px 24px; text-align: center; background: #070a0c; border: 1px solid rgba(43,179,168,.25); }
-.aurora-banner h2 { position: relative; z-index: 2; margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.6vw, 46px); letter-spacing: .04em; color: var(--white); text-shadow: 0 0 14px rgba(0,0,0,.7); }
+.aurora-banner h2 { position: relative; z-index: 2; margin: 0; font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 200; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 46px); letter-spacing: .22em; line-height: 1.2; color: var(--white); text-shadow: 0 0 14px rgba(0,0,0,.7); }
 .aurora { position: absolute; z-index: 1; inset: -60% -20%; filter: blur(30px) saturate(1.4); opacity: 1; mix-blend-mode: screen; }
 .aurora.a1 { background: radial-gradient(40% 30% at 30% 60%, rgba(60,240,170,1), transparent 70%); animation: auroraA 14s ease-in-out infinite alternate; }
 .aurora.a2 { background: radial-gradient(35% 28% at 65% 45%, rgba(40,200,230,.95), transparent 70%); animation: auroraB 18s ease-in-out infinite alternate; }
