@@ -68,10 +68,16 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 /* Hero */
 .hero { position: relative; isolation: isolate; text-align: center; padding: 48px 0 64px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
-.sankofa-heart { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(380px, 80vw); height: auto; transform: translate(-50%, -54%); color: var(--teal); opacity: .45;
-  filter: drop-shadow(0 0 6px rgba(95,214,203,.9)) drop-shadow(0 0 22px rgba(43,179,168,.7)) drop-shadow(0 0 60px rgba(43,179,168,.45));
-  animation: heartglow 6s ease-in-out infinite; pointer-events: none; }
-@keyframes heartglow { 0%,100% { opacity: .38; } 50% { opacity: .58; } }
+.sankofa-heart { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(380px, 80vw); height: auto; transform: translate(-50%, -54%); opacity: .8; pointer-events: none;
+  filter: drop-shadow(0 0 2px #7ff5ea) drop-shadow(0 0 8px #2bb3a8) drop-shadow(0 0 20px #2bb3a8) drop-shadow(0 0 48px rgba(43,179,168,.75));
+  animation: neonflicker 7s infinite; }
+.sankofa-heart .neon-tube { stroke: #2bd4c6; stroke-width: 7; }
+.sankofa-heart .neon-core { stroke: #e9fffd; stroke-width: 2.4; }
+@keyframes neonflicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: .8; }
+  20%, 24%, 55% { opacity: .35; }
+}
+.hero h1, .hero .tagline, .hero .kicker { text-shadow: 0 0 18px rgba(11,11,11,.9), 0 0 4px rgba(11,11,11,.9); }
 @media (prefers-reduced-motion: reduce) { .sankofa-heart { animation: none; } }
 .hero h1 { font-size: clamp(44px, 9vw, 84px); letter-spacing: .06em; margin: 0 0 16px; }
 .tagline { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--white-dim); margin: 0 0 32px; }
