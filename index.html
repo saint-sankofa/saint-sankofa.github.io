@@ -3,9 +3,11 @@ layout: default
 title: Home
 ---
 <section class="hero">
-  {% include sankofa-heart.svg %}
   <p class="kicker">Journal &middot; Poetry &middot; Spoken Word &middot; Music &middot; Academic</p>
-  <h1>SIMPLY <span class="gold">SANKOFA</span></h1>
+  <div class="title-wrap">
+    {% include sankofa-heart.svg %}
+    <h1>SIMPLY <span class="gold">SANKOFA</span></h1>
+  </div>
   <p class="tagline">{{ site.tagline }}</p>
   <div class="hero-links">
     <a class="btn" href="{{ '/poetry/' | relative_url }}">Read the poetry</a>
