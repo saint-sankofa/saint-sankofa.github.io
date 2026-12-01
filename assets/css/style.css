@@ -167,17 +167,22 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* Handwritten bio image */
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
-/* Northern-lights banner over the name */
-.aurora-banner { grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate; border-radius: 4px; padding: 34px 24px; text-align: center; background: #070a0c; border: 1px solid rgba(43,179,168,.25); }
-.aurora-banner h2 { position: relative; z-index: 2; margin: 0; font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 200; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 46px); letter-spacing: .22em; text-indent: .22em; line-height: 1.2; color: var(--white); text-shadow: 0 0 14px rgba(0,0,0,.7); }
-.aurora { position: absolute; z-index: 1; inset: -60% -20%; filter: blur(30px) saturate(1.4); opacity: 1; mix-blend-mode: screen; }
-.aurora.a1 { background: radial-gradient(40% 30% at 30% 60%, rgba(60,240,170,1), transparent 70%); animation: auroraA 14s ease-in-out infinite alternate; }
-.aurora.a2 { background: radial-gradient(35% 28% at 65% 45%, rgba(40,200,230,.95), transparent 70%); animation: auroraB 18s ease-in-out infinite alternate; }
-.aurora.a3 { background: radial-gradient(30% 25% at 50% 70%, rgba(170,100,255,.85), transparent 70%); animation: auroraC 22s ease-in-out infinite alternate; }
-@keyframes auroraA { 0% { transform: translateX(-12%) skewX(-12deg); } 100% { transform: translateX(14%) skewX(10deg); } }
-@keyframes auroraB { 0% { transform: translateX(12%) translateY(6%) skewX(8deg); } 100% { transform: translateX(-14%) translateY(-6%) skewX(-10deg); } }
-@keyframes auroraC { 0% { transform: translateX(-6%) translateY(-8%) scale(1); } 100% { transform: translateX(10%) translateY(6%) scale(1.15); } }
-@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+/* Northern lights dripping from the dividing line, name beneath */
+.aurora-banner { grid-column: 1 / -1; position: relative; isolation: isolate; margin-top: -49px; padding: 96px 24px 30px; text-align: center; background: none; border: 0; }
+.aurora-banner::before { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(60,240,190,.9), rgba(120,200,255,.9), rgba(170,110,255,.8), transparent); box-shadow: 0 0 12px 1px rgba(60,240,190,.6); animation: auroraLine 6s ease-in-out infinite; }
+.aurora-banner h2 { position: relative; z-index: 2; margin: 0; font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 200; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 46px); letter-spacing: .22em; text-indent: .22em; line-height: 1.2; color: var(--white); text-shadow: 0 0 18px rgba(0,0,0,.85); }
+.aurora { position: absolute; z-index: -1; left: 0; right: 0; top: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.55) 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.55) 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; }
+.aurora.a1 { height: 190px; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(60,240,170,.55) 22px, transparent 34px, transparent 52px); background-size: 400px 100%; animation: drift1 16s linear infinite, glow1 7s ease-in-out infinite; }
+.aurora.a2 { height: 140px; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(40,200,235,.5) 30px, transparent 44px, transparent 70px); background-size: 520px 100%; animation: drift2 22s linear infinite, glow2 9s ease-in-out infinite; }
+.aurora.a3 { height: 110px; background: repeating-linear-gradient(90deg, transparent 0 30px, rgba(170,110,255,.45) 40px, transparent 56px, transparent 90px); background-size: 640px 100%; animation: drift1 28s linear infinite reverse, glow1 11s ease-in-out infinite; }
+@keyframes drift1 { from { background-position: 0 0; } to { background-position: 400px 0; } }
+@keyframes drift2 { from { background-position: 0 0; } to { background-position: -520px 0; } }
+@keyframes glow1 { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes glow2 { 0%,100% { opacity: .9; } 50% { opacity: .45; } }
+@keyframes auroraLine { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .aurora, .aurora-banner::before { animation: none; } }
 
 /* Signature under bio */
 .bio-block { max-width: 560px; }
