@@ -1,6 +1,6 @@
 {% assign sec = site.data.sections | where: "key", include.key | first %}
 <header class="page-header">
-  <h1>{{ sec.label }}</h1>
+  <h1>{% if sec.alien %}<img class="emblem" src="{{ sec.alien | relative_url }}" alt="" width="56" height="56">{% endif %}{{ sec.label }}</h1>
 </header>
 {% assign items = site.categories[sec.key] %}
 {% if items and items.size > 0 %}

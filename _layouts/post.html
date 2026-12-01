@@ -3,6 +3,8 @@ layout: default
 ---
 <article class="post">
   <header class="post-header">
+    {% assign psec = site.data.sections | where: "key", page.categories.first | first %}
+    {% if psec.alien %}<img class="emblem emblem--post" src="{{ psec.alien | relative_url }}" alt="" width="64" height="64">{% endif %}
     <p class="kicker">
       {% include type-label.html post=page %}
       &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>

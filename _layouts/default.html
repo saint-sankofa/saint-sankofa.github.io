@@ -29,6 +29,10 @@
     </div>
   </header>
 
+  {%- assign wkey = page.section -%}
+  {%- if page.categories and page.categories.size > 0 -%}{%- assign wkey = page.categories | first -%}{%- endif -%}
+  {%- if wkey -%}{%- assign wsec = site.data.sections | where: "key", wkey | first -%}{%- endif -%}
+  {% if wsec.alien %}<div class="watermark" aria-hidden="true" style="background-image: url('{{ wsec.alien | relative_url }}')"></div>{% endif %}
   <div class="wrap layout">
     <main class="content">
       {{ content }}

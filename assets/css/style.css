@@ -134,6 +134,29 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .video-grid--vertical .video-card h3 { font-size: 15px; }
 .video-link { text-align: right; font-family: var(--typewriter); font-size: 14px; margin: 0 0 40px; }
 
+/* Section aliens: emblems */
+.emblem { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; vertical-align: middle; margin-right: 14px; border: 1px solid var(--gold); background: var(--black); }
+.emblem--post { display: block; width: 64px; height: 64px; margin: 0 auto 14px; }
+
+/* Section aliens: faint watermark */
+.watermark { position: fixed; z-index: -1; right: -6vw; top: 12vh; width: min(52vw, 720px); aspect-ratio: 1; background: center / contain no-repeat; opacity: .08; pointer-events: none; }
+@media (max-width: 900px) { .watermark { width: 90vw; right: -30vw; opacity: .06; } }
+
+/* Home: portrait cycles through the aliens */
+.morph { position: relative; width: 3in; max-width: 100%; aspect-ratio: 900 / 1189; }
+.morph img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; opacity: 0; animation: morph 28s infinite; }
+.morph img:nth-child(1) { animation-delay: 0s; }
+.morph img:nth-child(2) { animation-delay: 4s; }
+.morph img:nth-child(3) { animation-delay: 8s; }
+.morph img:nth-child(4) { animation-delay: 12s; }
+.morph img:nth-child(5) { animation-delay: 16s; }
+.morph img:nth-child(6) { animation-delay: 20s; }
+.morph img:nth-child(7) { animation-delay: 24s; }
+@keyframes morph { 0% { opacity: 0; } 4% { opacity: 1; } 14.3% { opacity: 1; } 18.3% { opacity: 0; } 100% { opacity: 0; } }
+.morph img:nth-child(1) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .morph img { animation: none; } .morph img:not(:first-child) { display: none; } }
+@media (max-width: 600px) { .morph { width: 2.25in; } }
+
 /* Handwritten bio image */
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
