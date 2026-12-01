@@ -3,6 +3,8 @@ layout: post
 title: "THE INVENTION OF GOD"
 date: 2026-12-01 16:56:00 -0500
 categories: [poetry]
+image: /assets/img/poems/the-invention-of-god.webp
+image_alt: "Tariq, half human and half alien, in white robes among sunlit clouds, hands open"
 ---
 GOD
 is a boundless institution
