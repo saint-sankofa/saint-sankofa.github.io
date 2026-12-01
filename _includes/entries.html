@@ -1,6 +1,16 @@
+{%- assign skey = page.section -%}
+{%- if page.categories and page.categories.size > 0 -%}{%- assign skey = page.categories | first -%}{%- endif -%}
+{%- if skey -%}
+  {%- assign entry_posts = site.categories[skey] -%}
+  {%- assign sec = site.data.sections | where: "key", skey | first -%}
+{%- else -%}
+  {%- assign entry_posts = site.posts -%}
+{%- endif -%}
 <aside class="entries" aria-label="Entries">
   <h2 class="entries-title">ENTRIES</h2>
-  {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+  {% if sec %}<p class="entries-sub">{{ sec.label }}</p>{% endif %}
+  {% if entry_posts and entry_posts.size > 0 %}
+  {% assign months = entry_posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
   {% for m in months %}
   <details class="entries-month" {% if forloop.first %}open{% endif %}>
     <summary>{{ m.name }} <span class="count">{{ m.items.size }}</span></summary>
@@ -10,13 +20,14 @@
         <a href="{{ p.url | relative_url }}">
           <span class="e-date">{{ p.date | date: '%b %-d' }}</span>
           <span class="e-title">{{ p.title }}</span>
-          <span class="e-type">{% include type-label.html post=p %}</span>
+          {% unless sec %}<span class="e-type">{% include type-label.html post=p %}</span>{% endunless %}
         </a>
       </li>
       {% endfor %}
     </ul>
   </details>
-  {% else %}
-  <p class="muted">No entries yet.</p>
   {% endfor %}
+  {% else %}
+  <p class="entries-empty">No entries yet.</p>
+  {% endif %}
 </aside>
