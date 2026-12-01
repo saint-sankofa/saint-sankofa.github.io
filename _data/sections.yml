@@ -1,31 +1,31 @@
 # The site's sections: nav order, category key, label, page URL
 - key: journal
-  alien: /assets/img/aliens/journal.jpg
+  alien: /assets/img/aliens/journal.webp
   label: Journal
   url: /journal/
   empty: Journal entries are on the way.
 - key: poetry
-  alien: /assets/img/aliens/poetry.jpg
+  alien: /assets/img/aliens/poetry.webp
   label: Poetry
   url: /poetry/
   empty: The first poems are coming soon.
 - key: spoken-word
-  alien: /assets/img/aliens/spoken-word.jpg
+  alien: /assets/img/aliens/spoken-word.webp
   label: Spoken Word
   url: /spoken-word/
   empty: Spoken-word pieces are coming soon.
 - key: music
-  alien: /assets/img/aliens/music.jpg
+  alien: /assets/img/aliens/music.webp
   label: Music
   url: /music/
   empty: Music is coming soon.
 - key: academic
-  alien: /assets/img/aliens/academic.jpg
+  alien: /assets/img/aliens/academic.webp
   label: Academic
   url: /academic/
   empty: Academic work is on the way.
 - key: social
-  alien: /assets/img/aliens/social.jpg
+  alien: /assets/img/aliens/social.webp
   label: My Social Media
   url: /social/
   vertical: true
