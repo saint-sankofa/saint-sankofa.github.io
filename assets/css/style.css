@@ -190,6 +190,21 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 @keyframes auroraLine { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .aurora, .aurora-banner::before { animation: none; } }
 
+/* Glowing planet rising below the signature */
+.planet-zone { position: relative; height: 150px; margin-top: 10px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+.planet { position: absolute; left: 58%; top: 44px; width: 300px; height: 300px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 30%, rgba(90,25,8,.55) 0 9%, transparent 10%),
+    radial-gradient(circle at 30% 48%, rgba(110,35,10,.45) 0 6%, transparent 7%),
+    radial-gradient(ellipse 30% 8% at 45% 22%, rgba(80,20,5,.45), transparent 70%),
+    radial-gradient(circle at 38% 30%, #f6b07a 0%, #d9612a 30%, #a63a12 55%, #5a1806 80%, #1e0702 100%);
+  box-shadow: inset -40px -30px 70px rgba(0,0,0,.65), 0 0 30px rgba(255,130,70,.55), 0 0 90px rgba(255,100,50,.35), 0 0 160px rgba(255,90,40,.18);
+  animation: planetglow 8s ease-in-out infinite; }
+@keyframes planetglow { 0%,100% { box-shadow: inset -40px -30px 70px rgba(0,0,0,.65), 0 0 30px rgba(255,130,70,.45), 0 0 90px rgba(255,100,50,.28), 0 0 160px rgba(255,90,40,.14); } 50% { box-shadow: inset -40px -30px 70px rgba(0,0,0,.65), 0 0 40px rgba(255,140,80,.7), 0 0 120px rgba(255,110,60,.45), 0 0 200px rgba(255,90,40,.25); } }
+@media (prefers-reduced-motion: reduce) { .planet { animation: none; } }
+@media (max-width: 600px) { .planet { left: 40%; width: 240px; height: 240px; } }
+
 /* Signature under bio */
 .bio-block { max-width: 560px; }
 .signature { display: block; width: 100%; max-width: 420px; height: auto; margin: 22px auto 0; }
