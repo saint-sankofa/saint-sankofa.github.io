@@ -10,6 +10,7 @@
   --white-dim: #d9d6cf;
   --muted: #9a958a;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --typewriter: "American Typewriter", "Courier Prime", "Courier New", monospace;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -137,10 +138,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .about-text .section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 2px; background: var(--gold); }
 .about-text .placeholder { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); }
 
-.welcome { font-family: var(--serif); font-size: 22px; line-height: 1.45; color: var(--white); margin: 0 0 18px; }
-.iam { font-size: 17px; line-height: 1.75; color: var(--white-dim); margin: 0 0 18px; }
-.iam-label { font-size: 12px; font-weight: 600; letter-spacing: .24em; color: var(--gold); margin-right: 6px; }
-.creed { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--white); margin: 0; }
+.welcome { font-family: var(--typewriter); font-size: 19px; line-height: 1.55; color: var(--white); margin: 0 0 18px; }
+.iam { font-family: var(--typewriter); font-size: 16px; line-height: 1.75; color: var(--white-dim); margin: 0 0 18px; }
+.iam-label { font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--gold); margin-right: 6px; }
+.creed { font-family: var(--typewriter); font-weight: 700; font-size: 22px; color: var(--white); margin: 0; }
 
 /* Contact / Support (home) */
 .contact { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
