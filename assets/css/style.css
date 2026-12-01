@@ -167,6 +167,12 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* Handwritten bio image */
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
+/* Twinkling stars (home) */
+.stars { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+.stars span { position: absolute; border-radius: 50%; opacity: .15; box-shadow: 0 0 4px currentColor; animation: twinkle ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .12; transform: scale(.8); } 50% { opacity: .9; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .stars span { animation: none; opacity: .5; } }
+
 /* Northern lights dripping from the dividing line, name beneath */
 .aurora-banner { grid-column: 1 / -1; position: relative; isolation: isolate; margin-top: -49px; padding: 96px 24px 30px; text-align: center; background: none; border: 0; }
 .aurora-banner::before { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(60,240,190,.9), rgba(120,200,255,.9), rgba(170,110,255,.8), transparent); box-shadow: 0 0 12px 1px rgba(60,240,190,.6); animation: auroraLine 6s ease-in-out infinite; }
