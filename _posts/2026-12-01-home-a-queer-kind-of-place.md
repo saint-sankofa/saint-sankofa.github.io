@@ -6,38 +6,38 @@ categories: [poetry]
 image: /assets/img/poems/home-a-queer-kind-of-place.webp
 image_alt: "Tariq, half human and half alien, standing against a galaxy with glowing windows opening across his body"
 ---
-Home is where the horror is
+home is where the horror is
 
-Where what we see and hear said
-Frighten us out of the idea of ourself
-Into confrontation of all the things
-We were told could kill us
+where what we see and hear said
+frighten us out of the idea of ourself
+into confrontation of all the things
+we were told could kill us
 
-Home is where we learn to live in them
+home is where we learn to live in them
 
-Home is a queer place
-Where blending in
-Creates the right conditions
-For still water to turn
+home is a queer place
+where blending in
+creates the right conditions
+for still water to turn
 
-Home is movement
+home is movement
 age
-And oxidation
+and oxidation
 
-Home is a body you don’t judge
-And feelings you don’t regret
+home is a body you don’t judge
+and feelings you don’t regret
 
-Home is laugh lines that look like survival
-And silver accents earned in combat with time
+home is laugh lines that look like survival
+and silver accents earned in combat with time
 
-Home is all the trips around the sun
-That don’t scare you anymore
-Because you opened yourself to the unknown
-Wrapped your arms around it
-And kept your feet in step
-With the way the world kept on going
+home is all the trips around the sun
+that don’t scare you anymore
+because you opened yourself to the unknown
+wrapped your arms around it
+and kept your feet in step
+with the way the world kept on going
 
-Home is a history you can repeat
-Without the threat of consumption
-Because you know
-You’re too big to be afraid
+home is a history you can repeat
+without the threat of consumption
+because you know
+you’re too big to be afraid
