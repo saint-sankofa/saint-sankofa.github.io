@@ -167,6 +167,18 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* Handwritten bio image */
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
+/* Northern-lights banner over the name */
+.aurora-banner { grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate; border-radius: 4px; padding: 34px 24px; text-align: center; background: #070a0c; border: 1px solid rgba(43,179,168,.25); }
+.aurora-banner h2 { position: relative; z-index: 2; margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.6vw, 46px); letter-spacing: .04em; color: var(--white); text-shadow: 0 0 14px rgba(0,0,0,.7); }
+.aurora { position: absolute; z-index: 1; inset: -60% -20%; filter: blur(38px); opacity: .75; mix-blend-mode: screen; }
+.aurora.a1 { background: radial-gradient(40% 30% at 30% 60%, rgba(43,212,160,.85), transparent 70%); animation: auroraA 14s ease-in-out infinite alternate; }
+.aurora.a2 { background: radial-gradient(35% 28% at 65% 45%, rgba(43,179,200,.8), transparent 70%); animation: auroraB 18s ease-in-out infinite alternate; }
+.aurora.a3 { background: radial-gradient(30% 25% at 50% 70%, rgba(150,90,220,.7), transparent 70%); animation: auroraC 22s ease-in-out infinite alternate; }
+@keyframes auroraA { 0% { transform: translateX(-12%) skewX(-12deg); } 100% { transform: translateX(14%) skewX(10deg); } }
+@keyframes auroraB { 0% { transform: translateX(12%) translateY(6%) skewX(8deg); } 100% { transform: translateX(-14%) translateY(-6%) skewX(-10deg); } }
+@keyframes auroraC { 0% { transform: translateX(-6%) translateY(-8%) scale(1); } 100% { transform: translateX(10%) translateY(6%) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+
 /* Signature under bio */
 .bio-block { max-width: 560px; }
 .signature { display: block; width: 100%; max-width: 420px; height: auto; margin: 22px auto 0; }
