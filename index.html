@@ -34,6 +34,16 @@ title: Home
   {% endif %}
 </section>
 
+<section class="follow">
+  <h2 class="section-title">Follow</h2>
+  <p class="follow-text">Get an email whenever something new goes up.</p>
+  <form class="follow-form" action="https://api.follow.it/subscribe?pub={{ site.followit_pub }}" method="post" target="_blank" referrerpolicy="unsafe-url">
+    <label class="visually-hidden" for="follow-email">Email address</label>
+    <input id="follow-email" type="email" name="email" placeholder="Your email address" required>
+    <button class="btn" type="submit">Follow</button>
+  </form>
+</section>
+
 <section class="contact">
   {% if site.email %}<p class="contact-line"><span class="contact-label">CONTACT</span> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
   <p class="contact-line"><span class="contact-label">SUPPORT</span> <a href="https://cash.app/$Tariq43" target="_blank" rel="noopener">$Tariq43</a> <span class="muted">on Cash App</span></p>

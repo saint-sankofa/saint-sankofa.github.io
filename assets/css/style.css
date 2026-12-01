@@ -150,6 +150,15 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .iam-label { font-size: 15px; letter-spacing: .16em; color: var(--gold); margin-right: 6px; }
 .creed { font-family: var(--typewriter); font-size: 26px; color: var(--white); margin: 0; }
 
+/* Follow (home) */
+.follow { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.follow-text { margin: 0 0 16px; }
+.follow-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 520px; }
+.follow-form input { flex: 1 1 240px; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: inherit; font-size: 15px; }
+.follow-form input:focus { outline: none; border-color: var(--gold); }
+.follow-form .btn { cursor: pointer; font-family: var(--sans); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Contact / Support (home) */
 .contact { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .contact-line { margin: 0 0 10px; font-size: 17px; }
