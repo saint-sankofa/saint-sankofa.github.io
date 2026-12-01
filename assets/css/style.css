@@ -166,6 +166,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* Handwritten bio image */
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
+/* Signature under bio */
+.signature { display: block; width: 100%; max-width: 420px; height: auto; margin: 22px 0 0; }
+@media (max-width: 600px) { .signature { margin: 18px auto 0; max-width: 300px; } }
+
 /* Typewriter text: light and narrow */
 .welcome, .iam, .creed, .post-body.journal, .post-body.caption, .video-card h3, .video-link { font-weight: 300; font-stretch: condensed; }
 
