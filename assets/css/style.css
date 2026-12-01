@@ -168,7 +168,8 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .bio-img { display: block; width: 100%; max-width: 560px; height: auto; }
 
 /* Signature under bio */
-.signature { display: block; width: 100%; max-width: 420px; height: auto; margin: 22px 0 0; }
+.bio-block { max-width: 560px; }
+.signature { display: block; width: 100%; max-width: 420px; height: auto; margin: 22px auto 0; }
 @media (max-width: 600px) { .signature { margin: 18px auto 0; max-width: 300px; } }
 
 /* Typewriter text: light and narrow */
