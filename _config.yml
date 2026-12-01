@@ -1,0 +1,22 @@
+title: SIMPLY SANKOFA
+tagline: Poems and spoken word — reaching back to carry forward.
+description: Poems and spoken-word videos by Tariq.
+author: Tariq
+url: "https://saint-sankofa.github.io"
+baseurl: ""
+
+# Keep poem line breaks exactly as typed
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+
+permalink: /:year/:month/:title/
+timezone: America/New_York
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md

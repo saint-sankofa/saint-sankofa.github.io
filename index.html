@@ -1,0 +1,23 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <p class="kicker">Poems &middot; Spoken Word &middot; Video</p>
+  <h1>SIMPLY <span class="gold">SANKOFA</span></h1>
+  <p class="tagline">{{ site.tagline }}</p>
+  <div class="hero-links">
+    <a class="btn" href="{{ '/poems/' | relative_url }}">Read the poems</a>
+    <a class="btn btn-ghost" href="{{ '/videos/' | relative_url }}">Watch</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Latest</h2>
+  {% if site.posts.size > 0 %}
+    {% assign latest = site.posts | slice: 0, 10 %}
+    {% include post-list.html posts=latest %}
+  {% else %}
+    <p class="empty">New work is on the way.</p>
+  {% endif %}
+</section>

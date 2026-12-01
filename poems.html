@@ -1,0 +1,14 @@
+---
+layout: default
+title: Poems
+permalink: /poems/
+---
+<header class="page-header">
+  <h1>Poems</h1>
+</header>
+{% assign poems = site.categories.poems %}
+{% if poems and poems.size > 0 %}
+  {% include post-list.html posts=poems %}
+{% else %}
+  <p class="empty">The first poems are coming soon.</p>
+{% endif %}

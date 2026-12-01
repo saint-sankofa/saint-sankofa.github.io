@@ -1,0 +1,118 @@
+/* SIMPLY SANKOFA — black, gold, white, with a few teal accents */
+:root {
+  --black: #0b0b0b;
+  --black-2: #151515;
+  --line: #2a2620;
+  --gold: #c9a227;
+  --gold-soft: #e2c56b;
+  --teal: #2bb3a8;
+  --white: #ffffff;
+  --white-dim: #d9d6cf;
+  --muted: #9a958a;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white-dim);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-soft); }
+.gold { color: var(--gold); }
+.muted { color: var(--muted); }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(11,11,11,.94); backdrop-filter: blur(6px); z-index: 10; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.logo { font-family: var(--sans); font-weight: 600; letter-spacing: .22em; font-size: 15px; color: var(--white); }
+.logo:hover { color: var(--white); }
+.logo-mark { color: var(--gold); margin-right: 8px; font-size: 12px; vertical-align: 2px; }
+.nav { display: flex; gap: 22px; }
+.nav a { color: var(--white-dim); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.nav a:hover, .nav a.active { color: var(--white); border-bottom-color: var(--gold); }
+
+main.wrap { padding-top: 48px; padding-bottom: 80px; min-height: 60vh; }
+
+/* Type */
+h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; line-height: 1.15; }
+.kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+
+/* Hero */
+.hero { text-align: center; padding: 48px 0 64px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+.hero h1 { font-size: clamp(44px, 9vw, 84px); letter-spacing: .06em; margin: 0 0 16px; }
+.tagline { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--white-dim); margin: 0 0 32px; }
+.hero-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 24px; background: var(--gold); color: var(--black); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--gold); }
+.btn:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--black); }
+.btn-ghost { background: transparent; color: var(--gold); }
+.btn-ghost:hover { background: transparent; color: var(--white); border-color: var(--white); }
+
+.section-title, .page-header h1 { font-size: 34px; margin: 0 0 24px; }
+.page-header { border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.page-header h1 { padding-bottom: 14px; margin-bottom: 0; }
+
+/* Post list */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { border-bottom: 1px solid var(--line); }
+.post-list a { display: grid; grid-template-columns: 70px 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; color: var(--white); }
+.post-list a:hover .pl-title { color: var(--gold); }
+.pl-type { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+.pl-title { font-family: var(--serif); font-size: 23px; transition: color .15s; }
+.pl-date { font-size: 13px; color: var(--muted); white-space: nowrap; margin: 0; }
+.empty { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); }
+
+/* Post */
+.post-header { text-align: center; margin-bottom: 40px; }
+.post-header h1 { font-size: clamp(36px, 6vw, 54px); margin: 0; }
+.subtitle { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); margin-top: 10px; }
+.post-body { font-size: 18px; }
+.post-body.poem {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--white);
+  max-width: 34em;
+  margin: 0 auto;
+}
+.post-body.poem p { margin: 0 0 1.4em; }
+.post-body blockquote { border-left: 2px solid var(--teal); margin: 1.5em 0; padding: .2em 0 .2em 1.2em; font-style: italic; }
+.post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
+
+.prose { font-size: 18px; max-width: 38em; }
+.prose strong { color: var(--white); }
+
+/* Video */
+.video-frame { position: relative; aspect-ratio: 16 / 9; margin: 0 0 40px; border: 1px solid var(--line); background: var(--black-2); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; }
+.video-card { color: var(--white); }
+.video-card h3 { font-size: 22px; margin: 12px 0 2px; }
+.video-card:hover h3 { color: var(--gold); }
+.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: var(--black-2); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(25%); transition: filter .2s, transform .3s; }
+.video-card:hover .thumb img { filter: none; transform: scale(1.03); }
+.video-card:hover .play { border-color: var(--teal); color: var(--teal); }
+.play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(11,11,11,.75); border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-size: 18px; padding-left: 3px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 14px; text-align: center; }
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 600px) {
+  .header-inner { justify-content: center; }
+  .post-list a { grid-template-columns: 1fr; gap: 2px; }
+  .post-body.poem { font-size: 20px; }
+}
+
+/* teal accents */
+.post-header .kicker { color: var(--teal); }
+.post-nav a:hover { color: var(--teal); }
