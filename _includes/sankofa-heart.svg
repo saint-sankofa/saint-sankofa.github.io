@@ -1,7 +1,11 @@
 <svg class="sankofa-heart" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-  <g id="sk-half" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M100,160 C70,138 24,112 24,74 C24,46 46,30 66,30 C88,30 100,44 100,60 C100,82 86,94 72,86 C60,79 64,62 77,63 C86,64 87,74 80,77"/>
-    <path d="M100,160 C100,176 90,186 81,181 C73,176 77,165 86,168"/>
-  </g>
-  <use href="#sk-half" transform="translate(200,0) scale(-1,1)"/>
+  <defs>
+    <g id="sk-half">
+      <path d="M100,160 C70,138 24,112 24,74 C24,46 46,30 66,30 C88,30 100,44 100,60 C100,82 86,94 72,86 C60,79 64,62 77,63 C86,64 87,74 80,77"/>
+      <path d="M100,160 C100,176 90,186 81,181 C73,176 77,165 86,168"/>
+    </g>
+    <g id="sk-heart"><use href="#sk-half"/><use href="#sk-half" transform="translate(200,0) scale(-1,1)"/></g>
+  </defs>
+  <g class="neon-tube" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#sk-heart"/></g>
+  <g class="neon-core" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#sk-heart"/></g>
 </svg>
