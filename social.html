@@ -4,4 +4,50 @@ title: My Social Media
 section: social
 permalink: /social/
 ---
-{% include section-page.html key="social" grid=true %}
+{% assign sec = site.data.sections | where: "key", "social" | first %}
+<header class="page-header">
+  <h1>{% if sec.alien %}<img class="emblem" src="{{ sec.alien | relative_url }}" alt="" width="56" height="56">{% endif %}{{ sec.label }}</h1>
+</header>
+
+<h2 class="sub-title">Photos</h2>
+<div class="photo-grid">
+  {% for p in site.data.social_photos %}
+  <button class="photo" type="button" data-full="{{ '/assets/img/social/full/' | append: p | append: '.webp' | relative_url }}" aria-label="Open photo {{ forloop.index }}">
+    <img src="{{ '/assets/img/social/thumb/' | append: p | append: '.webp' | relative_url }}" alt="" loading="lazy" width="480" height="480">
+  </button>
+  {% endfor %}
+</div>
+
+{% assign vids = site.categories.social %}
+{% if vids and vids.size > 0 %}
+<h2 class="sub-title">Reels &amp; Videos</h2>
+<div class="video-grid video-grid--vertical">
+  {% for v in vids %}
+  <a class="video-card" href="{{ v.url | relative_url }}">
+    <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+    <h3>{{ v.title }}</h3>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-prev" type="button" aria-label="Previous">‹</button>
+  <img class="lb-img" alt="">
+  <button class="lb-next" type="button" aria-label="Next">›</button>
+</div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.photo')), lb=document.querySelector('.lightbox'), img=lb.querySelector('.lb-img'), i=0;
+  function show(n){ i=(n+items.length)%items.length; img.src=items[i].dataset.full; lb.hidden=false; document.body.style.overflow='hidden'; }
+  function hide(){ lb.hidden=true; img.src=''; document.body.style.overflow=''; }
+  items.forEach(function(b,n){ b.addEventListener('click',function(){ show(n); }); });
+  lb.querySelector('.lb-close').onclick=hide;
+  lb.querySelector('.lb-prev').onclick=function(e){ e.stopPropagation(); show(i-1); };
+  lb.querySelector('.lb-next').onclick=function(e){ e.stopPropagation(); show(i+1); };
+  lb.addEventListener('click',function(e){ if(e.target===lb) hide(); });
+  document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') hide(); if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
+  document.querySelectorAll('.photo img, .lb-img').forEach(function(el){ el.addEventListener('contextmenu',function(e){ e.preventDefault(); }); el.setAttribute('draggable','false'); });
+})();
+</script>
