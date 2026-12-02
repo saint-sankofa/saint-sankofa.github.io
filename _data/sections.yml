@@ -19,11 +19,6 @@
   label: Music
   url: /music/
   empty: Music is coming soon.
-- key: academic
-  alien: /assets/img/aliens/academic.webp
-  label: Academic
-  url: /academic/
-  empty: Academic work is on the way.
 - key: social
   alien: /assets/img/aliens/social.webp
   label: Sankofagram
