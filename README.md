@@ -2,7 +2,7 @@
 
 Live at https://simplysankofa.com (also https://saint-sankofa.github.io) — built with Jekyll on GitHub Pages.
 
-Sections (set in `_data/sections.yml`): Journal (`journal`), Poetry (`poetry`), Spoken Word (`spoken-word`), Music (`music`), My Social Media (`social`), Academic (`academic`).
+Sections (set in `_data/sections.yml`): Journal (`journal`), Poetry (`poetry`), Spoken Word (`spoken-word`), Music (`music`), My Social Media (`social`).
 
 ## Adding a post
 
@@ -12,7 +12,7 @@ Create a file in `_posts/` named `YYYY-MM-DD-title-with-dashes.md`:
 ---
 layout: post
 title: Title
-categories: [poetry]        # journal, poetry, spoken-word, music, academic, or social
+categories: [poetry]        # journal, poetry, spoken-word, music, or social
 youtube: VIDEO_ID           # optional — embeds a YouTube video above the text
 ---
 Text goes here. In Poetry posts, line breaks and stanza breaks are kept exactly as typed.
