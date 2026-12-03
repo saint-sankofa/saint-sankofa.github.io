@@ -11,6 +11,13 @@ full_width: true
     <h1>{{ t.title }}</h1>
     <p class="disc-prompt">{{ t.prompt }}</p>
     {% if t.rules %}<p class="disc-rules">{{ t.rules }}</p>{% endif %}
+    {% if t.guidance %}<p class="disc-guide">{{ t.guidance }}</p>{% endif %}
+    {% if t.starters %}
+    <div class="disc-starters">
+      <p class="disc-starters-h">{% if t.slug == 'prompts' %}Example prompts{% elsif t.slug == 'collaborative-writing' %}Ways to play{% elsif t.open %}Example topics{% else %}To get you started{% endif %}</p>
+      <ul>{% for q in t.starters %}<li>{{ q }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
   </div>
 </header>
 <div class="disc-board" id="disc-board"></div>
