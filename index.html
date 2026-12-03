@@ -57,7 +57,7 @@ title: Home
     function load(){
       if(loaded) return; loaded=true;
       var s=document.createElement('script'); s.src='https://cdn.fastcomments.com/js/embed-v2.min.js'; s.async=true;
-      s.onload=function(){ window.FastCommentsUI(box,{ tenantId:'{{ site.fastcomments_tenant }}', urlId:'simply-sankofa-guestbook', url:'{{ site.url }}/', pageTitle:'SIMPLY SANKOFA Guestbook', hasDarkBackground:true }); };
+      s.onload=function(){ window.FastCommentsUI(box,{ tenantId:'{{ site.fastcomments_tenant }}', urlId:'simply-sankofa-guestbook', url:'{{ site.url }}/', pageTitle:'SIMPLY SANKOFA Guestbook', hasDarkBackground:true, allowAnon:true }); };
       document.body.appendChild(s);
     }
     if('IntersectionObserver' in window){ new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ load(); o.disconnect(); } },{rootMargin:'400px'}).observe(box); } else { load(); }
