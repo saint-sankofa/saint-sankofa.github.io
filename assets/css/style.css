@@ -242,6 +242,11 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .iam-label { font-size: 15px; letter-spacing: .16em; color: var(--gold); margin-right: 6px; }
 .creed { font-family: var(--typewriter); font-size: 26px; color: var(--white); margin: 0; }
 
+/* Guestbook (home) */
+.guestbook { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.guestbook-text { margin: 0 0 18px; color: var(--white-dim); }
+#fastcomments-widget { min-height: 120px; }
+
 /* Follow (home) */
 .follow { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .follow-text { margin: 0 0 16px; }
