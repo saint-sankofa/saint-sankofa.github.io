@@ -10,6 +10,14 @@ full_width: true
 
 <p class="cypher-intro">A monthly gathering of writers, poets, and truth-tellers. Pull up a chair, <strong>bring a piece</strong>, and pass the mic. No downloads, no accounts — just your name, your camera, and your voice.</p>
 
+
+<section class="cy-feature">
+  <p class="kicker">First Cypher · Friday, December 18, 2026 · 7–9 PM Eastern</p>
+  <h2>Open House Cypher</h2>
+  <p class="cy-feature-theme">Theme: <em>“Looking Back”</em></p>
+  <p>Our doors open for the very first time. Everyone's welcome. Bring a poem, a memory, a piece of where you come from — or just come listen. In the spirit of Sankofa, we go back to fetch what we need to move forward.</p>
+</section>
+
 <div class="cypher-stage" id="cypher-stage">
   <div class="cypher-door" id="cypher-door">
     <span class="door-mark">{% include sankofa-heart.svg %}</span>
@@ -36,12 +44,14 @@ full_width: true
   <p class="ws-reg-intro">Every third Friday, 7:00–9:00 PM Eastern. Free and open to all.</p>
   <div class="ws-dates">
     {% assign today = site.time | date: '%Y-%m-%d' %}
-    {% for d in site.data.cypher %}{% assign dd = d | date: '%Y-%m-%d' %}
-    <div class="ws-date{% if dd < today %} is-past{% endif %}">
-      <span class="ws-mon">{{ d | date: '%b %Y' }}</span>
-      <span class="ws-day">{{ d | date: '%-d' }}</span>
+    {% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}
+    <div class="ws-date{% if dd < today %} is-past{% endif %}{% if c.title %} is-special{% endif %}">
+      <span class="ws-mon">{{ c.date | date: '%b %Y' }}</span>
+      <span class="ws-day">{{ c.date | date: '%-d' }}</span>
       <span class="ws-dow">Friday</span>
       <span class="ws-due">7–9 PM ET</span>
+      {% if c.title %}<span class="cy-title">{{ c.title }}</span>{% endif %}
+      {% if c.theme %}<span class="cy-theme">Theme: “{{ c.theme }}”</span>{% endif %}
     </div>
     {% endfor %}
   </div>
