@@ -1,0 +1,16 @@
+# Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-03
+  title: "The Sankofa Cypher is open"
+  text: "A monthly live poetry reading, right here on the site. Sign up to get the call when we go live."
+  link: /cypher/
+  link_text: "Enter the Cypher"
+- date: 2026-12-03
+  title: "The Discussion Board is live"
+  text: "Pet peeves, poets we need to know, prompts, collaborative poems, and your own discussions. Come talk shop."
+  link: /discussions/
+  link_text: "Join the conversation"
+- date: 2026-12-03
+  title: "Merch is on the way"
+  text: "Journals, mugs, tees, and The Sankofa Survival Guide: 30 Days to Change are in the works."
+  link: /merch/
+  link_text: "Take a first look"

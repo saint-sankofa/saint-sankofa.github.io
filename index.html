@@ -36,6 +36,24 @@ title: Home
   </div>
 </section>
 
+{% if site.data.announcements and site.data.announcements.size > 0 %}
+<section class="announcements">
+  <h2 class="section-title">Announcements</h2>
+  <div class="ann-list">
+    {% for a in site.data.announcements limit: 5 %}
+    <article class="ann">
+      <time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: '%b %-d, %Y' }}</time>
+      <div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+        {% if a.link %}<a class="ann-link" href="{{ a.link | relative_url }}">{{ a.link_text | default: 'Learn more' }} →</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+
 <section>
   <h2 class="section-title">Latest</h2>
   {% if site.posts.size > 0 %}
