@@ -1,0 +1,105 @@
+# Adinkra symbols shown on the About page.
+# file = name of the SVG in /assets/img/adinkra/ (from Adinkra Icons by Kevin Kweku Hagan, Apache 2.0)
+- { file: aban, name: "Aban", literal: "Fortress", meaning: "Strength, power, and authority. Once worn only by the Asante king." }
+- { file: abe-dua, name: "Abe Dua", literal: "Palm tree", meaning: "Wealth, resourcefulness, and self-sufficiency." }
+- { file: abusua-pa, name: "Abusua Pa", literal: "Good family", meaning: "Family unity, kinship, and support." }
+- { file: adinkrahene, name: "Adinkrahene", literal: "Chief of the Adinkra", meaning: "Greatness, charisma, and leadership; said to have inspired the designs of the others." }
+- { file: adwo, name: "Adwo", literal: "Calmness", meaning: "Peace, quiet, and tranquility." }
+- { file: agyindawuru, name: "Agyin Dawuru", literal: "Agyin's gong", meaning: "Faithfulness, alertness, and devotion to duty." }
+- { file: akoben, name: "Akoben", literal: "War horn", meaning: "Readiness and the call to action." }
+- { file: akofena, name: "Akofena", literal: "Sword of war", meaning: "Courage, valor, and legitimate authority." }
+- { file: akoko-nan, name: "Akoko Nan", literal: "Hen's foot", meaning: "Discipline tempered with nurturing. The hen treads on her chicks but does not kill them." }
+- { file: akoma-ntoso, name: "Akoma Ntoso", literal: "Joined hearts", meaning: "Understanding, agreement, and unity." }
+- { file: akoma, name: "Akoma", literal: "The heart", meaning: "Love, patience, goodwill, and endurance." }
+- { file: ananse-ntontan, name: "Ananse Ntontan", literal: "Spider's web", meaning: "Wisdom, creativity, and the complexities of life." }
+- { file: ani-bere-enso-gya, name: "Ani Bere A Enso Gya", literal: "Red eyes do not burst into flame", meaning: "Patience, self-control, and restraint." }
+- { file: anyi-me-aye-a, name: "Anyi Me Aye A", literal: "If you will not praise me", meaning: "…do not spoil my name. A rebuke to ingratitude and slander." }
+- { file: asaawa, name: "Asaawa", literal: "Sweet berry", meaning: "Sweetness, pleasure, and the joys of life." }
+- { file: asase-ye-duru, name: "Asase Ye Duru", literal: "The earth has weight", meaning: "Providence and the divinity of Mother Earth." }
+- { file: asetena-pa, name: "Asetena Pa", literal: "Good living", meaning: "Well-being and a good life." }
+- { file: awurade-baatanfo, name: "Awurade Baatanfo", literal: "God, the good parent", meaning: "The nurturing care of God over all creation." }
+- { file: aya, name: "Aya", literal: "Fern", meaning: "Endurance, resourcefulness, and defiance: \"I am not afraid of you.\"" }
+- { file: bese-saka, name: "Bese Saka", literal: "Sack of cola nuts", meaning: "Affluence, abundance, and unity." }
+- { file: bi-nka-bi, name: "Bi Nka Bi", literal: "No one should bite another", meaning: "Peace and harmony; a warning against provocation." }
+- { file: boa-me-na-me-mmoa-wo, name: "Boa Me Na Me Mmoa Wo", literal: "Help me and let me help you", meaning: "Cooperation and interdependence." }
+- { file: boafo-ye-na, name: "Boafo Ye Na", literal: "A willing helper is rare", meaning: "Gratitude for those who help." }
+- { file: dame-dame, name: "Dame Dame", literal: "Checkerboard", meaning: "Intelligence, ingenuity, and strategy." }
+- { file: denkyem, name: "Denkyem", literal: "Crocodile", meaning: "Adaptability. The crocodile lives in water yet breathes air." }
+- { file: dono-ntoaso, name: "Dono Ntoaso", literal: "Double talking drum", meaning: "United action, alertness, and praise." }
+- { file: dono, name: "Dono", literal: "Talking drum", meaning: "Praise, goodwill, and rhythm." }
+- { file: duafe, name: "Duafe", literal: "Wooden comb", meaning: "Beauty, care, and patience." }
+- { file: dwennimmen, name: "Dwennimmen", literal: "Ram's horns", meaning: "Strength paired with humility." }
+- { file: eban, name: "Eban", literal: "Fence", meaning: "Love, safety, and security. Home is a sanctuary." }
+- { file: epa, name: "Epa", literal: "Handcuffs", meaning: "Law and justice — and the memory of slavery." }
+- { file: ese-ne-tekrema, name: "Ese Ne Tekrema", literal: "Teeth and tongue", meaning: "Friendship, growth, and interdependence." }
+- { file: esono-anantam, name: "Esono Anantam", literal: "Elephant's footsteps", meaning: "Leadership. Whoever follows the elephant never gets wet from the dew." }
+- { file: fafanto, name: "Fafanto", literal: "Butterfly", meaning: "Gentleness, tenderness, and honesty." }
+- { file: fawohodie, name: "Fawohodie", literal: "Independence", meaning: "Freedom, emancipation, and the responsibilities that come with them." }
+- { file: fihankra, name: "Fihankra", literal: "Compound house", meaning: "Security, safety, and brotherhood." }
+- { file: fofo, name: "Fofo", literal: "Yellow-flowered plant", meaning: "A warning against jealousy and envy." }
+- { file: funtunfunefu-denkyemfunefu, name: "Funtunfunefu Denkyemfunefu", literal: "Conjoined crocodiles", meaning: "Unity in diversity. They share one stomach, yet fight over food." }
+- { file: gye-nyame, name: "Gye Nyame", literal: "Except God", meaning: "The supremacy of God; fear none but God. The most widely used symbol in Ghana." }
+- { file: gye-wani, name: "Gye W'ani", literal: "Enjoy yourself", meaning: "Joy, happiness, and the celebration of life." }
+- { file: hwe-mu-dua, name: "Hwe Mu Dua", literal: "Measuring stick", meaning: "Excellence, quality, and careful examination." }
+- { file: hye-won-hye, name: "Hye Wo Nhye", literal: "That which does not burn", meaning: "Toughness and imperishability." }
+- { file: kete-pa, name: "Kete Pa", literal: "Good bed", meaning: "A good marriage." }
+- { file: kintinkantan, name: "Kintinkantan", literal: "Puffed up", meaning: "A warning against arrogance and boasting." }
+- { file: kokuromotie, name: "Kokuromotie", literal: "The thumb", meaning: "Cooperation; no one is indispensable, but some roles cannot be skipped." }
+- { file: kramo-bone-amma-yeanhu-kramo-pa, name: "Kramo Bone", literal: "The bad hides the good", meaning: "A warning against deception and hypocrisy." }
+- { file: kuronti-ne-akwamu, name: "Kuronti Ne Akwamu", literal: "Two councils", meaning: "Democracy and shared governance." }
+- { file: kwatakye-atiko, name: "Kwatakye Atiko", literal: "Kwatakye's hairstyle", meaning: "Bravery and valor, after an Asante war captain." }
+- { file: kyemfere, name: "Kyemfere", literal: "Potsherd", meaning: "Knowledge, experience, and heritage that survives." }
+- { file: mako, name: "Mako", literal: "Peppers", meaning: "Unequal fortune. Peppers on one plant don't all ripen at once." }
+- { file: mate-masie, name: "Mate Masie", literal: "What I hear, I keep", meaning: "Wisdom, prudence, and keeping a confidence." }
+- { file: me-ware-wo, name: "Me Ware Wo", literal: "I shall marry you", meaning: "Commitment and perseverance." }
+- { file: mekyia-wo, name: "Mekyia Wo", literal: "I salute you", meaning: "Greeting, recognition, and respect." }
+- { file: menso-wo-kenten, name: "Menso Wo Kenten", literal: "I'm not carrying your basket", meaning: "Self-reliance and industry." }
+- { file: mframadan, name: "Mframadan", literal: "Wind-resistant house", meaning: "Fortitude and readiness for life's storms." }
+- { file: mmere-dane, name: "Mmere Dane", literal: "Time changes", meaning: "Change and the impermanence of fortune." }
+- { file: mmusuyidee, name: "Mmusuyidee", literal: "That which removes bad luck", meaning: "Good fortune and sanctity." }
+- { file: mo-no-yo, name: "Mo No Yo", literal: "Well done", meaning: "Praise and encouragement." }
+- { file: mpatapo, name: "Mpatapo", literal: "Knot of reconciliation", meaning: "Peacemaking and forgiveness." }
+- { file: mpuannum, name: "Mpuannum", literal: "Five tufts of hair", meaning: "Loyalty, skill, and priestly office." }
+- { file: mrammuo, name: "Mrammuo", literal: "Crossing paths", meaning: "Life's journey and the people it brings us to." }
+- { file: nante-yie, name: "Nante Yie", literal: "Walk well", meaning: "Safe journey; a blessing for the road." }
+- { file: nea-onnim, name: "Nea Onnim", literal: "He who does not know", meaning: "…can know through learning. Lifelong learning." }
+- { file: nea-ope-se-obedi-hene, name: "Nea Ope Se Obedi Hene", literal: "He who wants to be king", meaning: "…must first serve. Leadership through service." }
+- { file: nkonsonkonson, name: "Nkonsonkonson", literal: "Chain links", meaning: "Unity and the bonds of community." }
+- { file: nkotimsefo-mpua, name: "Nkotimsefo Mpua", literal: "Attendants' hairstyle", meaning: "Loyalty and readiness to serve." }
+- { file: nkrabea, name: "Nkrabea", literal: "Destiny", meaning: "Fate; what is meant for you." }
+- { file: nkyimu, name: "Nkyimu", literal: "Crossed divisions", meaning: "Skill and precision; the grid drawn on cloth before stamping." }
+- { file: nkyinkyim, name: "Nkyinkyim", literal: "Twisting", meaning: "Life's winding road; initiative and versatility." }
+- { file: nnampo-pa-baanu, name: "Nnamfo Pa Baanu", literal: "Two good friends", meaning: "Friendship and loyalty." }
+- { file: nokore, name: "Nokore", literal: "Truth", meaning: "Honesty and truthfulness." }
+- { file: nsaa, name: "Nsaa", literal: "Fine woven cloth", meaning: "Excellence and authenticity." }
+- { file: nserewa, name: "Nserewa", literal: "Cowries", meaning: "Affluence and abundance." }
+- { file: nsoromma, name: "Nsoromma", literal: "Child of the heavens (star)", meaning: "Guardianship and faith in God. Like the stars, we rest in the heavens." }
+- { file: nteasee, name: "Nteasee", literal: "Understanding", meaning: "Understanding and cooperation." }
+- { file: nya-gyidie, name: "Nya Gyidie", literal: "Have faith", meaning: "Faith and belief." }
+- { file: nyame-biribi-wo-soro, name: "Nyame Biribi Wo Soro", literal: "God, there is something in the heavens", meaning: "Hope and inspiration." }
+- { file: nyame-dua, name: "Nyame Dua", literal: "Altar to the Sky God", meaning: "God's presence and protection." }
+- { file: nyame-nnwu-na-mawu, name: "Nyame Nnwu Na Mawu", literal: "God won't die, so I won't die", meaning: "The immortality of the soul." }
+- { file: nyame-nti, name: "Nyame Nti", literal: "By God's grace", meaning: "Faith and trust in God." }
+- { file: nyame-ye-ohene, name: "Nyame Ye Ohene", literal: "God is king", meaning: "The majesty and supremacy of God." }
+- { file: nyansapo, name: "Nyansapo", literal: "Wisdom knot", meaning: "Wisdom, ingenuity, and patience. Only the wise can untie it." }
+- { file: obohemmaa, name: "Obohemmaa", literal: "Queen of stones (diamond)", meaning: "Preciousness and rare worth." }
+- { file: odo-nyera-fie-kwan, name: "Odo Nnyew Fie Kwan", literal: "Love never loses its way home", meaning: "The power of love." }
+- { file: okodee-mmowere, name: "Okodee Mmowere", literal: "Eagle's talons", meaning: "Strength, bravery, and power." }
+- { file: okuafo-pa, name: "Okuafo Pa", literal: "Good farmer", meaning: "Diligence and hard work." }
+- { file: onyankopon-adom-nti-biribiara-beye-yie, name: "Onyankopon Adom Nti", literal: "By God's grace, all will be well", meaning: "Hope, providence, and faith." }
+- { file: osram-ne-nsoromma, name: "Osram Ne Nsoromma", literal: "The moon and the star", meaning: "Faithfulness, love, and harmony." }
+- { file: owo-foro-adobe, name: "Owo Foro Adobe", literal: "Snake climbing the palm", meaning: "Steadfastness and achieving the impossible quietly." }
+- { file: owuo-atwedee, name: "Owuo Atwedee", literal: "Ladder of death", meaning: "Mortality. All will climb it, so live a worthy life." }
+- { file: pempamsie, name: "Pempamsie", literal: "Sew in readiness", meaning: "Readiness and steadfastness." }
+- { file: sankofa-one, name: "Sankofa (bird)", literal: "Go back and get it", meaning: "Learning from the past to build the future." }
+- { file: sankofa-two, name: "Sankofa (heart)", literal: "Go back and get it", meaning: "Learning from the past to build the future." }
+- { file: sepow, name: "Sepow", literal: "Executioner's knife", meaning: "Justice." }
+- { file: sesa-wo-suban, name: "Sesa Wo Suban", literal: "Change your character", meaning: "Transformation; becoming who you are meant to be." }
+- { file: som-onyankopon, name: "Som Onyankopon", literal: "Worship God", meaning: "Devotion and reverence." }
+- { file: sunsum, name: "Sunsum", literal: "The soul", meaning: "Spirituality and the purity of the spirit." }
+- { file: tabono, name: "Tabono", literal: "Paddle", meaning: "Strength, persistence, and hard work." }
+- { file: tamfo-bebre, name: "Tamfo Bebre", literal: "The enemy will stew in his own juice", meaning: "Jealousy and ill will turn back on themselves." }
+- { file: uac-nkanea, name: "UAC Nkanea", literal: "UAC lights", meaning: "Technological progress, after the arrival of electric light." }
+- { file: wawa-aba, name: "Wawa Aba", literal: "Seed of the wawa tree", meaning: "Hardiness, toughness, and perseverance." }
+- { file: wo-nsa-da-mu, name: "Wo Nsa Da Mu A", literal: "If your hands are in the dish", meaning: "Democracy and participation; everyone eats, everyone has a say." }
+- { file: woforo-dua-pa, name: "Woforo Dua Pa A", literal: "When you climb a good tree", meaning: "…you are given a push. Support for good causes." }

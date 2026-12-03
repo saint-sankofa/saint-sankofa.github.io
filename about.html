@@ -1,0 +1,103 @@
+---
+layout: default
+title: About
+permalink: /about/
+full_width: true
+---
+<header class="page-header">
+  <h1>About the Name</h1>
+</header>
+
+<section class="sk-hero">
+  <div class="sk-forms">
+    <figure><img src="{{ '/assets/img/adinkra/sankofa-one.svg' | relative_url }}" alt="Sankofa bird symbol"><figcaption>The Bird</figcaption></figure>
+    <figure><img src="{{ '/assets/img/adinkra/sankofa-two.svg' | relative_url }}" alt="Sankofa heart symbol"><figcaption>The Heart</figcaption></figure>
+  </div>
+  <div class="sk-word">
+    <p class="kicker">Twi · Akan · Ghana</p>
+    <h2>Sankofa</h2>
+    <p class="sk-say">SAHN-koh-fah</p>
+    <p class="sk-etym"><span>san</span> to return &nbsp;·&nbsp; <span>ko</span> to go &nbsp;·&nbsp; <span>fa</span> to fetch</p>
+    <p class="sk-lit">“Go back and get it.”</p>
+  </div>
+</section>
+
+<section class="sk-prose">
+  <blockquote class="sk-proverb">
+    <p lang="ak">Se wo were fi na wosankofa a yenkyi.</p>
+    <cite>It is not wrong to go back for that which you have forgotten.</cite>
+  </blockquote>
+
+  <h3>The Bird and the Heart</h3>
+  <p>Sankofa is a word in the Twi language of the Akan people of Ghana, and one of the best-known of the Adinkra symbols. It is drawn in two ways. The first is a bird whose feet face forward while its head turns back over its own body, carrying an egg in its beak. The bird keeps moving ahead, but it reaches behind for what it needs. The egg is the future, and it is fetched from the past and carried forward with care.</p>
+  <p>The second form is a stylized heart, curled into spirals at its center and base. This is the form you'll find worked into iron gates, carved into stools, and glowing behind the title at the top of this site.</p>
+  <p>Either way the teaching is the same. Go back for the knowledge, history, and wisdom that were lost, taken, or left behind, and bring the good of it into the present to build what comes next. Sankofa doesn't mean living in the past. It means refusing to move forward empty-handed.</p>
+
+  <h3>Across the Water</h3>
+  <p>In Ghana, the Sankofa bird appears on carved wooden stools, brass goldweights, the finials of chiefs' state umbrellas, and the staffs of royal linguists. Beyond Ghana, it became one of the most powerful symbols in the African diaspora, a name for the work of reclaiming a heritage that slavery tried to erase.</p>
+  <p>In 1991, construction in Lower Manhattan uncovered the African Burial Ground, a colonial-era cemetery for free and enslaved Africans. The lid of one coffin bore a heart-shaped design hammered out in iron tacks. Many have read it as a Sankofa, though historians still debate the identification. That design is now carved into the granite memorial at the African Burial Ground National Monument. Haile Gerima titled his 1993 film <em>Sankofa</em> after the idea. The National Museum of African American History and Culture uses the heart as a sign of learning from the past. In 2023, Toronto renamed its Yonge-Dundas Square to Sankofa Square.</p>
+  <p>Simply Sankofa carries the name for the same reason. Every poem, song, and entry here is an act of going back and getting it.</p>
+
+  <h3>Adinkra: Symbols That Speak</h3>
+  <p>Sankofa belongs to a larger visual language called <strong>Adinkra</strong>: symbols of the Akan peoples of Ghana and Côte d'Ivoire, each standing for a proverb, a value, a historical event, or a philosophical idea. A single shape can hold a whole teaching about God, love, power, community, justice, or death.</p>
+  <p>Their exact origin is still debated. One well-known oral tradition credits Nana Kwadwo Agyemang Adinkra, a king of the Bono kingdom of Gyaman. It says that after Gyaman's defeat by the Asante, his craftsmen were made to teach the art in Asante, and the stamped cloth took his name. But the English traveler Thomas Bowdich recorded Adinkra cloth being made in Kumasi in 1817, before the Gyaman–Asante war of 1818–19. So the tradition is older than that story. The oldest surviving Adinkra cloth, carrying fifteen stamped symbols including stars and double drums, was collected by Bowdich and has been in the British Museum since 1818. In 1927 the anthropologist R. S. Rattray published a record of 53 symbols in <em>Religion and Art in Ashanti</em>, one of the earliest printed records of Sankofa.</p>
+  <p>Traditionally, Adinkra cloth was worn by royalty and spiritual leaders at funerals and other solemn occasions, printed on handwoven cotton dyed red, dark brown, black, or left undyed. The stamps are carved from calabash gourds, slightly curved so the printer can rock them across the fabric. The thick black ink, <em>adinkra aduro</em>, is made by pounding and boiling the bark and roots of the badie tree for hours over a wood fire. Ntonso, near Kumasi, is still a center of the craft.</p>
+  <p>Today the symbols live everywhere: on stools, pottery, jewelry, and buildings, in the crests of Ghanaian universities, on currency, and on the skin and clothing of people around the world who carry them as reminders of who they are.</p>
+</section>
+
+<section class="adk-section" id="symbols">
+  <div class="adk-head">
+    <h2>The Symbols</h2>
+    <p>{{ site.data.adinkra.size }} Adinkra symbols and their meanings. Tap any symbol to see it up close.</p>
+    <label class="adk-search-wrap"><span class="sr-only">Search symbols</span>
+      <input type="search" id="adk-search" placeholder="Search by name or meaning…" autocomplete="off">
+    </label>
+  </div>
+  <div class="adk-grid" id="adk-grid">
+    {% for s in site.data.adinkra %}
+    <button class="adk-card{% if s.file contains 'sankofa' %} is-sankofa{% endif %}" type="button" data-file="{{ s.file }}" data-name="{{ s.name | escape }}" data-literal="{{ s.literal | escape }}" data-meaning="{{ s.meaning | escape }}">
+      <img src="{{ '/assets/img/adinkra/' | append: s.file | append: '.svg' | relative_url }}" alt="" loading="lazy" width="72" height="72">
+      <span class="adk-name">{{ s.name }}</span>
+      <span class="adk-lit">{{ s.literal }}</span>
+      <span class="adk-mean">{{ s.meaning }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <p class="adk-none" id="adk-none" hidden>No symbols match that search.</p>
+</section>
+
+<div class="adk-modal" id="adk-modal" hidden>
+  <div class="adk-modal-card" role="dialog" aria-modal="true" aria-labelledby="adk-m-name">
+    <button class="adk-close" type="button" aria-label="Close">×</button>
+    <img id="adk-m-img" src="" alt="">
+    <h3 id="adk-m-name"></h3>
+    <p class="adk-m-lit" id="adk-m-lit"></p>
+    <p class="adk-m-mean" id="adk-m-mean"></p>
+  </div>
+</div>
+
+<section class="sk-credits">
+  <p>Symbol artwork: <a href="https://github.com/kevinkhagan/adinkra-icons" target="_blank" rel="noopener">Adinkra Icons</a> by Kevin Kweku Hagan, used under the Apache 2.0 license and recolored in gold. Meanings draw on G. F. Kojo Arthur's <em>Cloth as Metaphor</em> (via adinkrasymbols.org), R. S. Rattray's <em>Religion and Art in Ashanti</em> (1927), and the National Park Service. Interpretations vary from region to region and teacher to teacher. These are offered with respect, not as the final word.</p>
+</section>
+
+<script>
+(function(){
+  var q=document.getElementById('adk-search'), cards=[].slice.call(document.querySelectorAll('.adk-card')), none=document.getElementById('adk-none');
+  q.addEventListener('input', function(){
+    var t=q.value.trim().toLowerCase(), shown=0;
+    cards.forEach(function(c){ var hit=!t || (c.dataset.name+' '+c.dataset.literal+' '+c.dataset.meaning).toLowerCase().indexOf(t)>-1; c.hidden=!hit; if(hit) shown++; });
+    none.hidden = shown>0;
+  });
+  var m=document.getElementById('adk-modal'), mi=document.getElementById('adk-m-img');
+  function close(){ m.hidden=true; document.body.style.overflow=''; }
+  cards.forEach(function(c){ c.addEventListener('click', function(){
+    mi.src=c.querySelector('img').src; mi.alt=c.dataset.name+' symbol';
+    document.getElementById('adk-m-name').textContent=c.dataset.name;
+    document.getElementById('adk-m-lit').textContent='“'+c.dataset.literal+'”';
+    document.getElementById('adk-m-mean').textContent=c.dataset.meaning;
+    m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.adk-close').focus();
+  }); });
+  m.addEventListener('click', function(e){ if(e.target===m || e.target.classList.contains('adk-close')) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !m.hidden) close(); });
+})();
+</script>
