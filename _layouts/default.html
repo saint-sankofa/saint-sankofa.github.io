@@ -24,6 +24,7 @@
         {% for s in site.data.sections %}
         <a href="{{ s.url | relative_url }}" {% if path == s.url %}class="active"{% endif %}>{{ s.label }}</a>
         {% endfor %}
+        <a href="{{ '/cypher/' | relative_url }}" class="nav-live{% if path == '/cypher/' %} active{% endif %}">Cypher</a>
         <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
       </nav>
     </div>
@@ -33,11 +34,11 @@
   {%- if page.categories and page.categories.size > 0 -%}{%- assign wkey = page.categories | first -%}{%- endif -%}
   {%- if wkey -%}{%- assign wsec = site.data.sections | where: "key", wkey | first -%}{%- endif -%}
   {% if wsec.alien %}<div class="watermark" aria-hidden="true" style="background-image: url('{{ wsec.alien | relative_url }}')"></div>{% endif %}
-  <div class="wrap layout">
+  <div class="wrap layout{% if page.full_width %} layout-full{% endif %}">
     <main class="content">
       {{ content }}
     </main>
-    {% include entries.html %}
+    {% unless page.full_width %}{% include entries.html %}{% endunless %}
   </div>
 
   <footer class="site-footer">
