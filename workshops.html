@@ -167,6 +167,16 @@ full_width: true
     }).catch(function(){ form.dataset.ok='1'; form.submit(); });
   });
   var ROOM='https://simplysankofa.daily.co/Sankofa_Workshops';
+  var HOST=(location.search.match(/[?&]host=([^&#]+)/)||[])[1]||'';
+  if(HOST){
+    try{ sessionStorage.setItem('ws-host',HOST); }catch(e){}
+    history.replaceState(null,'',location.pathname+'#room');
+  } else { try{ HOST=sessionStorage.getItem('ws-host')||''; }catch(e){} }
+  if(HOST){
+    document.querySelector('#ws-door h2').textContent='Host Entrance';
+    document.querySelector('#ws-door p').textContent='You\'re joining as the host. You\'ll be able to let writers in as they knock.';
+    document.getElementById('ws-join').textContent='Open the Room';
+  }
   var stage=document.getElementById('ws-stage'), door=document.getElementById('ws-door'), holder=document.getElementById('ws-frame'), call=null;
   document.getElementById('ws-join').addEventListener('click', function(){
     if(call) return;
@@ -177,7 +187,7 @@ full_width: true
         baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
         mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
     });
-    call.join({ url: ROOM }); door.style.display='none';
+    call.join(HOST ? { url: ROOM, token: decodeURIComponent(HOST) } : { url: ROOM }); door.style.display='none';
     call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
   });
   var th=document.getElementById('ws-theater');

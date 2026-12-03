@@ -1,0 +1,63 @@
+---
+layout: null
+permalink: /host-key/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Host Link Maker · SIMPLY SANKOFA</title>
+<style>
+body{margin:0;background:#0b0b0b;color:#f5f1e6;font:16px/1.6 Inter,system-ui,sans-serif;display:flex;justify-content:center;padding:40px 18px}
+main{max-width:560px;width:100%}
+h1{font:200 26px/1.2 Oswald,Arial Narrow,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c9a227;margin:0 0 6px}
+p{color:#cfc8b8}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9486;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px 13px;background:#151515;border:1px solid #2b2b2b;color:#fff;font:15px Inter,system-ui,sans-serif}
+textarea{height:110px;font-size:13px;word-break:break-all}
+button{margin-top:18px;padding:12px 22px;background:#c9a227;color:#0b0b0b;border:0;font:600 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.err{color:#e88}.ok{color:#2bb3a8}
+.note{font-size:13px;color:#8d877a;border-left:2px solid #2bb3a8;padding-left:12px;margin-top:24px}
+</style></head><body><main>
+<h1>Host Link Maker</h1>
+<p>Creates your private host link for a locked room. Your API key stays in this browser tab. It's sent only to Daily to make the link, and it isn't saved anywhere.</p>
+<label for="key">Your Daily API key</label>
+<input id="key" type="password" autocomplete="off" placeholder="Daily dashboard → Developers → API key">
+<label for="room">Room</label>
+<select id="room">
+  <option value="Sankofa_Workshops|/workshops/">Sankofa Workshops</option>
+  <option value="Sankofa_Cypher|/cypher/">Sankofa Cypher</option>
+</select>
+<label for="name">Your display name in the room</label>
+<input id="name" value="Dr. Sankofa (Host)">
+<button id="go" type="button">Make My Host Link</button>
+<p id="msg"></p>
+<div id="out" hidden>
+  <label for="link">Your host link (bookmark it, keep it private)</label>
+  <textarea id="link" readonly></textarea>
+  <button id="copy" type="button">Copy Link</button>
+</div>
+<p class="note">Good through December 31, 2027. Anyone with this link can join as host, so don't share it or post it. If it ever leaks, make a new API key in your Daily dashboard and the old link stops working; then come back here and make a new one.</p>
+</main>
+<script>
+document.getElementById('go').onclick=async function(){
+  var key=document.getElementById('key').value.trim(), parts=document.getElementById('room').value.split('|'),
+      msg=document.getElementById('msg'), out=document.getElementById('out');
+  out.hidden=true; msg.className=''; msg.textContent='Making your link…';
+  if(!key){ msg.className='err'; msg.textContent='Paste your Daily API key first.'; return; }
+  try{
+    var r=await fetch('https://api.daily.co/v1/meeting-tokens',{method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({properties:{room_name:parts[0],is_owner:true,user_name:document.getElementById('name').value||'Host',
+        exp:Math.floor(new Date('2028-01-01T05:00:00Z').getTime()/1000)}})});
+    var d=await r.json();
+    if(!r.ok||!d.token){ throw new Error(d.info||d.error||('Daily said '+r.status)); }
+    document.getElementById('link').value=location.origin+parts[1]+'?host='+encodeURIComponent(d.token);
+    out.hidden=false; msg.className='ok'; msg.textContent='Done. Bookmark this link and use it to open the room as host.';
+    document.getElementById('key').value='';
+  }catch(e){ msg.className='err'; msg.textContent='That didn\'t work: '+e.message+'. Check the API key and try again.'; }
+};
+document.getElementById('copy').onclick=function(){ var t=document.getElementById('link'); t.select(); navigator.clipboard&&navigator.clipboard.writeText(t.value); this.textContent='Copied ✓'; };
+</script>
+</body></html>
