@@ -1,0 +1,64 @@
+---
+layout: default
+title: The Sankofa Cypher
+permalink: /cypher/
+full_width: true
+---
+<header class="page-header">
+  <h1>The Sankofa Cypher</h1>
+</header>
+
+<p class="cypher-intro">A monthly gathering of writers, poets, and truth-tellers. Pull up a chair, <strong>bring a piece</strong>, and pass the mic. No downloads, no accounts — just your name, your camera, and your voice.</p>
+
+<div class="cypher-stage" id="cypher-stage">
+  <div class="cypher-door" id="cypher-door">
+    <span class="door-mark">{% include sankofa-heart.svg %}</span>
+    <h2>Enter the Cypher</h2>
+    <p>Your browser will ask to use your camera and microphone. You'll wait at the door until the host lets you in.</p>
+    <button class="btn" id="cypher-join" type="button">Step Inside</button>
+  </div>
+  <div class="cypher-frame" id="cypher-frame"></div>
+</div>
+<div class="cypher-tools">
+  <button type="button" id="cypher-theater">Expand</button>
+  <button type="button" id="cypher-full">Full Screen</button>
+</div>
+
+<div class="cypher-notes">
+  <div><h3>When</h3><p>Once a month. Follow the site to get the date and time in your inbox.</p></div>
+  <div><h3>How</h3><p>Tap <em>Step Inside</em>, enter your name, and allow camera and mic. Works best in Chrome, Safari, or Edge.</p></div>
+  <div><h3>Etiquette</h3><p>Mute when you're not reading. Snaps welcome. Hold space for every voice.</p></div>
+</div>
+
+<script src="https://unpkg.com/@daily-co/daily-js"></script>
+<script>
+(function(){
+  var ROOM='https://simplysankofa.daily.co/Sankofa_Cypher';
+  var stage=document.getElementById('cypher-stage'), door=document.getElementById('cypher-door'),
+      holder=document.getElementById('cypher-frame'), call=null;
+  document.getElementById('cypher-join').addEventListener('click', function(){
+    if(call) return;
+    call = window.DailyIframe.createFrame(holder, {
+      showLeaveButton: true, showFullscreenButton: true,
+      iframeStyle: { width:'100%', height:'100%', border:'0' },
+      theme: { colors: {
+        accent:'#c9a227', accentText:'#0b0b0b', background:'#0b0b0b', backgroundAccent:'#161616',
+        baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
+        mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
+    });
+    call.join({ url: ROOM });
+    door.style.display='none';
+    call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
+  });
+  var th=document.getElementById('cypher-theater');
+  th.addEventListener('click', function(){
+    var on=stage.classList.toggle('theater'); stage.style.height=''; th.textContent = on ? 'Shrink' : 'Expand';
+    if(on) stage.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  document.getElementById('cypher-full').addEventListener('click', function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(stage.requestFullscreen) stage.requestFullscreen();
+    else if(stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+  });
+})();
+</script>
