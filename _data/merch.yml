@@ -5,7 +5,7 @@
   status: coming-soon
   price: ""
   url: ""
-- name: "Juke Joint Mug"
+- name: "Sankofa Sips Mug"
   image: ../aliens/spoken-word.webp
   blurb: "Your morning coffee, served with a side of soul. Black and gold, built for long writing sessions."
   status: coming-soon
@@ -17,9 +17,9 @@
   status: coming-soon
   price: ""
   url: ""
-- name: "Poetry Prints"
+- name: "The Sankofa Survival Guide"
   image: ../aliens/poetry.webp
-  blurb: "Selected poems, printed and ready to frame. Words for your walls."
+  blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
   status: coming-soon
   price: ""
   url: ""
