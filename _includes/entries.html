@@ -39,26 +39,35 @@
 (function(){
   var shell=document.querySelector('.entries-shell'); if(!shell) return;
   var box=shell.querySelector('.entries'), rail=shell.querySelector('.orbit-rail'), comet=rail.querySelector('.comet');
-  var last=0, t;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last=box.scrollTop, t, lastSpark=0, HEAD=9, IDLE=46;
+  function headY(){ var max=box.scrollHeight-box.clientHeight; return max>0 ? (box.scrollTop/max)*(rail.clientHeight-HEAD) : 0; }
+  function spark(y){
+    if(reduce) return; var now=Date.now(); if(now-lastSpark<45) return; lastSpark=now;
+    var s=document.createElement('span'); s.className='spark';
+    s.style.left=(3+(Math.random()*6-3))+'px'; s.style.top=(y+4)+'px';
+    s.style.setProperty('--dx',(Math.random()*16-8)+'px'); s.style.setProperty('--dy',(Math.random()*14-7)+'px');
+    rail.appendChild(s); setTimeout(function(){ s.remove(); },950);
+  }
   function update(){
     var max=box.scrollHeight-box.clientHeight;
     shell.classList.toggle('scrollable', max>2);
-    var h=rail.clientHeight, ch=Math.max(28, h*box.clientHeight/Math.max(box.scrollHeight,1));
-    comet.style.height=ch+'px';
-    var y=max>0 ? (box.scrollTop/max)*(h-ch) : 0;
-    comet.style.transform='translateY('+y+'px)';
-    var dir=box.scrollTop-last; last=box.scrollTop;
-    if(dir){ comet.classList.toggle('down',dir>0); comet.classList.toggle('up',dir<0); shell.classList.add('moving');
-      clearTimeout(t); t=setTimeout(function(){shell.classList.remove('moving');},450); }
+    var y=headY(); comet.style.transform='translateY('+y+'px)';
+    var dy=box.scrollTop-last; last=box.scrollTop;
+    if(dy){
+      comet.classList.toggle('up', dy<0);
+      comet.style.setProperty('--tail', Math.min(130, IDLE+Math.abs(dy)*2.2)+'px');
+      shell.classList.add('moving'); spark(y);
+      clearTimeout(t); t=setTimeout(function(){ shell.classList.remove('moving'); comet.style.setProperty('--tail', IDLE+'px'); },220);
+    }
   }
   box.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   box.addEventListener('toggle',update,true);
-  // drag the comet / click the rail
   var drag=null;
   comet.addEventListener('pointerdown',function(e){ drag={y:e.clientY,s:box.scrollTop}; comet.setPointerCapture(e.pointerId); e.preventDefault(); });
   comet.addEventListener('pointermove',function(e){ if(!drag) return;
-    var max=box.scrollHeight-box.clientHeight, room=rail.clientHeight-comet.offsetHeight;
+    var max=box.scrollHeight-box.clientHeight, room=rail.clientHeight-HEAD;
     box.scrollTop=drag.s+(e.clientY-drag.y)*(room>0?max/room:0); });
   comet.addEventListener('pointerup',function(){ drag=null; });
   rail.addEventListener('click',function(e){ if(e.target===comet) return;

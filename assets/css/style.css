@@ -55,16 +55,32 @@ a:hover { color: var(--gold-soft); }
   background-size: 100% 300%; animation: nebula-flow 9s linear infinite; opacity: .55; transition: opacity .4s; }
 .entries-shell:hover .orbit-rail::before { opacity: 1; }
 @keyframes nebula-flow { from { background-position: 0 0; } to { background-position: 0 300%; } }
-.comet { display: none; position: absolute; left: 1px; top: 0; width: 5px; border-radius: 5px; cursor: grab; touch-action: none;
-  background: linear-gradient(180deg, rgba(43,179,168,0) 0%, rgba(43,179,168,.55) 45%, #e2c56b 85%, #fff 100%);
-  box-shadow: 0 0 6px rgba(226,197,107,.8), 0 0 16px rgba(43,179,168,.5);
-  transition: transform .12s ease-out, box-shadow .3s; animation: comet-pulse 3.2s ease-in-out infinite; }
-.comet.up { background: linear-gradient(0deg, rgba(43,179,168,0) 0%, rgba(43,179,168,.55) 45%, #e2c56b 85%, #fff 100%); }
+.comet { display: none; position: absolute; left: -1px; top: 0; width: 9px; height: 9px; border-radius: 50%; cursor: grab; touch-action: none; z-index: 2;
+  --tail: 46px;
+  background: radial-gradient(circle at 50% 50%, #fff 0 30%, #f6e3a1 45%, #e2c56b 70%, rgba(226,197,107,0) 100%);
+  box-shadow: 0 0 6px 2px rgba(255,248,220,.9), 0 0 16px 4px rgba(226,197,107,.65), 0 0 34px 8px rgba(43,179,168,.35);
+  transition: transform .1s linear, box-shadow .3s; animation: comet-pulse 2.6s ease-in-out infinite; }
+/* the tail: tapered, fading, trailing opposite to motion */
+.comet::before { content: ""; position: absolute; left: 50%; bottom: 45%; width: 7px; height: var(--tail);
+  transform: translateX(-50%); transform-origin: 50% 100%; pointer-events: none;
+  background: linear-gradient(to top, rgba(255,246,214,.95) 0%, rgba(226,197,107,.75) 18%, rgba(43,179,168,.5) 50%, rgba(155,93,229,.25) 78%, rgba(155,93,229,0) 100%);
+  clip-path: polygon(0 100%, 100% 100%, 62% 0, 38% 0); filter: blur(.6px);
+  transition: height .35s ease-out; }
+.comet::after { content: ""; position: absolute; left: 50%; bottom: 45%; width: 18px; height: calc(var(--tail) * .55); transform: translateX(-50%);
+  background: linear-gradient(to top, rgba(226,197,107,.35), rgba(43,179,168,.12) 60%, transparent); filter: blur(5px); border-radius: 50%; pointer-events: none;
+  transition: height .35s ease-out; }
+.comet.up::before { bottom: auto; top: 45%; background: linear-gradient(to bottom, rgba(255,246,214,.95) 0%, rgba(226,197,107,.75) 18%, rgba(43,179,168,.5) 50%, rgba(155,93,229,.25) 78%, rgba(155,93,229,0) 100%);
+  clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); }
+.comet.up::after { bottom: auto; top: 45%; background: linear-gradient(to bottom, rgba(226,197,107,.35), rgba(43,179,168,.12) 60%, transparent); }
 .comet:active { cursor: grabbing; }
 .entries-shell.scrollable .comet { display: block; }
-.entries-shell.moving .comet { box-shadow: 0 0 10px #fff, 0 0 24px rgba(226,197,107,.9), 0 0 40px rgba(155,93,229,.7); }
-@keyframes comet-pulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
-@media (prefers-reduced-motion: reduce) { .orbit-rail::before, .comet { animation: none; } }
+.entries-shell.moving .comet { box-shadow: 0 0 8px 3px #fff, 0 0 22px 6px rgba(226,197,107,.85), 0 0 44px 12px rgba(155,93,229,.45); }
+@keyframes comet-pulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+/* stardust shed by the comet */
+.spark { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff6d6; box-shadow: 0 0 4px #e2c56b; pointer-events: none;
+  animation: spark-fade .9s ease-out forwards; }
+@keyframes spark-fade { from { opacity: 1; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .orbit-rail::before, .comet { animation: none; } .spark { display: none; } }
 .entries-title { font-family: var(--sans); font-size: 11px; letter-spacing: .3em; color: var(--gold); margin: 0 0 4px; font-weight: 600; }
 .entries-sub { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0 0 12px; }
 .entries-title + .entries-month { margin-top: 10px; }
