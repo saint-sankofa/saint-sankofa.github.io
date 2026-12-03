@@ -588,3 +588,5 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .rsvp-box h3 { color: var(--gold); }
 .rsvp-select { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); }
 .cy-feature-cta { margin: 6px 0 16px !important; }
+
+.vc-caption { margin: 6px 0 0; font-family: var(--typewriter); font-size: 13px; line-height: 1.55; color: var(--white-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
