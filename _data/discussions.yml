@@ -1,0 +1,35 @@
+- slug: pet-peeves
+  title: "Top Poetry Pet Peeves"
+  icon: ani-bere-enso-gya
+  prompt: "What makes you cringe on the page or at the mic? Clichés, performance tics, open-mic etiquette — air it out (with love)."
+- slug: poets-we-need-to-know
+  title: "Poets We Need To Know"
+  icon: mekyia-wo
+  prompt: "Put us on. Who should every writer be reading or hearing right now — living or ancestor, famous or underground? Tell us why."
+- slug: writing-struggles
+  title: "What Are Your Biggest Writing Struggles?"
+  icon: aya
+  prompt: "Blocks, doubt, time, revision, finishing, sharing. Name what you're up against — and if you've found a way through, pass it on."
+- slug: trauma-poetry
+  title: "Thoughts on “Trauma” Poetry?"
+  icon: akoma
+  prompt: "Healing or spectacle? Testimony or expectation? Where do you stand on writing (and being asked to write) from pain?"
+- slug: why-i-write
+  title: "Why Do You Write Poetry?"
+  icon: sunsum
+  prompt: "What keeps you coming back to the page? Tell us your why."
+- slug: prompts
+  title: "New Poetry Prompts"
+  icon: akoben
+  prompt: "Drop a prompt for the community — a line, an image, a form, a challenge. Reply under any prompt with what it pulled out of you."
+- slug: collaborative-writing
+  title: "Collaborative Writing"
+  icon: nkonsonkonson
+  oldest_first: true
+  rules: "Stanzas only — no commentary. Start a new poem with a stanza, or reply to keep a poem going. Replies read in order, oldest first."
+  prompt: "Write a stanza and let other poets pick up the poem in the replies."
+- slug: open-floor
+  title: "The Open Floor"
+  icon: dono
+  open: true
+  prompt: "Start your own discussion. Every new post here begins a new conversation — give it a clear first line so folks know what you're asking, and reply to join in."
