@@ -13,7 +13,7 @@ full_width: true
   {% for m in site.data.merch %}
   <article class="merch-card">
     <div class="merch-img">
-      <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="{{ m.name }} preview" loading="lazy">
+      <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="" loading="lazy">
       {% unless m.status == 'available' %}<span class="merch-badge">Coming Soon</span>{% endunless %}
     </div>
     <h2>{{ m.name }}</h2>
@@ -41,4 +41,4 @@ full_width: true
   <p class="merch-alt">Can't wait? You can support the work anytime at <a href="https://cash.app/$Tariq43" target="_blank" rel="noopener">$Tariq43</a> on Cash App.</p>
 </section>
 
-<p class="merch-note">Product images are previews. Final designs may differ.</p>
+<p class="merch-note">Product photos coming when the shop opens.</p>
