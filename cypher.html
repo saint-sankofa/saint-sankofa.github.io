@@ -25,11 +25,27 @@ full_width: true
 </div>
 
 <div class="cypher-notes">
-  <div><h3>When</h3><p>Once a month. <a href="#notify">Sign up below</a> to get a heads-up when we go live.</p></div>
+  <div><h3>When</h3><p>The third Friday of every month, 7–9 PM Eastern. <a href="#dates">See all dates</a> or <a href="#notify">get a heads-up</a> when we go live.</p></div>
   <div><h3>How</h3><p>Tap <em>Step Inside</em>, enter your name, and allow camera and mic. Works best in Chrome, Safari, or Edge.</p></div>
   <div><h3>Etiquette</h3><p>Mute when you're not reading. Snaps welcome. Hold space for every voice.</p></div>
 </div>
 
+
+<section class="ws-section" id="dates" style="margin-top:44px">
+  <h2 class="ws-h">Cypher Dates</h2>
+  <p class="ws-reg-intro">Every third Friday, 7:00–9:00 PM Eastern. Free and open to all.</p>
+  <div class="ws-dates">
+    {% assign today = site.time | date: '%Y-%m-%d' %}
+    {% for d in site.data.cypher %}{% assign dd = d | date: '%Y-%m-%d' %}
+    <div class="ws-date{% if dd < today %} is-past{% endif %}">
+      <span class="ws-mon">{{ d | date: '%b %Y' }}</span>
+      <span class="ws-day">{{ d | date: '%-d' }}</span>
+      <span class="ws-dow">Friday</span>
+      <span class="ws-due">7–9 PM ET</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
 <section class="cypher-signup" id="notify">
   <h3>Get the Call</h3>
