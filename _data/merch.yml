@@ -1,24 +1,24 @@
 # Merch items. When a product is ready, set status: available, add a price, and paste the store link into url.
 - name: "The Sankofa Journal"
-  image: journal.svg
+  image: ../aliens/journal.webp
   blurb: "A black hardcover with the gold Sankofa heart. For the poems that come at 3 a.m."
   status: coming-soon
   price: ""
   url: ""
 - name: "Juke Joint Mug"
-  image: mug.svg
+  image: ../aliens/spoken-word.webp
   blurb: "Your morning coffee, served with a side of soul. Black and gold, built for long writing sessions."
   status: coming-soon
   price: ""
   url: ""
 - name: "Big Black Sugar Tee"
-  image: tee.svg
+  image: ../aliens/music.webp
   blurb: "Wear the other side of the coin. Soft black cotton, gold Sankofa heart."
   status: coming-soon
   price: ""
   url: ""
 - name: "Poetry Prints"
-  image: print.svg
+  image: ../aliens/poetry.webp
   blurb: "Selected poems, printed and ready to frame. Words for your walls."
   status: coming-soon
   price: ""
