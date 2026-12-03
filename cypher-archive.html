@@ -1,0 +1,29 @@
+---
+layout: default
+title: Cypher Archive
+permalink: /cypher/archive/
+full_width: true
+---
+<nav class="disc-crumb"><a href="{{ '/cypher/' | relative_url }}">← The Sankofa Cypher</a></nav>
+<header class="page-header">
+  <h1>Cypher Archive</h1>
+</header>
+<p class="cypher-intro">Missed a night? Every recorded Cypher lives here. Go back and get it.</p>
+{% assign sessions = site.categories['cypher-archive'] %}
+{% if sessions and sessions.size > 0 %}
+<div class="video-grid">
+  {% for v in sessions %}
+  <a class="video-card" href="{{ v.url | relative_url }}">
+    <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+    <h3>{{ v.title }}</h3>
+    <p class="pl-date">{{ v.date | date: '%B %-d, %Y' }}{% if v.theme %} · “{{ v.theme }}”{% endif %}</p>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="cy-feature">
+  <p class="kicker">Coming soon</p>
+  <h2>The First Recording</h2>
+  <p>Recordings will appear here after each Cypher, starting with the Open House Cypher on Friday, December 18, 2026.</p>
+</div>
+{% endif %}

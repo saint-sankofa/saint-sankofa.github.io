@@ -26,9 +26,10 @@ button{margin-top:18px;padding:12px 22px;background:#c9a227;color:#0b0b0b;border
 <input id="key" type="password" autocomplete="off" placeholder="Daily dashboard → Developers → API key">
 <label for="room">Room</label>
 <select id="room">
-  <option value="Sankofa_Workshops|/workshops/">Sankofa Workshops</option>
   <option value="Sankofa_Cypher|/cypher/">Sankofa Cypher</option>
+  <option value="Sankofa_Workshops|/workshops/">Sankofa Workshops</option>
 </select>
+<label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:#cfc8b8"><input id="rec" type="checkbox" checked style="width:auto"> Let me record sessions (adds a Record button for you only)</label>
 <label for="name">Your display name in the room</label>
 <input id="name" value="Dr. Sankofa (Host)">
 <button id="go" type="button">Make My Host Link</button>
@@ -49,8 +50,8 @@ document.getElementById('go').onclick=async function(){
   try{
     var r=await fetch('https://api.daily.co/v1/meeting-tokens',{method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
-      body:JSON.stringify({properties:{room_name:parts[0],is_owner:true,user_name:document.getElementById('name').value||'Host',
-        exp:Math.floor(new Date('2028-01-01T05:00:00Z').getTime()/1000)}})});
+      body:JSON.stringify({properties:Object.assign({room_name:parts[0],is_owner:true,user_name:document.getElementById('name').value||'Host',
+        exp:Math.floor(new Date('2028-01-01T05:00:00Z').getTime()/1000)}, document.getElementById('rec').checked?{enable_recording:'cloud'}:{})})});
     var d=await r.json();
     if(!r.ok||!d.token){ throw new Error(d.info||d.error||('Daily said '+r.status)); }
     document.getElementById('link').value=location.origin+parts[1]+'?host='+encodeURIComponent(d.token);
