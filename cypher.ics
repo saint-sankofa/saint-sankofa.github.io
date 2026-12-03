@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /cypher.ics
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Simply Sankofa//Cypher//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sankofa Cypher
+{% include ics-tz.txt %}{% for c in site.data.cypher %}{% assign d = c.date | date: '%Y%m%d' %}BEGIN:VEVENT
+UID:cypher-{{ d }}@simplysankofa.com
+DTSTAMP:{{ site.time | date: '%Y%m%dT%H%M%SZ' }}
+DTSTART;TZID=America/New_York:{{ d }}T190000
+DTEND;TZID=America/New_York:{{ d }}T210000
+SUMMARY:{% if c.title %}{{ c.title }} — Sankofa Cypher{% else %}Sankofa Cypher{% endif %}
+DESCRIPTION:{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading. Join at {{ site.url }}/cypher/
+LOCATION:{{ site.url }}/cypher/
+URL:{{ site.url }}/cypher/
+END:VEVENT
+{% endfor %}END:VCALENDAR

@@ -75,6 +75,7 @@ full_width: true
       <span class="ws-due">Pay by {{ w.due | date: '%b %-d' }}</span>
       <div class="ws-meter" aria-hidden="true"><span></span></div>
       <span class="ws-seats" aria-live="polite">{{ site.workshop_seats }} of {{ site.workshop_seats }} seats open</span>
+      {% unless wd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="workshop" data-date="{{ wd }}" data-title="Sankofa Workshop" data-desc="Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Tuition $25 via Cash App ($Tariq43) by {{ w.due | date: '%B %-d' }}." data-url="{{ site.url }}/workshops/#room">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
@@ -97,6 +98,11 @@ full_width: true
     <h3>You're registered. ◆</h3>
     <p>Last step: send your <strong>$25</strong> tuition via Cash App by the 15th of the month before your workshop. Put your name and "Workshop" in the note.</p>
     <a class="btn" href="https://cash.app/$Tariq43/25" target="_blank" rel="noopener">Pay $25 · $Tariq43</a>
+    <div class="ws-thanks-cal" id="ws-thanks-cal" hidden>
+      <p>Put your workshop on your calendar:</p>
+      <a class="btn btn-ghost" id="ws-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <button class="btn btn-ghost" id="ws-ical" type="button">Apple / Outlook</button>
+    </div>
   </div>
 
   <form class="cs-form ws-form" id="ws-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
@@ -132,10 +138,21 @@ full_width: true
 
 
 
+{% include add-to-cal.html %}
 <script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
 (function(){
-  if(/[?&]registered=1/.test(location.search)){ document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false; }
+  if(/[?&]registered=1/.test(location.search)){
+    document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false;
+    var picked=''; try{ picked=sessionStorage.getItem('ws-picked')||''; }catch(e){}
+    if(/^\d{4}-\d{2}-\d{2}$/.test(picked)){
+      var ev={kind:'workshop',date:picked,title:'Sankofa Workshop',desc:'Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Join on the Workshops page.',url:'{{ site.url }}/workshops/#room'};
+      document.getElementById('ws-gcal').href=SSCal.google(ev);
+      document.getElementById('ws-ical').onclick=function(){ SSCal.ics(ev); };
+      document.getElementById('ws-thanks-cal').hidden=false;
+    }
+  }
+  document.getElementById('ws-form').addEventListener('submit',function(){ try{ sessionStorage.setItem('ws-picked', this.querySelector('select[name=workshop_date]').value); }catch(e){} }, true);
   /* ---- live seat meter ---- */
   var API={{ site.workshop_api | default: '' | jsonify }}, CAP={{ site.workshop_seats | default: 10 }};
   var tiles=[].slice.call(document.querySelectorAll('.ws-date')), form=document.getElementById('ws-form'),

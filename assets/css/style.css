@@ -568,3 +568,16 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cy-feature h2 { font-family: 'Oswald', var(--sans); font-weight: 200; letter-spacing: .26em; text-transform: uppercase; font-size: clamp(26px, 4vw, 38px); margin: 6px 0 4px; }
 .cy-feature-theme { font-family: var(--serif); font-size: 24px; color: var(--gold-soft); margin: 0 0 12px; }
 .cy-feature > p:last-child { max-width: 620px; margin: 0 auto; color: var(--white-dim); line-height: 1.65; }
+
+/* Add to calendar */
+.cal-wrap { position: relative; margin-top: 10px; }
+.cal-btn { background: none; border: 1px solid rgba(201,162,39,.4); color: var(--gold); font: 500 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; }
+.cal-btn:hover { border-color: var(--gold); background: rgba(201,162,39,.08); }
+.cal-menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); min-width: 180px; background: #111; border: 1px solid rgba(201,162,39,.5); box-shadow: 0 10px 30px rgba(0,0,0,.6); display: flex; flex-direction: column; }
+.cal-menu a, .cal-menu button { display: block; text-align: left; padding: 10px 14px; color: var(--white); background: none; border: 0; font: 13px var(--sans); cursor: pointer; text-decoration: none; }
+.cal-menu a:hover, .cal-menu button:hover { background: rgba(201,162,39,.12); color: var(--gold); }
+.cal-menu a + button { border-top: 1px solid var(--line); }
+.cal-all { text-align: center; margin: -8px 0 22px; }
+.ws-thanks-cal { margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.ws-thanks-cal p { width: 100%; margin: 0 0 4px; }
+.ws-thanks-cal .btn { cursor: pointer; font-family: var(--sans); }

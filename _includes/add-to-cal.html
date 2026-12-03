@@ -1,0 +1,35 @@
+<script>
+window.SSCal=(function(){
+  var TZ=`{% include ics-tz.txt %}`;
+  function ymd(iso){ return iso.replace(/-/g,''); }
+  function google(e){
+    var d=ymd(e.date);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+
+      '&dates='+d+'T190000/'+d+'T210000&ctz=America/New_York&details='+encodeURIComponent(e.desc+'\n'+e.url)+'&location='+encodeURIComponent(e.url);
+  }
+  function ics(e){
+    var d=ymd(e.date), now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simply Sankofa//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',TZ.trim().split(/\r?\n/).join("\r\n"),
+      'BEGIN:VEVENT','UID:'+e.kind+'-'+d+'@simplysankofa.com','DTSTAMP:'+now,
+      'DTSTART;TZID=America/New_York:'+d+'T190000','DTEND;TZID=America/New_York:'+d+'T210000',
+      'SUMMARY:'+e.title,'DESCRIPTION:'+(e.desc+' '+e.url).replace(/,/g,'\\,'),'LOCATION:'+e.url,'URL:'+e.url,
+      'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:'+e.title+' starts in 1 hour','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));
+    a.download=e.kind+'-'+e.date+'.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500);
+  }
+  function menu(btn,e){
+    var open=document.querySelector('.cal-menu'); if(open){ var same=open.previousSibling===btn; open.remove(); if(same) return; }
+    var m=document.createElement('div'); m.className='cal-menu';
+    m.innerHTML='<a href="'+google(e)+'" target="_blank" rel="noopener">Google Calendar</a><button type="button">Apple / Outlook (.ics)</button>';
+    m.querySelector('button').onclick=function(){ ics(e); m.remove(); };
+    btn.parentNode.insertBefore(m, btn.nextSibling);
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.cal-btn');
+    if(b){ ev.preventDefault(); menu(b,{kind:b.dataset.kind,date:b.dataset.date,title:b.dataset.title,desc:b.dataset.desc,url:b.dataset.url}); return; }
+    if(!ev.target.closest('.cal-menu')){ var o=document.querySelector('.cal-menu'); if(o) o.remove(); }
+  });
+  return { google:google, ics:ics };
+})();
+</script>
