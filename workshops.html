@@ -10,8 +10,8 @@ full_width: true
 <p class="cypher-intro">A monthly online writing workshop for poets who are ready to go deeper. Bring <strong>one poem</strong>, leave with sharper tools, fresh pages, and a circle of writers who take the work as seriously as you do.</p>
 
 <div class="ws-facts">
-  <div><span class="ws-k">When</span><span class="ws-v">Monthly</span><span class="ws-s">2 hours, live online</span></div>
-  <div><span class="ws-k">Tuition</span><span class="ws-v">$25</span><span class="ws-s">Due by the 15th of the month</span></div>
+  <div><span class="ws-k">When</span><span class="ws-v">Fridays</span><span class="ws-s">7–9 PM Eastern, once a month</span></div>
+  <div><span class="ws-k">Tuition</span><span class="ws-v">$25</span><span class="ws-s">Due the 15th of the month before</span></div>
   <div><span class="ws-k">Group size</span><span class="ws-v">10 max</span><span class="ws-s">Small by design</span></div>
   <div><span class="ws-k">Where</span><span class="ws-v">Right here</span><span class="ws-s">In the workshop room below</span></div>
 </div>
@@ -40,6 +40,24 @@ full_width: true
   </div>
 </section>
 
+
+<section class="ws-section" id="dates">
+  <h2 class="ws-h">2027 Workshop Dates</h2>
+  <p class="ws-reg-intro">All workshops run 7:00–9:00 PM Eastern. Tuition is due by the 15th of the month <em>before</em> your workshop.</p>
+  <div class="ws-dates">
+    {% assign today = site.time | date: '%Y-%m-%d' %}
+    {% for w in site.data.workshops %}
+    {% assign wd = w.date | date: '%Y-%m-%d' %}
+    <div class="ws-date{% if wd < today %} is-past{% endif %}">
+      <span class="ws-mon">{{ w.date | date: '%b' }}</span>
+      <span class="ws-day">{{ w.date | date: '%-d' }}</span>
+      <span class="ws-dow">Friday</span>
+      <span class="ws-due">Pay by {{ w.due | date: '%b %-d' }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="ws-section ws-lead">
   <img class="ws-photo" src="{{ '/assets/img/profile.webp' | relative_url }}" alt="Dr. Al-Tariq Toussaint Sankofa">
   <div>
@@ -51,11 +69,11 @@ full_width: true
 
 <section class="ws-section ws-register" id="register">
   <h2 class="ws-h">Reserve Your Seat</h2>
-  <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $25 tuition by Cash App by the <strong>15th of the month</strong> to hold your spot.</p>
+  <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $25 tuition by Cash App by the <strong>15th of the month before</strong> your workshop to hold your spot.</p>
 
   <div class="ws-thanks" id="ws-thanks" hidden>
     <h3>You're registered. ◆</h3>
-    <p>Last step: send your <strong>$25</strong> tuition via Cash App by the 15th. Put your name and "Workshop" in the note.</p>
+    <p>Last step: send your <strong>$25</strong> tuition via Cash App by the 15th of the month before your workshop. Put your name and "Workshop" in the note.</p>
     <a class="btn" href="https://cash.app/$Tariq43/25" target="_blank" rel="noopener">Pay $25 · $Tariq43</a>
   </div>
 
@@ -78,7 +96,13 @@ full_width: true
       </select>
     </label>
     <label class="ws-field"><span>Location (city, state)</span><input type="text" name="location" required autocomplete="address-level2"></label>
-    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $25, paid via Cash App to $Tariq43 by the 15th of the month, and that seats are limited to 10.</label>
+    <label class="ws-field full"><span>Which workshop?</span>
+      <select name="workshop_date" required>
+        <option value="" disabled selected>Choose a date</option>
+        {% for w in site.data.workshops %}{% assign wd = w.date | date: '%Y-%m-%d' %}{% if wd >= today %}<option>{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET</option>{% endif %}{% endfor %}
+      </select>
+    </label>
+    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $25, paid via Cash App to $Tariq43 by the 15th of the month before my workshop, and that seats are limited to 10.</label>
     <button class="btn full" type="submit">Register</button>
   </form>
 </section>
