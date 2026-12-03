@@ -1,5 +1,10 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
 - date: 2026-12-03
+  title: "Open House Cypher — Friday, Dec. 18"
+  text: "Our first Cypher: 7–9 PM Eastern. Theme: “Looking Back.” Everyone's welcome. Bring a poem or just come listen."
+  link: /cypher/
+  link_text: "See the Cypher"
+- date: 2026-12-03
   title: "Sankofa Workshops are here"
   text: "A monthly two-hour online writing workshop, limited to 10 writers. Bring one poem; leave with sharper tools."
   link: /workshops/

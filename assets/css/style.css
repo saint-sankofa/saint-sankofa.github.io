@@ -560,3 +560,11 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .disc-starters ul { margin: 0; padding: 0; list-style: none; }
 .disc-starters li { position: relative; padding: 6px 0 6px 20px; color: var(--white); font-family: var(--serif); font-size: 18px; line-height: 1.45; border-bottom: 1px solid rgba(255,255,255,.05); }
 .disc-starters li::before { content: "◆"; position: absolute; left: 0; top: 9px; font-size: 9px; color: var(--teal); }
+
+.ws-date.is-special { border-color: rgba(201,162,39,.7); background: radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.12), transparent 70%); }
+.cy-title { margin-top: 10px; font-family: var(--serif); font-size: 16px; color: var(--white); text-align: center; line-height: 1.2; }
+.cy-theme { font-size: 11px; color: var(--gold); text-align: center; margin-top: 3px; }
+.cy-feature { border: 1px solid rgba(201,162,39,.55); padding: 30px 28px; margin: 0 0 30px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(43,179,168,.1), transparent 70%); }
+.cy-feature h2 { font-family: 'Oswald', var(--sans); font-weight: 200; letter-spacing: .26em; text-transform: uppercase; font-size: clamp(26px, 4vw, 38px); margin: 6px 0 4px; }
+.cy-feature-theme { font-family: var(--serif); font-size: 24px; color: var(--gold-soft); margin: 0 0 12px; }
+.cy-feature > p:last-child { max-width: 620px; margin: 0 auto; color: var(--white-dim); line-height: 1.65; }
