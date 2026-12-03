@@ -16,7 +16,7 @@
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
   var until=parseInt(get()||'0',10);
   if (until==-1 || Date.now()<until) return;           // followed already, or closed recently
-  setTimeout(function(){ pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }, 3500);
+  setTimeout(function(){ pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }, document.getElementById('ss-intro') ? 9000 : 3500);
   function close(days){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },300); set(String(Date.now()+days*864e5)); }
   pop.querySelector('.fp-close').addEventListener('click', function(){ close(DAYS); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) close(DAYS); });

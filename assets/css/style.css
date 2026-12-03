@@ -623,4 +623,3 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 #ss-intro.ss-open { animation: ss-iris 1.2s cubic-bezier(.7,0,.3,1) forwards; }
 #ss-intro.ss-open .ss-ship-wrap, #ss-intro.ss-open .ss-skip, #ss-intro.ss-open .ss-intro-title { opacity: 0; transition: opacity .25s; }
 @keyframes ss-iris { from { --ss-r: 0%; } to { --ss-r: 150%; } }
-@supports not (background: paint(x)) { }
