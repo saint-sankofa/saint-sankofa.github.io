@@ -42,6 +42,7 @@ full_width: true
 <section class="ws-section" id="dates" style="margin-top:44px">
   <h2 class="ws-h">Cypher Dates</h2>
   <p class="ws-reg-intro">Every third Friday, 7:00–9:00 PM Eastern. Free and open to all.</p>
+  <p class="cal-all"><a class="btn btn-ghost" href="{{ '/cypher.ics' | relative_url }}" download>＋ Add all Cypher dates to my calendar</a></p>
   <div class="ws-dates">
     {% assign today = site.time | date: '%Y-%m-%d' %}
     {% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}
@@ -52,6 +53,7 @@ full_width: true
       <span class="ws-due">7–9 PM ET</span>
       {% if c.title %}<span class="cy-title">{{ c.title }}</span>{% endif %}
       {% if c.theme %}<span class="cy-theme">Theme: “{{ c.theme }}”</span>{% endif %}
+      {% unless dd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="cypher" data-date="{{ dd }}" data-title="{% if c.title %}{{ c.title }} — {% endif %}Sankofa Cypher" data-desc="{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
@@ -86,6 +88,7 @@ full_width: true
   <a class="btn" href="https://cash.app/$Tariq43" target="_blank" rel="noopener">Give via Cash App · $Tariq43</a>
 </div>
 
+{% include add-to-cal.html %}
 <script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
 (function(){
