@@ -48,11 +48,13 @@ full_width: true
     {% assign today = site.time | date: '%Y-%m-%d' %}
     {% for w in site.data.workshops %}
     {% assign wd = w.date | date: '%Y-%m-%d' %}
-    <div class="ws-date{% if wd < today %} is-past{% endif %}">
+    <div class="ws-date{% if wd < today %} is-past{% endif %}" data-key="{{ wd }}" data-taken="{{ w.taken | default: 0 }}">
       <span class="ws-mon">{{ w.date | date: '%b' }}</span>
       <span class="ws-day">{{ w.date | date: '%-d' }}</span>
       <span class="ws-dow">Friday</span>
       <span class="ws-due">Pay by {{ w.due | date: '%b %-d' }}</span>
+      <div class="ws-meter" aria-hidden="true"><span></span></div>
+      <span class="ws-seats" aria-live="polite">{{ site.workshop_seats }} of {{ site.workshop_seats }} seats open</span>
     </div>
     {% endfor %}
   </div>
@@ -81,6 +83,7 @@ full_width: true
     <input type="hidden" name="_subject" value="New Sankofa Workshop registration">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" value="{{ site.url }}/workshops/?registered=1#register">
+    <input type="hidden" name="workshop" id="ws-label">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <label class="ws-field full"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
     <label class="ws-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
@@ -99,7 +102,7 @@ full_width: true
     <label class="ws-field full"><span>Which workshop?</span>
       <select name="workshop_date" required>
         <option value="" disabled selected>Choose a date</option>
-        {% for w in site.data.workshops %}{% assign wd = w.date | date: '%Y-%m-%d' %}{% if wd >= today %}<option>{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET</option>{% endif %}{% endfor %}
+        {% for w in site.data.workshops %}{% assign wd = w.date | date: '%Y-%m-%d' %}{% if wd >= today %}<option value="{{ wd }}" data-label="{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET">{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET</option>{% endif %}{% endfor %}
       </select>
     </label>
     <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $25, paid via Cash App to $Tariq43 by the 15th of the month before my workshop, and that seats are limited to 10.</label>
@@ -129,6 +132,36 @@ full_width: true
 <script>
 (function(){
   if(/[?&]registered=1/.test(location.search)){ document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false; }
+  /* ---- live seat meter ---- */
+  var API={{ site.workshop_api | default: '' | jsonify }}, CAP={{ site.workshop_seats | default: 10 }};
+  var tiles=[].slice.call(document.querySelectorAll('.ws-date')), form=document.getElementById('ws-form'),
+      sel=form.querySelector('select[name=workshop_date]'), err=document.createElement('p');
+  err.className='cs-err full'; err.hidden=true; form.insertBefore(err, form.querySelector('button[type=submit]'));
+  function paint(counts){
+    tiles.forEach(function(t){
+      var taken=Math.min(CAP, counts[t.dataset.key]!=null ? +counts[t.dataset.key] : +t.dataset.taken), left=CAP-taken;
+      t.querySelector('.ws-meter span').style.width=(taken/CAP*100)+'%';
+      t.classList.toggle('is-full', left<=0); t.classList.toggle('is-low', left>0 && left<=3);
+      t.querySelector('.ws-seats').textContent = left<=0 ? 'Sold out' : (left+' of '+CAP+' seats open');
+      var o=sel.querySelector('option[value="'+t.dataset.key+'"]');
+      if(o){ o.disabled=left<=0; o.textContent=o.dataset.label+(left<=0?' — SOLD OUT':''); }
+    });
+  }
+  paint({});
+  function load(){ if(!API) return; fetch(API+'?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ if(d&&d.counts) paint(d.counts); }).catch(function(){}); }
+  load();
+  form.addEventListener('submit', function(e){
+    var o=sel.options[sel.selectedIndex]; document.getElementById('ws-label').value=o?o.dataset.label||'':'';
+    if(!API || form.dataset.ok) return;
+    e.preventDefault(); err.hidden=true;
+    var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Saving your seat…';
+    var fd=new FormData(form), body=new URLSearchParams();
+    ['name','email','phone','years_writing','location','workshop_date'].forEach(function(k){ body.append(k, fd.get(k)||''); });
+    fetch(API,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(d){
+      if(d && d.full){ err.textContent='Sorry, that workshop just filled up. Please choose another date.'; err.hidden=false; btn.disabled=false; btn.textContent='Register'; if(d.counts) paint(d.counts); return; }
+      form.dataset.ok='1'; form.submit();
+    }).catch(function(){ form.dataset.ok='1'; form.submit(); });
+  });
   var ROOM='https://simplysankofa.daily.co/Sankofa_Workshops';
   var stage=document.getElementById('ws-stage'), door=document.getElementById('ws-door'), holder=document.getElementById('ws-frame'), call=null;
   document.getElementById('ws-join').addEventListener('click', function(){
