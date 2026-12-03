@@ -6,6 +6,8 @@
 {%- else -%}
   {%- assign entry_posts = site.posts -%}
 {%- endif -%}
+<div class="entries-shell">
+<div class="orbit-rail" aria-hidden="true"><span class="comet"></span></div>
 <aside class="entries" aria-label="Entries">
   <h2 class="entries-title">ENTRIES</h2>
   {% if sec %}<p class="entries-sub">{{ sec.label }}</p>{% endif %}
@@ -31,3 +33,37 @@
   <p class="entries-empty">No entries yet.</p>
   {% endif %}
 </aside>
+</div>
+
+<script>
+(function(){
+  var shell=document.querySelector('.entries-shell'); if(!shell) return;
+  var box=shell.querySelector('.entries'), rail=shell.querySelector('.orbit-rail'), comet=rail.querySelector('.comet');
+  var last=0, t;
+  function update(){
+    var max=box.scrollHeight-box.clientHeight;
+    shell.classList.toggle('scrollable', max>2);
+    var h=rail.clientHeight, ch=Math.max(28, h*box.clientHeight/Math.max(box.scrollHeight,1));
+    comet.style.height=ch+'px';
+    var y=max>0 ? (box.scrollTop/max)*(h-ch) : 0;
+    comet.style.transform='translateY('+y+'px)';
+    var dir=box.scrollTop-last; last=box.scrollTop;
+    if(dir){ comet.classList.toggle('down',dir>0); comet.classList.toggle('up',dir<0); shell.classList.add('moving');
+      clearTimeout(t); t=setTimeout(function(){shell.classList.remove('moving');},450); }
+  }
+  box.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  box.addEventListener('toggle',update,true);
+  // drag the comet / click the rail
+  var drag=null;
+  comet.addEventListener('pointerdown',function(e){ drag={y:e.clientY,s:box.scrollTop}; comet.setPointerCapture(e.pointerId); e.preventDefault(); });
+  comet.addEventListener('pointermove',function(e){ if(!drag) return;
+    var max=box.scrollHeight-box.clientHeight, room=rail.clientHeight-comet.offsetHeight;
+    box.scrollTop=drag.s+(e.clientY-drag.y)*(room>0?max/room:0); });
+  comet.addEventListener('pointerup',function(){ drag=null; });
+  rail.addEventListener('click',function(e){ if(e.target===comet) return;
+    var r=rail.getBoundingClientRect(), f=(e.clientY-r.top)/r.height;
+    box.scrollTo({top:f*(box.scrollHeight-box.clientHeight),behavior:'smooth'}); });
+  update();
+})();
+</script>
