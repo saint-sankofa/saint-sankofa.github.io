@@ -42,6 +42,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      {% if site.fastcomments_tenant %}<p class="footer-guestbook"><a href="{{ '/' | relative_url }}#guestbook">Leave a Word in the Guestbook →</a></p>{% endif %}
       <p><span class="gold">◆</span> SIMPLY SANKOFA &middot; &copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
       <p class="muted">Se wo were fi na wosankofa a yenkyi — it is not wrong to go back for what you forgot.</p>
     </div>
