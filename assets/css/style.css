@@ -543,3 +543,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .ws-dow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--white-dim); }
 .ws-due { margin-top: 10px; font-size: 11px; color: var(--muted); }
 .ws-date.is-past { opacity: .35; }
+
+.ws-meter { width: 80%; height: 4px; background: rgba(255,255,255,.08); border-radius: 4px; margin: 12px 0 6px; overflow: hidden; }
+.ws-meter span { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); box-shadow: 0 0 8px rgba(201,162,39,.6); transition: width .8s ease; }
+.ws-seats { font-size: 11px; letter-spacing: .06em; color: var(--teal); }
+.ws-date.is-low .ws-seats { color: var(--gold); }
+.ws-date.is-full .ws-seats { color: #e88; letter-spacing: .2em; text-transform: uppercase; }
+.ws-date.is-full .ws-meter span { background: #b55; box-shadow: none; }
