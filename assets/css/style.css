@@ -45,14 +45,26 @@ a:hover { color: var(--gold-soft); }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 48px; padding-top: 48px; padding-bottom: 80px; min-height: 60vh; align-items: start; }
 .content { min-width: 0; }
 
-.entries { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; border-left: 1px solid var(--line); padding-left: 18px; }
-.entries { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .3s; }
-.entries:hover { scrollbar-color: rgba(201,162,39,.55) transparent; }
-.entries::-webkit-scrollbar { width: 4px; }
-.entries::-webkit-scrollbar-track { background: transparent; }
-.entries::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
-.entries:hover::-webkit-scrollbar-thumb { background: rgba(201,162,39,.55); }
-.entries::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+.entries-shell { position: sticky; top: 96px; }
+.entries { max-height: calc(100vh - 120px); overflow-y: auto; padding-left: 18px; scrollbar-width: none; }
+.entries::-webkit-scrollbar { display: none; }
+/* Cosmic scroll rail: shimmering nebula line + comet thumb */
+.orbit-rail { position: absolute; left: -3px; top: 0; bottom: 0; width: 7px; cursor: pointer; z-index: 1; }
+.orbit-rail::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, rgba(155,93,229,.0), rgba(155,93,229,.55), rgba(43,179,168,.6), rgba(201,162,39,.55), rgba(155,93,229,.55), rgba(155,93,229,0));
+  background-size: 100% 300%; animation: nebula-flow 9s linear infinite; opacity: .55; transition: opacity .4s; }
+.entries-shell:hover .orbit-rail::before { opacity: 1; }
+@keyframes nebula-flow { from { background-position: 0 0; } to { background-position: 0 300%; } }
+.comet { display: none; position: absolute; left: 1px; top: 0; width: 5px; border-radius: 5px; cursor: grab; touch-action: none;
+  background: linear-gradient(180deg, rgba(43,179,168,0) 0%, rgba(43,179,168,.55) 45%, #e2c56b 85%, #fff 100%);
+  box-shadow: 0 0 6px rgba(226,197,107,.8), 0 0 16px rgba(43,179,168,.5);
+  transition: transform .12s ease-out, box-shadow .3s; animation: comet-pulse 3.2s ease-in-out infinite; }
+.comet.up { background: linear-gradient(0deg, rgba(43,179,168,0) 0%, rgba(43,179,168,.55) 45%, #e2c56b 85%, #fff 100%); }
+.comet:active { cursor: grabbing; }
+.entries-shell.scrollable .comet { display: block; }
+.entries-shell.moving .comet { box-shadow: 0 0 10px #fff, 0 0 24px rgba(226,197,107,.9), 0 0 40px rgba(155,93,229,.7); }
+@keyframes comet-pulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
+@media (prefers-reduced-motion: reduce) { .orbit-rail::before, .comet { animation: none; } }
 .entries-title { font-family: var(--sans); font-size: 11px; letter-spacing: .3em; color: var(--gold); margin: 0 0 4px; font-weight: 600; }
 .entries-sub { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0 0 12px; }
 .entries-title + .entries-month { margin-top: 10px; }
@@ -278,7 +290,9 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; gap: 40px; }
-  .entries { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 0; }
+  .entries-shell { position: static; }
+  .orbit-rail { display: none; }
+  .entries { max-height: none; border-top: 1px solid var(--line); padding: 28px 0 0; }
 }
 
 @media (max-width: 600px) {
