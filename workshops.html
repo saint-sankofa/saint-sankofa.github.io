@@ -1,0 +1,129 @@
+---
+layout: default
+title: Sankofa Workshops
+permalink: /workshops/
+full_width: true
+---
+<header class="page-header">
+  <h1>Sankofa Workshops</h1>
+</header>
+<p class="cypher-intro">A monthly online writing workshop for poets who are ready to go deeper. Bring <strong>one poem</strong>, leave with sharper tools, fresh pages, and a circle of writers who take the work as seriously as you do.</p>
+
+<div class="ws-facts">
+  <div><span class="ws-k">When</span><span class="ws-v">Monthly</span><span class="ws-s">2 hours, live online</span></div>
+  <div><span class="ws-k">Tuition</span><span class="ws-v">$25</span><span class="ws-s">Due by the 15th of the month</span></div>
+  <div><span class="ws-k">Group size</span><span class="ws-v">10 max</span><span class="ws-s">Small by design</span></div>
+  <div><span class="ws-k">Where</span><span class="ws-v">Right here</span><span class="ws-s">In the workshop room below</span></div>
+</div>
+
+<section class="ws-section">
+  <h2 class="ws-h">What Happens in the Room</h2>
+  <div class="ws-agenda">
+    <div class="ws-step">
+      <img src="{{ '/assets/img/adinkra/nea-onnim.svg' | relative_url }}" alt="" width="56" height="56">
+      <h3>The Lecture</h3>
+      <p class="ws-time">15 minutes</p>
+      <p>A focused craft talk to strengthen your technique, your approaches to the page, and your editing skills.</p>
+    </div>
+    <div class="ws-step">
+      <img src="{{ '/assets/img/adinkra/hwe-mu-dua.svg' | relative_url }}" alt="" width="56" height="56">
+      <h3>The Workshop</h3>
+      <p class="ws-time">Your poem, in the circle</p>
+      <p>Each writer brings <em>one</em> poem. We read it closely and give honest, generous, useful feedback.</p>
+    </div>
+    <div class="ws-step">
+      <img src="{{ '/assets/img/adinkra/sankofa-two.svg' | relative_url }}" alt="" width="56" height="56">
+      <h3>The Free-Write</h3>
+      <p class="ws-time">Fresh pages</p>
+      <p>A guided free-write session to loosen the hand, surprise yourself, and leave with new material.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ws-section ws-lead">
+  <img class="ws-photo" src="{{ '/assets/img/profile.webp' | relative_url }}" alt="Dr. Al-Tariq Toussaint Sankofa">
+  <div>
+    <p class="kicker">Your Workshop Leader</p>
+    <h2>Dr. Al-Tariq Toussaint Sankofa, Ph.D.</h2>
+    <p>A 15-year veteran English Composition instructor, spoken word artist, and performer. He teaches at North Carolina Central University in Durham, North Carolina, and brings both the classroom and the stage into every session.</p>
+  </div>
+</section>
+
+<section class="ws-section ws-register" id="register">
+  <h2 class="ws-h">Reserve Your Seat</h2>
+  <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $25 tuition by Cash App by the <strong>15th of the month</strong> to hold your spot.</p>
+
+  <div class="ws-thanks" id="ws-thanks" hidden>
+    <h3>You're registered. ◆</h3>
+    <p>Last step: send your <strong>$25</strong> tuition via Cash App by the 15th. Put your name and "Workshop" in the note.</p>
+    <a class="btn" href="https://cash.app/$Tariq43/25" target="_blank" rel="noopener">Pay $25 · $Tariq43</a>
+  </div>
+
+  <form class="cs-form ws-form" id="ws-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+    <input type="hidden" name="_subject" value="New Sankofa Workshop registration">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ site.url }}/workshops/?registered=1#register">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="ws-field full"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
+    <label class="ws-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="ws-field"><span>Phone number</span><input type="tel" name="phone" required autocomplete="tel"></label>
+    <label class="ws-field"><span>How long have you been writing?</span>
+      <select name="years_writing" required>
+        <option value="" disabled selected>Choose one</option>
+        <option>Less than a year</option>
+        <option>1–3 years</option>
+        <option>3–5 years</option>
+        <option>5–10 years</option>
+        <option>More than 10 years</option>
+      </select>
+    </label>
+    <label class="ws-field"><span>Location (city, state)</span><input type="text" name="location" required autocomplete="address-level2"></label>
+    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $25, paid via Cash App to $Tariq43 by the 15th of the month, and that seats are limited to 10.</label>
+    <button class="btn full" type="submit">Register</button>
+  </form>
+</section>
+
+<section class="ws-section" id="room">
+  <h2 class="ws-h">The Workshop Room</h2>
+  <p class="ws-reg-intro">On workshop day, come back here and step inside. Have your poem ready to share.</p>
+  <div class="cypher-stage" id="ws-stage">
+    <div class="cypher-door" id="ws-door">
+      <span class="door-mark">{% include sankofa-heart.svg %}</span>
+      <h2>Enter the Workshop</h2>
+      <p>For registered writers. Your browser will ask to use your camera and microphone.</p>
+      <button class="btn" id="ws-join" type="button">Step Inside</button>
+    </div>
+    <div class="cypher-frame" id="ws-frame"></div>
+  </div>
+  <div class="cypher-tools">
+    <button type="button" id="ws-theater">Expand</button>
+    <button type="button" id="ws-full">Full Screen</button>
+  </div>
+</section>
+
+<script src="https://unpkg.com/@daily-co/daily-js"></script>
+<script>
+(function(){
+  if(/[?&]registered=1/.test(location.search)){ document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false; }
+  var ROOM='https://simplysankofa.daily.co/Sankofa_Workshops';
+  var stage=document.getElementById('ws-stage'), door=document.getElementById('ws-door'), holder=document.getElementById('ws-frame'), call=null;
+  document.getElementById('ws-join').addEventListener('click', function(){
+    if(call) return;
+    call = window.DailyIframe.createFrame(holder, {
+      showLeaveButton:true, showFullscreenButton:true,
+      iframeStyle:{ width:'100%', height:'100%', border:'0' },
+      theme:{ colors:{ accent:'#c9a227', accentText:'#0b0b0b', background:'#0b0b0b', backgroundAccent:'#161616',
+        baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
+        mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
+    });
+    call.join({ url: ROOM }); door.style.display='none';
+    call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
+  });
+  var th=document.getElementById('ws-theater');
+  th.addEventListener('click', function(){ var on=stage.classList.toggle('theater'); stage.style.height=''; th.textContent=on?'Shrink':'Expand'; if(on) stage.scrollIntoView({behavior:'smooth',block:'start'}); });
+  document.getElementById('ws-full').addEventListener('click', function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(stage.requestFullscreen) stage.requestFullscreen(); else if(stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+  });
+})();
+</script>

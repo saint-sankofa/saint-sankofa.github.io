@@ -26,6 +26,7 @@
         {% endfor %}
         <a href="{{ '/discussions/' | relative_url }}" {% if path contains '/discussions/' %}class="active"{% endif %}>Discuss</a>
         <a href="{{ '/cypher/' | relative_url }}" class="nav-live{% if path == '/cypher/' %} active{% endif %}">Cypher</a>
+        <a href="{{ '/workshops/' | relative_url }}" {% if path == '/workshops/' %}class="active"{% endif %}>Workshops</a>
         <a href="{{ '/merch/' | relative_url }}" {% if path == '/merch/' %}class="active"{% endif %}>Merch</a>
         <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
       </nav>
