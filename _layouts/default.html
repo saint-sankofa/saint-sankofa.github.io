@@ -48,6 +48,6 @@
       <p class="muted">Se wo were fi na wosankofa a yenkyi — it is not wrong to go back for what you forgot.</p>
     </div>
   </footer>
-  {% include follow-popup.html %}
+  {% unless page.full_width %}{% include follow-popup.html %}{% endunless %}
 </body>
 </html>
