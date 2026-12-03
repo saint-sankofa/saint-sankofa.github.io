@@ -74,6 +74,10 @@ full_width: true
     if(msg){ e.preventDefault(); err.textContent=msg; err.hidden=false; }
   });
   var ROOM='https://simplysankofa.daily.co/Sankofa_Cypher';
+  var HOST=(location.search.match(/[?&]host=([^&#]+)/)||[])[1]||'';
+  if(HOST){ try{ sessionStorage.setItem('cy-host',HOST); }catch(e){} history.replaceState(null,'',location.pathname); }
+  else { try{ HOST=sessionStorage.getItem('cy-host')||''; }catch(e){} }
+  if(HOST){ document.querySelector('#cypher-door h2').textContent='Host Entrance'; document.getElementById('cypher-join').textContent='Open the Room'; }
   var stage=document.getElementById('cypher-stage'), door=document.getElementById('cypher-door'),
       holder=document.getElementById('cypher-frame'), call=null;
   document.getElementById('cypher-join').addEventListener('click', function(){
@@ -86,7 +90,7 @@ full_width: true
         baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
         mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
     });
-    call.join({ url: ROOM });
+    call.join(HOST ? { url: ROOM, token: decodeURIComponent(HOST) } : { url: ROOM });
     door.style.display='none';
     call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
   });
