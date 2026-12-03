@@ -64,7 +64,7 @@
   oldest_first: true
   rules: "Stanzas only — no commentary. Start a new poem with a stanza, or reply to keep a poem going. Replies read in order, oldest first."
   prompt: "Write a stanza and let other poets pick up the poem in the replies."
-  guidance: "To start a poem, write a new post with a working title on the first line, then your opening stanza. To continue a poem, reply to the last stanza in its thread and add just one stanza. Read everything above you before you write, and carry something forward: an image, a sound, a turn. Don't add a second stanza in a row on the same poem; let someone else take the next turn. Comments, likes-in-words, and edits to other people's stanzas don't belong here."
+  guidance: "To start a poem, write a new post with a working title on the first line, then your opening stanza. To continue a poem, reply to the last stanza in its thread and add just one stanza. Read everything above you before you write, and carry something forward: an image, a sound, a turn. Don't add a second stanza in a row on the same poem; let someone else take the next turn. Comments and edits to other people's stanzas don't belong here."
   starters:
     - "Open with a strong image and leave a door open for the next poet."
     - "Try a form for the whole chain: tercets, couplets, or a ghazal's repeated end-word."
