@@ -553,3 +553,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 
 .ws-jump { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 30px; }
 #room { margin-top: -10px; }
+
+.disc-guide { font-size: 15px; line-height: 1.65; color: var(--white-dim); margin: 16px 0 0; max-width: 760px; }
+.disc-starters { margin-top: 18px; max-width: 760px; }
+.disc-starters-h { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+.disc-starters ul { margin: 0; padding: 0; list-style: none; }
+.disc-starters li { position: relative; padding: 6px 0 6px 20px; color: var(--white); font-family: var(--serif); font-size: 18px; line-height: 1.45; border-bottom: 1px solid rgba(255,255,255,.05); }
+.disc-starters li::before { content: "◆"; position: absolute; left: 0; top: 9px; font-size: 9px; color: var(--teal); }

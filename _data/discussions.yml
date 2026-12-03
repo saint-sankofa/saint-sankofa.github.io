@@ -2,34 +2,82 @@
   title: "Top Poetry Pet Peeves"
   icon: ani-bere-enso-gya
   prompt: "What makes you cringe on the page or at the mic? Clichés, performance tics, open-mic etiquette — air it out (with love)."
+  guidance: "Every poet has that one thing that makes them sigh into their notebook. Name yours, and tell us why it bothers you. This is a roast of habits, not people: no names, no subtweets. If you're guilty of your own pet peeve, confess it. That's half the fun."
+  starters:
+    - "What's one word or image you never want to see in a poem again?"
+    - "What's the open-mic behavior that drives you up the wall?"
+    - "Which piece of writing advice do you think is overrated?"
+    - "What's a pet peeve you used to have that you've since made peace with?"
 - slug: poets-we-need-to-know
   title: "Poets We Need To Know"
   icon: mekyia-wo
   prompt: "Put us on. Who should every writer be reading or hearing right now — living or ancestor, famous or underground? Tell us why."
+  guidance: "Share a poet who changed how you see the page or the stage. Give us their name, one book, poem, or performance to start with, and a sentence or two on why they matter to you. Local legends, open-mic heroes, and poets in translation are all welcome. One poet per post keeps the list easy to browse. Reply to someone's pick if they've moved you too."
+  starters:
+    - "Who's the poet you wish more people knew about?"
+    - "Which ancestor poet do you go back to when you're stuck?"
+    - "Who's a poet you first heard live, and what did that performance do to you?"
+    - "Which collection would you hand to someone who says they \"don't get\" poetry?"
 - slug: writing-struggles
   title: "What Are Your Biggest Writing Struggles?"
   icon: aya
   prompt: "Blocks, doubt, time, revision, finishing, sharing. Name what you're up against — and if you've found a way through, pass it on."
+  guidance: "This is a judgment-free zone. Say plainly what's getting in the way of your writing right now. When you reply to someone, lead with empathy, then offer one concrete thing that's actually worked for you, not a lecture. Small, specific strategies help the most."
+  starters:
+    - "What's the hardest part of the process for you: starting, finishing, or revising?"
+    - "How do you protect writing time when life is loud?"
+    - "How do you know when a poem is done?"
+    - "What do you do with the voice that says your work isn't good enough?"
 - slug: trauma-poetry
   title: "Thoughts on “Trauma” Poetry?"
   icon: akoma
   prompt: "Healing or spectacle? Testimony or expectation? Where do you stand on writing (and being asked to write) from pain?"
+  guidance: "This is a conversation about craft and culture, not a place to unpack your own trauma in detail. Speak to the ideas: who gets asked to bleed on the page, what audiences reward, how writing from pain can heal or harm, and how to write hard truths with care. Disagree honestly, but hold space for each other. If a conversation touches something heavy for you, it's okay to step back."
+  starters:
+    - "Do you feel pressure, from audiences, slams, or publishers, to write about your pain?"
+    - "Where's the line between testimony and performance?"
+    - "How do you write about something painful without reliving it every time you read it?"
+    - "Can joy be just as radical on the page as wounds are?"
 - slug: why-i-write
   title: "Why Do You Write Poetry?"
   icon: sunsum
   prompt: "What keeps you coming back to the page? Tell us your why."
+  guidance: "Tell us your origin story and your reason for staying. It can be one sentence or a whole testimony, and it can even be a short poem. There are no wrong answers, only honest ones. Read a few others' answers before you post. You'll probably find yourself in someone else's why."
+  starters:
+    - "When did you first know poetry was yours?"
+    - "What does poetry give you that nothing else does?"
+    - "Who are you writing for: yourself, your people, your ancestors, the future?"
+    - "Has your reason for writing changed over the years?"
 - slug: prompts
   title: "New Poetry Prompts"
   icon: akoben
   prompt: "Drop a prompt for the community — a line, an image, a form, a challenge. Reply under any prompt with what it pulled out of you."
+  guidance: "Start a new post to share a prompt. Make it clear and specific: an image, a first line, a form, a constraint, or a question. To answer a prompt, reply directly under it with your draft. Drafts are welcome here; nothing has to be finished. If you leave feedback, keep it kind and craft-focused, and only when the writer asks for it."
+  starters:
+    - "Write a poem that begins with the last thing your grandmother told you."
+    - "Write an ode to an ordinary object in your kitchen."
+    - "Write a poem in which every line is a question."
+    - "Take a line from your favorite song (credit it) and write the poem it never said."
 - slug: collaborative-writing
   title: "Collaborative Writing"
   icon: nkonsonkonson
   oldest_first: true
   rules: "Stanzas only — no commentary. Start a new poem with a stanza, or reply to keep a poem going. Replies read in order, oldest first."
   prompt: "Write a stanza and let other poets pick up the poem in the replies."
+  guidance: "To start a poem, write a new post with a working title on the first line, then your opening stanza. To continue a poem, reply to the last stanza in its thread and add just one stanza. Read everything above you before you write, and carry something forward: an image, a sound, a turn. Don't add a second stanza in a row on the same poem; let someone else take the next turn. Comments, likes-in-words, and edits to other people's stanzas don't belong here."
+  starters:
+    - "Open with a strong image and leave a door open for the next poet."
+    - "Try a form for the whole chain: tercets, couplets, or a ghazal's repeated end-word."
+    - "Pick up the last word of the stanza before yours and use it in your first line."
+    - "When a poem feels finished, the next poet can write a closing stanza and mark it ◆ END."
 - slug: open-floor
   title: "The Open Floor"
   icon: dono
   open: true
   prompt: "Start your own discussion. Every new post here begins a new conversation — give it a clear first line so folks know what you're asking, and reply to join in."
+  guidance: "Got a question, an idea, or something you want to talk through with other writers? Start it here. Make your first line a clear title or question. Before you post, scroll to see whether someone has already started the same conversation; if so, reply there instead. Keep it about writing, reading, performing, and the writing life."
+  starters:
+    - "\"Has anyone submitted to [journal/contest]? What was your experience?\""
+    - "\"Looking for feedback partners who write about ___.\""
+    - "\"What are you reading this month?\""
+    - "\"How do you prepare for a feature performance?\""
