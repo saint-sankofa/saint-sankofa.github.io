@@ -581,3 +581,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .ws-thanks-cal { margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
 .ws-thanks-cal p { width: 100%; margin: 0 0 4px; }
 .ws-thanks-cal .btn { cursor: pointer; font-family: var(--sans); }
+
+.rsvp-btn { display: inline-block; margin-top: 10px; background: var(--gold); color: var(--black); font: 600 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 8px 14px; }
+.rsvp-btn:hover { background: var(--gold-soft); color: var(--black); }
+.rsvp-box { border-color: rgba(201,162,39,.55); background: radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.09), transparent 70%); }
+.rsvp-box h3 { color: var(--gold); }
+.rsvp-select { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); }
+.cy-feature-cta { margin: 6px 0 16px !important; }
