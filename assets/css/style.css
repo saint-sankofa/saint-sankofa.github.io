@@ -279,3 +279,17 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 /* teal accents */
 .post-header .kicker { color: var(--teal); }
 .post-nav a:hover { color: var(--teal); }
+
+/* "Follow Me" pop-up, bottom right */
+.follow-pop { position: fixed; z-index: 90; right: 20px; bottom: 20px; width: 300px; max-width: calc(100vw - 32px); padding: 18px 18px 16px; background: rgba(14,14,14,.97); border: 1px solid var(--gold); box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 24px rgba(201,162,39,.15); opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
+.follow-pop.show { opacity: 1; transform: none; }
+.fp-close { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px; }
+.fp-close:hover { color: var(--white); }
+.fp-kicker { margin: 0 0 6px; font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 300; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-size: 15px; }
+.fp-title { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--white-dim); padding-right: 14px; }
+.fp-form { display: flex; gap: 8px; }
+.fp-form input { flex: 1; min-width: 0; padding: 9px 10px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: inherit; font-size: 14px; }
+.fp-form input:focus { outline: none; border-color: var(--gold); }
+.fp-form .btn { padding: 9px 14px; font-size: 12px; cursor: pointer; font-family: var(--sans); }
+@media (prefers-reduced-motion: reduce) { .follow-pop { transition: none; } }
+@media (max-width: 600px) { .follow-pop { right: 12px; left: 12px; bottom: 12px; width: auto; } }
