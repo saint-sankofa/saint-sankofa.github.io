@@ -46,6 +46,13 @@ a:hover { color: var(--gold-soft); }
 .content { min-width: 0; }
 
 .entries { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; border-left: 1px solid var(--line); padding-left: 18px; }
+.entries { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .3s; }
+.entries:hover { scrollbar-color: rgba(201,162,39,.55) transparent; }
+.entries::-webkit-scrollbar { width: 4px; }
+.entries::-webkit-scrollbar-track { background: transparent; }
+.entries::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
+.entries:hover::-webkit-scrollbar-thumb { background: rgba(201,162,39,.55); }
+.entries::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 .entries-title { font-family: var(--sans); font-size: 11px; letter-spacing: .3em; color: var(--gold); margin: 0 0 4px; font-weight: 600; }
 .entries-sub { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0 0 12px; }
 .entries-title + .entries-month { margin-top: 10px; }
