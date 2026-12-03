@@ -9,12 +9,32 @@ full_width: true
 </header>
 <p class="cypher-intro">A monthly online writing workshop for poets who are ready to go deeper. Bring <strong>one poem</strong>, leave with sharper tools, fresh pages, and a circle of writers who take the work as seriously as you do.</p>
 
+<p class="ws-jump"><a class="btn" href="#register">Reserve Your Seat</a> <a class="btn btn-ghost" href="#room">Join the Workshop</a></p>
+
 <div class="ws-facts">
   <div><span class="ws-k">When</span><span class="ws-v">Fridays</span><span class="ws-s">7–9 PM Eastern, once a month</span></div>
   <div><span class="ws-k">Tuition</span><span class="ws-v">$25</span><span class="ws-s">Due the 15th of the month before</span></div>
   <div><span class="ws-k">Group size</span><span class="ws-v">10 max</span><span class="ws-s">Small by design</span></div>
   <div><span class="ws-k">Where</span><span class="ws-v">Right here</span><span class="ws-s">In the workshop room below</span></div>
 </div>
+
+<section class="ws-section" id="room">
+  <h2 class="ws-h">The Workshop Room</h2>
+  <p class="ws-reg-intro">Registered writers: on workshop day, join right here. Click <strong>Step Inside</strong>, enter your name, and have your poem ready to share.</p>
+  <div class="cypher-stage" id="ws-stage">
+    <div class="cypher-door" id="ws-door">
+      <span class="door-mark">{% include sankofa-heart.svg %}</span>
+      <h2>Enter the Workshop</h2>
+      <p>For registered writers. Your browser will ask to use your camera and microphone.</p>
+      <button class="btn" id="ws-join" type="button">Step Inside</button>
+    </div>
+    <div class="cypher-frame" id="ws-frame"></div>
+  </div>
+  <div class="cypher-tools">
+    <button type="button" id="ws-theater">Expand</button>
+    <button type="button" id="ws-full">Full Screen</button>
+  </div>
+</section>
 
 <section class="ws-section">
   <h2 class="ws-h">What Happens in the Room</h2>
@@ -110,23 +130,7 @@ full_width: true
   </form>
 </section>
 
-<section class="ws-section" id="room">
-  <h2 class="ws-h">The Workshop Room</h2>
-  <p class="ws-reg-intro">On workshop day, come back here and step inside. Have your poem ready to share.</p>
-  <div class="cypher-stage" id="ws-stage">
-    <div class="cypher-door" id="ws-door">
-      <span class="door-mark">{% include sankofa-heart.svg %}</span>
-      <h2>Enter the Workshop</h2>
-      <p>For registered writers. Your browser will ask to use your camera and microphone.</p>
-      <button class="btn" id="ws-join" type="button">Step Inside</button>
-    </div>
-    <div class="cypher-frame" id="ws-frame"></div>
-  </div>
-  <div class="cypher-tools">
-    <button type="button" id="ws-theater">Expand</button>
-    <button type="button" id="ws-full">Full Screen</button>
-  </div>
-</section>
+
 
 <script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
