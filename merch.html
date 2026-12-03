@@ -1,0 +1,44 @@
+---
+layout: default
+title: Merch
+permalink: /merch/
+full_width: true
+---
+<header class="page-header">
+  <h1>Merch</h1>
+</header>
+<p class="cypher-intro">Carry a little of the Juke Joint with you. Every purchase helps keep the poetry, the music, and the Cypher free. <strong>The shop is opening soon</strong>. Here's a first look.</p>
+
+<div class="merch-grid">
+  {% for m in site.data.merch %}
+  <article class="merch-card">
+    <div class="merch-img">
+      <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="{{ m.name }} preview" loading="lazy">
+      {% unless m.status == 'available' %}<span class="merch-badge">Coming Soon</span>{% endunless %}
+    </div>
+    <h2>{{ m.name }}</h2>
+    <p>{{ m.blurb }}</p>
+    <div class="merch-foot">
+      {% if m.status == 'available' and m.url != '' %}
+        <span class="merch-price">{{ m.price }}</span>
+        <a class="btn" href="{{ m.url }}" target="_blank" rel="noopener">Buy</a>
+      {% else %}
+        <span class="merch-soon">In the works</span>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<section class="merch-notify">
+  <h3>Be First in Line</h3>
+  <p>Follow the site and you'll get an email the moment the shop opens.</p>
+  <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
+    <label class="visually-hidden" for="merch-email">Email address</label>
+    <input id="merch-email" type="email" name="email" placeholder="Your email address" required>
+    <button class="btn" type="submit">Notify Me</button>
+  </form>
+  <p class="merch-alt">Can't wait? You can support the work anytime at <a href="https://cash.app/$Tariq43" target="_blank" rel="noopener">$Tariq43</a> on Cash App.</p>
+</section>
+
+<p class="merch-note">Product images are previews. Final designs may differ.</p>
