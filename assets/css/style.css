@@ -550,3 +550,6 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .ws-date.is-low .ws-seats { color: var(--gold); }
 .ws-date.is-full .ws-seats { color: #e88; letter-spacing: .2em; text-transform: uppercase; }
 .ws-date.is-full .ws-meter span { background: #b55; box-shadow: none; }
+
+.ws-jump { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 30px; }
+#room { margin-top: -10px; }
