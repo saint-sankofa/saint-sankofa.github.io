@@ -15,6 +15,7 @@
       </div>
       <h3>{{ v.title }}</h3>
       <p class="pl-date">{{ v.date | date: '%b %-d, %Y' }}</p>
+      {% assign cap = v.content | strip_html | strip | newline_to_br | replace: '<br />', ' ' | strip %}{% if cap != '' %}<p class="vc-caption">{{ cap | truncatewords: 28 }}</p>{% endif %}
     </a>
     {% endfor %}
   </div>
