@@ -1,0 +1,27 @@
+---
+layout: default
+full_width: true
+---
+{%- assign t = site.data.discussions | where: "slug", page.topic | first -%}
+<nav class="disc-crumb"><a href="{{ '/discussions/' | relative_url }}">← All Discussions</a></nav>
+<header class="disc-top">
+  <img src="{{ '/assets/img/adinkra/' | append: t.icon | append: '.svg' | relative_url }}" alt="" width="84" height="84">
+  <div>
+    <p class="kicker">{% if t.open %}Start a Discussion{% else %}Discussion{% endif %}</p>
+    <h1>{{ t.title }}</h1>
+    <p class="disc-prompt">{{ t.prompt }}</p>
+    {% if t.rules %}<p class="disc-rules">{{ t.rules }}</p>{% endif %}
+  </div>
+</header>
+<div class="disc-board" id="disc-board"></div>
+<p class="disc-guidelines">Be generous. Critique the work, never the person. No email needed — just a name.</p>
+<script>
+(function(){
+  var s=document.createElement('script'); s.src='https://cdn.fastcomments.com/js/embed-v2.min.js'; s.async=true;
+  s.onload=function(){ window.FastCommentsUI(document.getElementById('disc-board'),{
+    tenantId:'{{ site.fastcomments_tenant }}', urlId:'discuss-{{ t.slug }}', url:'{{ site.url }}{{ page.url }}',
+    pageTitle:{{ t.title | jsonify }}, hasDarkBackground:true, allowAnon:true,
+    defaultSortDirection:'{% if t.oldest_first %}OF{% else %}NF{% endif %}' }); };
+  document.body.appendChild(s);
+})();
+</script>
