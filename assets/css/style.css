@@ -590,3 +590,37 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cy-feature-cta { margin: 6px 0 16px !important; }
 
 .vc-caption { margin: 6px 0 0; font-family: var(--typewriter); font-size: 13px; line-height: 1.55; color: var(--white-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Spaceship intro ---------- */
+@property --ss-r { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
+#ss-intro { position: fixed; inset: 0; z-index: 10000; background: #030306; overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--ss-r), #000 calc(var(--ss-r) + 1px));
+          mask-image: radial-gradient(circle at 50% 50%, transparent var(--ss-r), #000 calc(var(--ss-r) + 1px)); }
+#ss-warp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ss-ship-wrap { position: absolute; left: 50%; top: 50%; width: min(70vw, 560px); transform: translate(-50%,-50%);
+  animation: ss-approach 4.6s cubic-bezier(.55,0,.85,.35) forwards; }
+.ss-ship { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 18px rgba(43,179,168,.55)) drop-shadow(0 0 40px rgba(201,162,39,.25)); animation: ss-bob 1.4s ease-in-out infinite; }
+.ss-lights circle { animation: ss-blink 1.2s linear infinite; }
+.ss-lights circle:nth-child(2n) { animation-delay: .4s; } .ss-lights circle:nth-child(3n) { animation-delay: .8s; }
+@keyframes ss-approach {
+  0%   { transform: translate(calc(-50% + 22vw), calc(-50% - 18vh)) scale(.015) rotate(-8deg); opacity: 0; }
+  12%  { opacity: 1; }
+  55%  { transform: translate(calc(-50% + 6vw), calc(-50% - 5vh)) scale(.22) rotate(-4deg); }
+  85%  { transform: translate(-50%, -50%) scale(1.1) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) scale(9) rotate(2deg); opacity: 1; }
+}
+@keyframes ss-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes ss-blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.ss-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, #e9fffd 0%, #2bb3a8 30%, transparent 70%); opacity: 0; pointer-events: none; }
+#ss-intro.ss-arrive .ss-flash { animation: ss-flash .9s ease-out forwards; }
+@keyframes ss-flash { 0% { opacity: 0; } 45% { opacity: .95; } 100% { opacity: 0; } }
+.ss-intro-title { position: absolute; left: 0; right: 0; bottom: 12vh; text-align: center; margin: 0; font: 200 clamp(18px, 3vw, 28px) 'Oswald', var(--sans); letter-spacing: .5em; color: #fff; opacity: 0; animation: ss-title 3.6s ease .6s forwards; }
+.ss-intro-title span { color: var(--gold); }
+@keyframes ss-title { 0% { opacity: 0; letter-spacing: .9em; } 30%,75% { opacity: .9; letter-spacing: .5em; } 100% { opacity: 0; } }
+.ss-skip { position: absolute; right: 22px; bottom: 22px; background: none; border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.7); font: 500 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 9px 14px; cursor: pointer; }
+.ss-skip:hover { color: var(--gold); border-color: var(--gold); }
+#ss-intro.ss-open { animation: ss-iris 1.2s cubic-bezier(.7,0,.3,1) forwards; }
+#ss-intro.ss-open .ss-ship-wrap, #ss-intro.ss-open .ss-skip, #ss-intro.ss-open .ss-intro-title { opacity: 0; transition: opacity .25s; }
+@keyframes ss-iris { from { --ss-r: 0%; } to { --ss-r: 150%; } }
+@supports not (background: paint(x)) { }
