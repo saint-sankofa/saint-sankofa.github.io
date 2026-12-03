@@ -1,5 +1,10 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
 - date: 2026-12-03
+  title: "Sankofa Workshops are here"
+  text: "A monthly two-hour online writing workshop, limited to 10 writers. Bring one poem; leave with sharper tools."
+  link: /workshops/
+  link_text: "Reserve your seat"
+- date: 2026-12-03
   title: "The Sankofa Cypher is open"
   text: "A monthly live poetry reading, right here on the site. Sign up to get the call when we go live."
   link: /cypher/
