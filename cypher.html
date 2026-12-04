@@ -93,7 +93,7 @@ full_width: true
 
 <section class="cypher-signup" id="notify">
   <h3>Get the Call</h3>
-  <p>Want to know when the Cypher goes live? Leave your info and you'll get a heads-up by email, text, or both.</p>
+  <p>Want to know when the Cypher goes live? Leave your email and you'll get a heads-up.</p>
   <p class="cs-thanks" id="cs-thanks" hidden>You're on the list. We'll call you when the mic is open. ◆</p>
   <form class="cs-form" id="cs-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
     <input type="hidden" name="_subject" value="New Cypher sign-up">
@@ -101,15 +101,7 @@ full_width: true
     <input type="hidden" name="_next" value="{{ site.url }}/cypher/?joined=1#notify">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <input class="full" type="text" name="name" placeholder="Your name" required>
-    <input type="email" name="email" id="cs-email" placeholder="Email (optional)">
-    <input type="tel" name="phone" id="cs-phone" placeholder="Mobile number (optional)">
-    <div class="cs-pref full" role="radiogroup" aria-label="How should we reach you?">
-      <label><input type="radio" name="notify_by" value="Email" checked>Email</label>
-      <label><input type="radio" name="notify_by" value="Text">Text</label>
-      <label><input type="radio" name="notify_by" value="Both">Both</label>
-    </div>
-    <label class="cs-consent full"><input type="checkbox" name="text_consent" value="Yes" id="cs-consent">If I give my number, I agree to get occasional text messages about Cypher events. Message and data rates may apply. Reply STOP anytime.</label>
-    <p class="cs-err full" id="cs-err" hidden></p>
+    <input class="full" type="email" name="email" id="cs-email" placeholder="Email address" required>
     <button class="btn full" type="submit">Sign Me Up</button>
   </form>
 </section>
@@ -125,15 +117,6 @@ full_width: true
 <script>
 (function(){
   if(/[?&]joined=1/.test(location.search)){ document.getElementById('cs-form').hidden=true; document.getElementById('cs-thanks').hidden=false; }
-  document.getElementById('cs-form').addEventListener('submit', function(e){
-    var em=document.getElementById('cs-email').value.trim(), ph=document.getElementById('cs-phone').value.trim(),
-        by=this.querySelector('input[name=notify_by]:checked').value, err=document.getElementById('cs-err'), msg='';
-    if(!em && !ph) msg='Please add an email or a mobile number.';
-    else if((by==='Email'||by==='Both') && !em) msg='Add your email so we can reach you that way.';
-    else if((by==='Text'||by==='Both') && !ph) msg='Add your mobile number so we can text you.';
-    else if(ph && !document.getElementById('cs-consent').checked) msg='Please check the box to allow text messages, or remove your number.';
-    if(msg){ e.preventDefault(); err.textContent=msg; err.hidden=false; }
-  });
   /* RSVP */
   var rsel=document.getElementById('rsvp-date');
   document.addEventListener('click',function(e){ var a=e.target.closest('[data-rsvp]'); if(a){ rsel.value=a.dataset.rsvp; } });
