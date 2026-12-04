@@ -15,7 +15,7 @@ full_width: true
   <p class="kicker">First Cypher · Friday, December 18, 2026 · 7–9 PM Eastern</p>
   <h2>Open House Cypher</h2>
   <p class="cy-feature-theme">Theme: <em>“Looking Back”</em></p>
-  <p class="cy-feature-cta"><a class="btn" href="#rsvp" data-rsvp="2026-12-18">RSVP for the Open House</a></p>
+  <p class="cy-feature-cta"><span class="cal-wrap"><button type="button" class="btn cal-btn" data-kind="cypher" data-date="2026-12-18" data-title="Open House Cypher — Sankofa Cypher" data-desc="Theme: Looking Back. Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add the Open House to your calendar</button></span></p>
   <p>Our doors open for the very first time. Everyone's welcome. Bring a poem, a memory, a piece of where you come from — or just come listen. In the spirit of Sankofa, we go back to fetch what we need to move forward.</p>
 </section>
 
@@ -54,41 +54,10 @@ full_width: true
       <span class="ws-due">7–9 PM ET</span>
       {% if c.title %}<span class="cy-title">{{ c.title }}</span>{% endif %}
       {% if c.theme %}<span class="cy-theme">Theme: “{{ c.theme }}”</span>{% endif %}
-      {% unless dd < today %}<a class="rsvp-btn" href="#rsvp" data-rsvp="{{ dd }}">RSVP</a><div class="cal-wrap"><button type="button" class="cal-btn" data-kind="cypher" data-date="{{ dd }}" data-title="{% if c.title %}{{ c.title }} — {% endif %}Sankofa Cypher" data-desc="{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add to calendar</button></div>{% endunless %}
+      {% unless dd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="cypher" data-date="{{ dd }}" data-title="{% if c.title %}{{ c.title }} — {% endif %}Sankofa Cypher" data-desc="{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
-</section>
-
-<section class="cypher-signup rsvp-box" id="rsvp">
-  <h3>RSVP</h3>
-  <p>Let us know you're coming so we can save you a seat at the mic.</p>
-  <div id="rsvp-thanks" hidden>
-    <p class="cs-thanks">You're on the list. See you in the Cypher. ◆</p>
-    <div class="ws-thanks-cal" id="rsvp-cal" hidden>
-      <p>Add it to your calendar:</p>
-      <a class="btn btn-ghost" id="rsvp-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
-      <button class="btn btn-ghost" id="rsvp-ical" type="button">Apple / Outlook</button>
-    </div>
-  </div>
-  <form class="cs-form" id="rsvp-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" id="rsvp-subject" value="New Cypher RSVP">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ site.url }}/cypher/?rsvp=1#rsvp">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <input class="full" type="text" name="name" placeholder="Your name" required>
-    <input class="full" type="email" name="email" placeholder="Email (for a reminder — optional)">
-    <select class="full rsvp-select" name="cypher_date" id="rsvp-date" required>
-      <option value="" disabled selected>Which Cypher?</option>
-      {% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}<option value="{{ dd }}">{{ c.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET{% if c.title %} · {{ c.title }}{% endif %}</option>{% endunless %}{% endfor %}
-    </select>
-    <div class="cs-pref full" role="radiogroup" aria-label="Will you read?">
-      <label><input type="radio" name="plan" value="Reading" checked>I'll read a piece</label>
-      <label><input type="radio" name="plan" value="Listening">Just listening</label>
-      <label><input type="radio" name="plan" value="Not sure yet">Not sure yet</label>
-    </div>
-    <button class="btn full" type="submit">RSVP</button>
-  </form>
 </section>
 
 <section class="cypher-signup" id="notify">
@@ -117,23 +86,6 @@ full_width: true
 <script>
 (function(){
   if(/[?&]joined=1/.test(location.search)){ document.getElementById('cs-form').hidden=true; document.getElementById('cs-thanks').hidden=false; }
-  /* RSVP */
-  var rsel=document.getElementById('rsvp-date');
-  document.addEventListener('click',function(e){ var a=e.target.closest('[data-rsvp]'); if(a){ rsel.value=a.dataset.rsvp; } });
-  document.getElementById('rsvp-form').addEventListener('submit',function(){
-    var o=rsel.options[rsel.selectedIndex]; document.getElementById('rsvp-subject').value='Cypher RSVP — '+(o?o.text:'');
-    try{ sessionStorage.setItem('cy-rsvp', rsel.value); }catch(e){}
-  });
-  if(/[?&]rsvp=1/.test(location.search)){
-    document.getElementById('rsvp-form').hidden=true; document.getElementById('rsvp-thanks').hidden=false;
-    var rd=''; try{ rd=sessionStorage.getItem('cy-rsvp')||''; }catch(e){}
-    if(/^\d{4}-\d{2}-\d{2}$/.test(rd)){
-      var ev={kind:'cypher',date:rd,title:'Sankofa Cypher',desc:'Live poetry reading, 7–9 PM Eastern.',url:'{{ site.url }}/cypher/'};
-      document.getElementById('rsvp-gcal').href=SSCal.google(ev);
-      document.getElementById('rsvp-ical').onclick=function(){ SSCal.ics(ev); };
-      document.getElementById('rsvp-cal').hidden=false;
-    }
-  }
   var ROOM='https://simplysankofa.daily.co/Sankofa_Cypher';
   var HOST=(location.search.match(/[?&]host=([^&#]+)/)||[])[1]||'';
   if(HOST){ try{ sessionStorage.setItem('cy-host',HOST); }catch(e){} history.replaceState(null,'',location.pathname); }
