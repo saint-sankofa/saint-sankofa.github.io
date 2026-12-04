@@ -678,7 +678,7 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sun-art { width: min(440px, 86vw); height: auto; display: block; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 40px rgba(226,162,39,.35)); }
 .sun-rays { transform-origin: 300px 300px; transform-box: view-box; }
 .sun-rays--long { animation: sun-spin 80s linear infinite; }
-.sun-rays--short { animation: sun-spin 60s linear infinite reverse; }
+.sun-rays--short { animation: sun-spin 80s linear infinite; }
 .sun-halo { transform-origin: 300px 300px; transform-box: view-box; animation: sun-breathe 6s ease-in-out infinite; }
 .sun-core { animation: sun-glow 6s ease-in-out infinite; }
 @keyframes sun-spin { to { transform: rotate(360deg); } }
