@@ -1,0 +1,84 @@
+---
+layout: default
+title: Alien-Nation Interviews
+permalink: /interviews/
+full_width: true
+---
+<section class="ani-hero">
+  <div class="ani-heads" aria-hidden="true">
+    <img src="{{ '/assets/img/aliens/music.webp' | relative_url }}" alt="">
+    <img src="{{ '/assets/img/aliens/poetry.webp' | relative_url }}" alt="">
+    <img src="{{ '/assets/img/aliens/social.webp' | relative_url }}" alt="">
+    <img src="{{ '/assets/img/aliens/spoken-word.webp' | relative_url }}" alt="">
+  </div>
+  <div class="ani-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="ani-ufo" viewBox="0 0 400 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="aniDome" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#d9fffb"/><stop offset=".4" stop-color="#5fe0d4" stop-opacity=".9"/><stop offset="1" stop-color="#0d3b38"/></radialGradient>
+      <linearGradient id="aniHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#050505"/></linearGradient>
+      <linearGradient id="aniRim" x1="0" x2="1"><stop offset="0" stop-color="#7a5f12"/><stop offset=".5" stop-color="#f3d77a"/><stop offset="1" stop-color="#7a5f12"/></linearGradient>
+    </defs>
+    <path d="M150 82 Q200 10 250 82 Z" fill="url(#aniDome)"/>
+    <ellipse cx="200" cy="100" rx="175" ry="32" fill="url(#aniHull)" stroke="url(#aniRim)" stroke-width="3"/>
+    <g fill="#e2c56b" class="ss-lights"><circle cx="70" cy="102" r="4"/><circle cx="125" cy="112" r="4"/><circle cx="200" cy="117" r="4.5"/><circle cx="275" cy="112" r="4"/><circle cx="330" cy="102" r="4"/></g>
+    <ellipse cx="200" cy="126" rx="40" ry="7" fill="#2bb3a8"/>
+  </svg>
+  <div class="ani-beam" aria-hidden="true"></div>
+  <h1 class="ani-title">Alien-Nation<span>Interviews</span></h1>
+  <p class="ani-sub">One-on-one conversations with poets: their work, their methods, and whatever else is on their minds. Transmissions from the ones who never quite fit in, and wrote anyway.</p>
+  <div class="ani-wave" aria-hidden="true">{% for i in (1..23) %}<b style="animation-delay:-{{ i | times: 0.13 }}s"></b>{% endfor %}</div>
+  <p class="ani-wave-label">Incoming transmission</p>
+</section>
+
+<section class="ws-section">
+  <h2 class="ws-h">What We Talk About</h2>
+  <div class="ani-topics">
+    <div class="ani-topic"><img src="{{ '/assets/img/adinkra/sunsum.svg' | relative_url }}" alt=""><h3>The Work</h3><p>The poems themselves: where they come from and what they're trying to say.</p></div>
+    <div class="ani-topic"><img src="{{ '/assets/img/adinkra/nyansapo.svg' | relative_url }}" alt=""><h3>The Method</h3><p>Process, drafts, revision, ritual: how the page actually gets filled.</p></div>
+    <div class="ani-topic"><img src="{{ '/assets/img/adinkra/sankofa-two.svg' | relative_url }}" alt=""><h3>The Roots</h3><p>Influences, ancestors, and the voices that taught them to speak.</p></div>
+    <div class="ani-topic"><img src="{{ '/assets/img/adinkra/ananse-ntontan.svg' | relative_url }}" alt=""><h3>Whatever's On Their Mind</h3><p>The world, the moment, the questions that won't leave them alone.</p></div>
+  </div>
+</section>
+
+<section class="ws-section" id="episodes">
+  <h2 class="ws-h">Transmissions</h2>
+  {% assign eps = site.categories['interviews'] %}
+  {% if eps and eps.size > 0 %}
+  <div class="video-grid">
+    {% for v in eps %}
+    <a class="video-card" href="{{ v.url | relative_url }}">
+      <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+      <h3>{{ v.title }}</h3>
+      <p class="pl-date">{{ v.date | date: '%B %-d, %Y' }}</p>
+      {% assign cap = v.content | strip_html | strip %}{% if cap != '' %}<p class="vc-caption">{{ cap | truncatewords: 28 }}</p>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="ani-empty">
+    <p class="kicker"><span class="ani-dot"></span>Signal detected</p>
+    <h2>First Transmission Coming Soon</h2>
+    <p>The first Alien-Nation interview lands here soon. Stay tuned.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="cypher-signup rsvp-box" id="be-interviewed">
+  <h3>Want to Be Interviewed?</h3>
+  <p>Poets of every kind are welcome. Tell us a little about yourself and your work.</p>
+  <p class="cs-thanks" id="ani-thanks" hidden>Message received. We'll be in touch. ◆</p>
+  <form class="cs-form" id="ani-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+    <input type="hidden" name="_subject" value="Alien-Nation Interview request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ site.url }}/interviews/?sent=1#be-interviewed">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input class="full" type="text" name="links" placeholder="Where can we find your work? (website, YouTube, books — optional)">
+    <textarea class="full ani-ta" name="about" rows="4" placeholder="Tell us about your work and what you'd love to talk about." required></textarea>
+    <button class="btn full" type="submit">Send Transmission</button>
+  </form>
+</section>
+<script>
+if(/[?&]sent=1/.test(location.search)){ document.getElementById('ani-form').hidden=true; document.getElementById('ani-thanks').hidden=false; }
+</script>
