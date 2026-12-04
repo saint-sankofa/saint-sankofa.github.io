@@ -3,6 +3,7 @@
   {% if asec.alien %}<img class="audio-cover" src="{{ asec.alien | relative_url }}" alt="" width="120" height="120">{% endif %}
   <div class="audio-body">
     <p class="audio-label">Listen{% if include.duration %} · {{ include.duration }}{% endif %}</p>
+    {% if include.producer %}<p class="audio-credit">Music Prod. by {{ include.producer }}</p>{% endif %}
     <audio controls preload="metadata" controlsList="nodownload noplaybackrate" oncontextmenu="return false" src="{{ include.src | relative_url }}"></audio>
   </div>
 </div>
