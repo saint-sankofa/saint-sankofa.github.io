@@ -71,7 +71,7 @@ full_width: true
 
 <section class="cypher-signup sun-signup" id="alerts">
   <h3>Get Sun-Day Alerts</h3>
-  <p>Get an email, a text, or both each Sunday at 10 AM Eastern when a new session goes up.</p>
+  <p>Get an email each Sunday at 10 AM Eastern when a new session goes up.</p>
   <p class="cs-thanks" id="sun-thanks" hidden>You're on the list. See you in the light. ◆</p>
   <form class="cs-form" id="sun-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
     <input type="hidden" name="_subject" value="New Sun-Day Sessions alert sign-up">
@@ -79,15 +79,7 @@ full_width: true
     <input type="hidden" name="_next" value="{{ site.url }}/sun-day-sessions/?joined=1#alerts">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <input class="full" type="text" name="name" placeholder="Your name" required>
-    <input type="email" name="email" id="sun-email" placeholder="Email (optional)">
-    <input type="tel" name="phone" id="sun-phone" placeholder="Mobile number (optional)">
-    <div class="cs-pref full" role="radiogroup" aria-label="How should we reach you?">
-      <label><input type="radio" name="notify_by" value="Email" checked>Email</label>
-      <label><input type="radio" name="notify_by" value="Text">Text</label>
-      <label><input type="radio" name="notify_by" value="Both">Both</label>
-    </div>
-    <label class="cs-consent full"><input type="checkbox" name="text_consent" value="Yes" id="sun-consent">If I give my number, I agree to get a weekly text when a new Sun-Day Session is posted. Message and data rates may apply. Reply STOP anytime.</label>
-    <p class="cs-err full" id="sun-err" hidden></p>
+    <input class="full" type="email" name="email" id="sun-email" placeholder="Email address" required>
     <button class="btn full" type="submit">Sign Me Up</button>
   </form>
 </section>
@@ -95,15 +87,6 @@ full_width: true
 (function(){
   var f=document.getElementById('sun-form');
   if(/[?&]joined=1/.test(location.search)){ f.hidden=true; document.getElementById('sun-thanks').hidden=false; }
-  f.addEventListener('submit',function(e){
-    var em=document.getElementById('sun-email').value.trim(), ph=document.getElementById('sun-phone').value.trim(),
-        by=f.querySelector('input[name=notify_by]:checked').value, err=document.getElementById('sun-err'), msg='';
-    if(!em && !ph) msg='Please add an email or a mobile number.';
-    else if((by==='Email'||by==='Both') && !em) msg='Add your email so we can reach you that way.';
-    else if((by==='Text'||by==='Both') && !ph) msg='Add your mobile number so we can text you.';
-    else if(ph && !document.getElementById('sun-consent').checked) msg='Please check the box to allow text messages, or remove your number.';
-    if(msg){ e.preventDefault(); err.textContent=msg; err.hidden=false; }
-  });
 })();
 </script>
 
