@@ -698,3 +698,6 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sun-empty p:last-child { color: var(--teal); letter-spacing: .1em; margin: 0; }
 .sun-support { border-color: rgba(226,162,39,.6); }
 @media (prefers-reduced-motion: reduce) { .sun-rays, .sun-halo, .sun-core { animation: none; } }
+
+.sun-signup { border-color: rgba(226,162,39,.55); background: radial-gradient(ellipse at 50% 0%, rgba(226,162,39,.10), transparent 70%); margin-bottom: 40px; }
+.sun-signup h3 { color: var(--gold); }
