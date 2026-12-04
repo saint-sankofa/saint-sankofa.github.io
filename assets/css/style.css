@@ -748,3 +748,4 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .wa-text h3 { margin: 0 0 4px; font-size: 17px; color: var(--gold); }
 .wa-text p { margin: 0; font-size: 15px; }
 .wa-btn { white-space: nowrap; }
+.journal-signature { max-width: 320px; margin: 36px auto 8px; }
