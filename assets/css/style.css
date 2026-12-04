@@ -713,16 +713,9 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 @font-face { font-family: "DSEG14"; src: url("../fonts/DSEG14Classic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DSEG14"; src: url("../fonts/DSEG14Classic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-/* Song credits in LCD */
-.lcd-credits { margin: 2px 0 14px; }
-.lcd-credit, .subtitle.lcd-credit {
-  font-family: "DSEG14", "Courier New", monospace; font-style: normal; font-weight: 400;
-  font-size: 12px; line-height: 1.7; letter-spacing: .08em; text-transform: uppercase;
-  color: #7fe3d9; text-shadow: 0 0 6px rgba(43,179,168,.75), 0 0 14px rgba(43,179,168,.35);
-  margin: 0;
-}
-.subtitle.lcd-credit { margin-top: 12px; font-size: 13px; color: #e2c56b; text-shadow: 0 0 6px rgba(201,162,39,.7), 0 0 14px rgba(201,162,39,.3); }
-@media (max-width: 600px) { .lcd-credit, .subtitle.lcd-credit { font-size: 10px; } }
+/* Song credits */
+.lcd-credits { margin: -4px 0 12px; }
+.lcd-credit { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0; }
 
 /* Alien-Nation Visitors LCD counter */
 .lcd-wrap { display: flex; justify-content: center; margin: 10px auto 40px; padding: 0 16px; }
