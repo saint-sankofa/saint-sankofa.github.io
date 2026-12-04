@@ -14,7 +14,7 @@ layout: default
   </header>
 
   {% if page.image %}
-    <figure class="post-image"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
+    <figure class="post-image{% if page.image_wide %} post-image--wide{% endif %}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
   {% endif %}
   {% if page.audio %}
     {% include audio.html src=page.audio section=page.categories.first duration=page.duration %}
