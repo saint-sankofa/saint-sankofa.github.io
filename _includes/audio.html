@@ -3,7 +3,11 @@
   {% if asec.alien %}<img class="audio-cover" src="{{ asec.alien | relative_url }}" alt="" width="120" height="120">{% endif %}
   <div class="audio-body">
     <p class="audio-label">Listen{% if include.duration %} · {{ include.duration }}{% endif %}</p>
-    {% if include.producer %}<p class="audio-credit">Music Prod. by {{ include.producer }}</p>{% endif %}
+    {% if include.section == 'music' %}<div class="lcd-credits">
+      {% if include.producer %}<p class="lcd-credit">Music Prod. by {{ include.producer }}</p>{% endif %}
+      <p class="lcd-credit">Created {% if include.created %}{{ include.created }}{% else %}{{ include.date | date: '%-m.%-d.%y, %-I:%M %p' }}{% endif %}</p>
+      {% if include.license %}<p class="lcd-credit">{{ include.license }}</p>{% endif %}
+    </div>{% elsif include.producer %}<p class="audio-credit">Music Prod. by {{ include.producer }}</p>{% endif %}
     <audio controls preload="metadata" controlsList="nodownload noplaybackrate" oncontextmenu="return false" src="{{ include.src | relative_url }}"></audio>
   </div>
 </div>

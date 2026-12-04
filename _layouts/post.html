@@ -10,14 +10,14 @@ layout: default
       &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
     </p>
     <h1>{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+    {% if page.subtitle %}<p class="subtitle{% if page.categories contains 'music' %} lcd-credit{% endif %}">{{ page.subtitle }}</p>{% endif %}
   </header>
 
   {% if page.image %}
     <figure class="post-image{% if page.image_wide %} post-image--wide{% endif %}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
   {% endif %}
   {% if page.audio %}
-    {% include audio.html src=page.audio section=page.categories.first duration=page.duration producer=page.producer %}
+    {% include audio.html src=page.audio section=page.categories.first duration=page.duration producer=page.producer created=page.created date=page.date license=page.license %}
   {% endif %}
   {% if page.youtube %}
     {% assign vert = page.vertical %}

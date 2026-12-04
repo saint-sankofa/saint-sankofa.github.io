@@ -1,0 +1,45 @@
+<section class="lcd-wrap" aria-label="Alien-Nation Visitors counter">
+  <div class="lcd-panel">
+    <div class="lcd-top">
+      <span class="lcd-label">ALIEN-NATION VISITORS</span>
+      <span class="lcd-status"><i class="lcd-dot"></i>LIVE</span>
+    </div>
+    <div class="lcd-screen">
+      <span class="lcd-ghost" aria-hidden="true">8888888</span>
+      <span class="lcd-digits" id="lcd-count" aria-live="polite">-------</span>
+    </div>
+    <div class="lcd-bottom">
+      <span>SIGNALS RECEIVED</span>
+      <span>SINCE 12.2026</span>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var el = document.getElementById('lcd-count');
+  if (!el) return;
+  var base = 'https://abacus.jasoncameron.dev/';
+  var key = 'simplysankofa.com/visitors';
+  var counted = false;
+  try { counted = sessionStorage.getItem('ss-visit-counted') === '1'; } catch (e) {}
+  function pad(n) { var s = String(n); while (s.length < 7) s = '0' + s; return s.slice(-7); }
+  function roll(target) {
+    var start = Math.max(0, target - 40), t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1400), v = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = pad(v);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  fetch(base + (counted ? 'get/' : 'hit/') + key)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (typeof d.value !== 'number') throw 0;
+      if (!counted) { try { sessionStorage.setItem('ss-visit-counted', '1'); } catch (e) {} }
+      roll(d.value);
+    })
+    .catch(function () { el.textContent = '-------'; });
+})();
+</script>
