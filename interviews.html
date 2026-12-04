@@ -62,23 +62,3 @@ full_width: true
   </div>
   {% endif %}
 </section>
-
-<section class="cypher-signup rsvp-box" id="be-interviewed">
-  <h3>Want to Be Interviewed?</h3>
-  <p>Poets of every kind are welcome. Tell us a little about yourself and your work.</p>
-  <p class="cs-thanks" id="ani-thanks" hidden>Message received. We'll be in touch. ◆</p>
-  <form class="cs-form" id="ani-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" value="Alien-Nation Interview request">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ site.url }}/interviews/?sent=1#be-interviewed">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="text" name="name" placeholder="Your name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input class="full" type="text" name="links" placeholder="Where can we find your work? (website, YouTube, books — optional)">
-    <textarea class="full ani-ta" name="about" rows="4" placeholder="Tell us about your work and what you'd love to talk about." required></textarea>
-    <button class="btn full" type="submit">Send Transmission</button>
-  </form>
-</section>
-<script>
-if(/[?&]sent=1/.test(location.search)){ document.getElementById('ani-form').hidden=true; document.getElementById('ani-thanks').hidden=false; }
-</script>
