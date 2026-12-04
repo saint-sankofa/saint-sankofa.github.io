@@ -145,7 +145,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
   max-width: 34em;
   margin: 0 auto;
 }
-.post-body.journal { font-family: var(--typewriter); font-size: 17px; line-height: 1.8; max-width: 38em; margin: 0 auto; }
+.post-body.journal { font-family: var(--typewriter); font-size: 19px; line-height: 1.8; max-width: 38em; margin: 0 auto; }
 .post-body.caption { font-family: var(--typewriter); font-size: 16px; line-height: 1.75; max-width: 38em; margin: 0 auto; }
 .post-body.poem p { margin: 0 0 1.4em; }
 .post-body blockquote { border-left: 2px solid var(--teal); margin: 1.5em 0; padding: .2em 0 .2em 1.2em; font-style: italic; }
