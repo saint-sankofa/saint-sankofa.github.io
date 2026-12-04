@@ -145,7 +145,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
   max-width: 34em;
   margin: 0 auto;
 }
-.post-body.journal { font-family: var(--typewriter); font-size: 19px; line-height: 1.8; max-width: 38em; margin: 0 auto; }
+.post-body.journal { font-family: var(--sans); font-size: 19px; line-height: 1.8; max-width: 38em; margin: 0 auto; }
 .post-body.caption { font-family: var(--typewriter); font-size: 16px; line-height: 1.75; max-width: 38em; margin: 0 auto; }
 .post-body.poem p { margin: 0 0 1.4em; }
 .post-body blockquote { border-left: 2px solid var(--teal); margin: 1.5em 0; padding: .2em 0 .2em 1.2em; font-style: italic; }
@@ -233,7 +233,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 @media (max-width: 600px) { .signature { margin: 18px auto 0; max-width: 300px; } }
 
 /* Typewriter text: light and narrow */
-.welcome, .iam, .creed, .post-body.journal, .post-body.caption, .video-card h3, .video-link { font-weight: 300; font-stretch: condensed; }
+.welcome, .iam, .creed, .post-body.caption, .video-card h3, .video-link { font-weight: 300; font-stretch: condensed; }
 
 /* Post illustration: soft edges that fade into the page */
 .post-image { margin: 0 auto 44px; max-width: 520px; }
