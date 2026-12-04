@@ -672,3 +672,29 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .ani-ufo, .ani-beam, .ani-beam::after, .ani-rings i, .ani-wave b, .ani-heads img { animation: none; } }
 .ani-ta { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); resize: vertical; }
 .ani-ta:focus { outline: none; border-color: var(--gold); }
+
+/* ---------- Sun-Day Sessions ---------- */
+.sun-hero { text-align: center; padding: 10px 0 30px; position: relative; }
+.sun-art { width: min(440px, 86vw); height: auto; display: block; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 40px rgba(226,162,39,.35)); }
+.sun-rays { transform-origin: 300px 300px; transform-box: view-box; }
+.sun-rays--long { animation: sun-spin 80s linear infinite; }
+.sun-rays--short { animation: sun-spin 60s linear infinite reverse; }
+.sun-halo { transform-origin: 300px 300px; transform-box: view-box; animation: sun-breathe 6s ease-in-out infinite; }
+.sun-core { animation: sun-glow 6s ease-in-out infinite; }
+@keyframes sun-spin { to { transform: rotate(360deg); } }
+@keyframes sun-breathe { 0%,100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes sun-glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.12); } }
+.sun-title { margin: -10px 0 0; font-family: 'Oswald', var(--sans); font-weight: 200; text-transform: uppercase; letter-spacing: .24em; font-size: clamp(34px, 6vw, 64px); color: var(--white); text-shadow: 0 0 26px rgba(226,162,39,.45); }
+.sun-title span { color: var(--gold); }
+.sun-tag { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold-soft); }
+.sun-about { max-width: 760px; margin: 10px auto 50px; padding: 34px 32px; border-top: 1px solid rgba(226,162,39,.35); border-bottom: 1px solid rgba(226,162,39,.35);
+  background: radial-gradient(ellipse at 50% 0%, rgba(226,162,39,.10), transparent 70%); }
+.sun-about p { font-family: var(--serif); font-size: 21px; line-height: 1.7; color: var(--white-dim); margin: 0 0 16px; }
+.sun-about strong { color: var(--gold-soft); font-weight: 600; }
+.sun-about em { color: var(--white); }
+.sun-close { text-align: center; color: var(--gold) !important; font-style: italic; font-size: 26px !important; margin: 24px 0 0 !important; }
+.sun-empty { text-align: center; border: 1px dashed rgba(226,162,39,.5); padding: 36px 24px; margin-bottom: 40px; background: radial-gradient(ellipse at 50% 100%, rgba(226,162,39,.08), transparent 70%); }
+.sun-empty h2 { font-family: 'Oswald', var(--sans); font-weight: 200; letter-spacing: .26em; text-transform: uppercase; font-size: 28px; margin: 8px 0; }
+.sun-empty p:last-child { color: var(--teal); letter-spacing: .1em; margin: 0; }
+.sun-support { border-color: rgba(226,162,39,.6); }
+@media (prefers-reduced-motion: reduce) { .sun-rays, .sun-halo, .sun-core { animation: none; } }

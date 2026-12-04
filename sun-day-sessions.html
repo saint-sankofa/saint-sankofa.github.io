@@ -1,0 +1,72 @@
+---
+layout: default
+title: Sun-Day Sessions
+permalink: /sun-day-sessions/
+full_width: true
+---
+<section class="sun-hero">
+  <svg class="sun-art" viewBox="0 0 600 600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#ffd76a"/><stop offset=".75" stop-color="#e2a227"/><stop offset="1" stop-color="#b8760f"/>
+      </radialGradient>
+      <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+        <stop offset=".3" stop-color="#e2c56b" stop-opacity=".55"/><stop offset=".6" stop-color="#c9a227" stop-opacity=".15"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="earthG" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#9ff3ea"/><stop offset=".6" stop-color="#2bb3a8"/><stop offset="1" stop-color="#0d3b38"/></radialGradient>
+    </defs>
+    <circle class="sun-halo" cx="300" cy="300" r="290" fill="url(#sunHalo)"/>
+    <g class="sun-rays sun-rays--long" fill="#e2c56b">
+      {% for i in (0..23) %}<polygon points="300,22 308,120 292,120" transform="rotate({{ i | times: 15 }} 300 300)" opacity="{% cycle '.9','.5' %}"/>{% endfor %}
+    </g>
+    <g class="sun-rays sun-rays--short" fill="#ffd76a">
+      {% for i in (0..23) %}<polygon points="300,78 305,140 295,140" transform="rotate({{ i | times: 15 | plus: 7.5 }} 300 300)" opacity=".7"/>{% endfor %}
+    </g>
+    <circle cx="300" cy="300" r="150" fill="none" stroke="#e2c56b" stroke-opacity=".35" stroke-width="1"/>
+    <circle class="sun-core" cx="300" cy="300" r="128" fill="url(#sunCore)"/>
+    <ellipse cx="300" cy="300" rx="262" ry="96" fill="none" stroke="#2bb3a8" stroke-opacity=".45" stroke-dasharray="3 7" transform="rotate(-16 300 300)"/>
+    <g transform="rotate(-16 300 300)">
+      <circle r="13" fill="url(#earthG)">
+        <animateMotion dur="14s" repeatCount="indefinite" path="M 562 300 A 262 96 0 1 1 38 300 A 262 96 0 1 1 562 300"/>
+      </circle>
+    </g>
+  </svg>
+  <h1 class="sun-title">Sun-Day <span>Sessions</span></h1>
+  <p class="sun-tag">A weekly look into the light</p>
+</section>
+
+<section class="sun-about">
+  <p>Every day, the earth makes its quiet turn around the sun. It never stops moving. It never stops returning to the source of its warmth. We are <em>earth-bodies</em>, made of the same dust and held by the same pull, always <strong>(r)evolving</strong> around the light, each and every day. Some days we feel close to it. Some days we're on the far side of our orbit, cold and in the dark. But the turning never stops, and the light is always there.</p>
+  <p><strong>Sun-Day Sessions</strong> are a weekly spiritual deep-dive into a different topic each time: honest talk about my own journey toward healing, and the teachings, practices, and information I've found along the way that may help you on yours.</p>
+  <p class="sun-close">Sun-Day Sessions are an opportunity to look into the light.</p>
+</section>
+
+<section class="ws-section" id="sessions">
+  <h2 class="ws-h">Sessions</h2>
+  <p class="ws-reg-intro">A new session every Sunday at 8:00 AM Eastern.</p>
+  {% assign sessions = site.categories['sun-day'] %}
+  {% if sessions and sessions.size > 0 %}
+  <div class="video-grid">
+    {% for v in sessions %}
+    <a class="video-card" href="{{ v.url | relative_url }}">
+      <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+      <h3>{{ v.title }}</h3>
+      <p class="pl-date">{{ v.date | date: '%B %-d, %Y' }}</p>
+      {% assign cap = v.content | strip_html | strip %}{% if cap != '' %}<p class="vc-caption">{{ cap | truncatewords: 28 }}</p>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="sun-empty">
+    <p class="kicker">First light</p>
+    <h2>The First Session Rises Sunday</h2>
+    <p>Sunday, December 6, 2026 · 8:00 AM Eastern</p>
+  </div>
+  {% endif %}
+</section>
+
+<div class="cypher-support sun-support">
+  <h3>Support Sun-Day Sessions</h3>
+  <p>These sessions are free, offered with love. If they bring you a little light, you can give back. All contributions appreciated.</p>
+  <a class="btn" href="https://cash.app/$Tariq43" target="_blank" rel="noopener">Give via Cash App · $Tariq43</a>
+</div>
