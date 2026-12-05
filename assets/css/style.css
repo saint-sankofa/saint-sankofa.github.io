@@ -847,3 +847,45 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .bio-meaning { font-style: italic; color: #cfc9bd; }
 .bio-more em { color: var(--teal-l, #7fe3d9); }
 .bio-close { font-style: italic; color: var(--gold); font-size: 22px; }
+
+/* Sankofagram profile header */
+.sg-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sg-profile { display: flex; gap: 34px; align-items: flex-start; margin: 8px 0 26px; }
+.sg-avatar { flex: none; width: 150px; height: 150px; border-radius: 50%; padding: 4px; background: conic-gradient(from 200deg, #f3d77a, #e3912f, #b8327c, #5b2bb0, #2bb3a8, #f3d77a); box-shadow: 0 0 26px rgba(184,50,124,.3), 0 0 40px rgba(43,179,168,.2); animation: sg-spin-glow 6s linear infinite; }
+.sg-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #0b0b0b; display: block; }
+@keyframes sg-spin-glow { 50% { box-shadow: 0 0 34px rgba(43,179,168,.35), 0 0 50px rgba(184,50,124,.25); } }
+.sg-meta { flex: 1; min-width: 0; position: relative; }
+.sg-handle-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sg-handle { margin: 0; font: 300 22px "Oswald", var(--sans); letter-spacing: .08em; color: #f2efe8; }
+.sg-verified { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 50%; font-size: 10px; color: #0b0b0b; background: linear-gradient(135deg, var(--gold), #2bb3a8); vertical-align: 3px; }
+.sg-actions { display: flex; gap: 8px; }
+.sg-btn { position: relative; padding: 8px 16px; border-radius: 10px; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #e9fffb; cursor: pointer;
+  background: linear-gradient(#111, #111) padding-box, linear-gradient(120deg, #f3d77a, #b8327c, #2bb3a8) border-box; border: 1px solid transparent;
+  box-shadow: inset 0 0 12px rgba(43,179,168,.18), 0 0 12px rgba(43,179,168,.12); transition: box-shadow .25s, transform .15s; overflow: hidden; }
+.sg-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s; }
+.sg-btn:hover { box-shadow: inset 0 0 16px rgba(43,179,168,.3), 0 0 18px rgba(226,197,107,.3); }
+.sg-btn:hover::after { transform: translateX(120%); }
+.sg-btn:active { transform: scale(.97); }
+.sg-stats { list-style: none; display: flex; gap: 28px; margin: 14px 0 10px; padding: 0; font-size: 16px; color: #cfc9bd; }
+.sg-stats strong { color: var(--gold); font: 400 18px "Oswald", var(--sans); margin-right: 4px; }
+.sg-bio p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: #e4e0d8; }
+.sg-name { font-weight: 600; color: #fff !important; }
+.sg-cat { color: #8f8a80 !important; font-size: 13px !important; letter-spacing: .04em; }
+.sg-link { display: inline-block; margin-top: 4px; color: #7fe3d9; font-size: 15px; text-decoration: none; }
+.sg-link:hover { text-decoration: underline; }
+.sg-toast { position: absolute; left: 0; top: 46px; z-index: 5; margin: 0; padding: 8px 14px; border-radius: 10px; font-size: 13px; color: #e9fffb; background: rgba(10,30,28,.92); border: 1px solid rgba(43,179,168,.5); box-shadow: 0 0 18px rgba(43,179,168,.3); }
+.sg-highlights { display: flex; gap: 22px; overflow-x: auto; padding: 6px 2px 18px; margin-bottom: 10px; scrollbar-width: none; }
+.sg-highlights a { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; font-size: 12px; color: #d9d6cf; text-decoration: none; letter-spacing: .04em; }
+.sg-hl { width: 74px; height: 74px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, rgba(226,197,107,.8), rgba(43,179,168,.8)); transition: transform .2s, box-shadow .2s; }
+.sg-hl img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0b0b; border: 3px solid #0b0b0b; }
+.sg-highlights a:hover .sg-hl { transform: translateY(-2px); box-shadow: 0 0 16px rgba(43,179,168,.4); }
+.sg-tabs { display: flex; justify-content: center; gap: 48px; border-top: 1px solid rgba(255,255,255,.1); margin-bottom: 18px; }
+.sg-tabs a { display: flex; align-items: center; gap: 6px; padding: 14px 0 0; margin-top: -1px; font: 500 12px var(--sans); letter-spacing: .18em; color: #8f8a80; text-decoration: none; border-top: 1px solid transparent; }
+.sg-tabs a.on, .sg-tabs a:hover { color: var(--gold); border-top-color: var(--gold); }
+.sg-tabs svg { width: 13px; height: 13px; }
+@media (max-width: 600px) {
+  .sg-profile { gap: 18px; }
+  .sg-avatar { width: 92px; height: 92px; }
+  .sg-handle-row { gap: 10px; }
+  .sg-btn { padding: 7px 10px; font-size: 10px; }
+}
