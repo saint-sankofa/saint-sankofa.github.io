@@ -9,7 +9,7 @@ image_alt: "A pregnant Black woman with cybernetic features, in a dark armored b
 ---
 i am glad i gave you no grandchildren
 i am not equipped to save them
-and its a wonder you survived me
+and it’s a wonder you survived me
 
 to birth a black child
 to squat above a hole in the ground
