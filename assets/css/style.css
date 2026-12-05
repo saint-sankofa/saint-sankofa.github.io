@@ -837,3 +837,13 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sg-card:hover { transform: translateY(-3px); border-color: rgba(201,162,39,.6); box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 18px rgba(43,179,168,.15); }
 .sg-card .photo { display: block; width: 100%; border-radius: 0; }
 .sg-bar { display: flex; align-items: center; justify-content: flex-start; padding: 2px 8px; min-height: 0; max-height: 52px; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* Bio: extended statement */
+.bio-more { margin-top: 26px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.55; color: #ebe8e1; }
+.bio-more p { margin: 0 0 18px; }
+.bio-names { list-style: none; margin: 4px 0 22px; padding: 0 0 0 18px; border-left: 2px solid rgba(201,162,39,.5); }
+.bio-names li { margin: 0 0 8px; }
+.bio-name { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); font-size: 21px; }
+.bio-meaning { font-style: italic; color: #cfc9bd; }
+.bio-more em { color: var(--teal-l, #7fe3d9); }
+.bio-close { font-style: italic; color: var(--gold); font-size: 22px; }
