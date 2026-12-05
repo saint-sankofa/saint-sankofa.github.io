@@ -825,3 +825,15 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .pi--bus .pi-title { animation-delay: .9s; }
 .pi--bus.pi-open { -webkit-mask-image: none; mask-image: none; animation: pi-fadeout .9s ease forwards; }
 @keyframes pi-fadeout { to { opacity: 0; } }
+
+/* Sankofagram: logo + card grid */
+.sg-title { display: flex; align-items: center; gap: 16px; }
+.sg-logo { width: 60px; height: 60px; flex: none; border-radius: 16px; box-shadow: 0 6px 22px rgba(184,50,124,.25), 0 0 26px rgba(43,179,168,.2); }
+.sg-title span { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: .01em; }
+.sg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 760px) { .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 420px) { .sg-grid { grid-template-columns: 1fr; } }
+.sg-card { margin: 0; background: #111; border: 1px solid rgba(201,162,39,.25); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.sg-card:hover { transform: translateY(-3px); border-color: rgba(201,162,39,.6); box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 18px rgba(43,179,168,.15); }
+.sg-card .photo { display: block; width: 100%; border-radius: 0; }
+.sg-bar { display: flex; align-items: center; justify-content: flex-start; padding: 8px 12px; min-height: 44px; border-top: 1px solid rgba(255,255,255,.06); }
