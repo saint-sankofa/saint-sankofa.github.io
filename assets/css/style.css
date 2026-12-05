@@ -938,3 +938,4 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-contact textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); resize: vertical; }
 .academy-contact textarea:focus { outline: none; border-color: var(--teal); }
 @media (max-width: 600px) { .academy-contact .cs-form { grid-template-columns: 1fr; } }
+.academy-pay-btn { display: inline-block; margin-top: 18px; }

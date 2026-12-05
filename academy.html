@@ -33,6 +33,7 @@ full_width: true
       <li><strong>Writing exercises and activities</strong> that turn each lesson into practice on the page</li>
       <li><strong>A one-time virtual consultation</strong> with me about your writing</li>
     </ul>
+    {% if site.academy_enrollment_open and site.academy_pay_url %}<a class="btn academy-pay-btn" href="{{ site.academy_pay_url }}" target="_blank" rel="noopener">Enroll &amp; Pay</a>{% endif %}
     <p class="academy-install">◆ Installment payments available, so you can spread your tuition out over time.</p>
     <p class="academy-fine">The consultation is an initial one-on-one conversation about you as a writer: where you are, what you're working on, and where you want to grow. It is not a writing workshop.</p>
   </div>
