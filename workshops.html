@@ -75,7 +75,7 @@ full_width: true
       <span class="ws-due">Pay by {{ w.due | date: '%b %-d' }}</span>
       <div class="ws-meter" aria-hidden="true"><span></span></div>
       <span class="ws-seats" aria-live="polite">{{ site.workshop_seats }} of {{ site.workshop_seats }} seats open</span>
-      {% unless wd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="workshop" data-date="{{ wd }}" data-title="Sankofa Workshop" data-desc="Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Tuition $25 via Cash App ($Tariq43) by {{ w.due | date: '%B %-d' }}." data-url="{{ site.url }}/workshops/#room">＋ Add to calendar</button></div>{% endunless %}
+      {% unless wd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="workshop" data-date="{{ wd }}" data-title="Sankofa Workshop" data-desc="Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Tuition $25 (Register &amp; Pay on the Workshops page) by {{ w.due | date: '%B %-d' }}." data-url="{{ site.url }}/workshops/#room">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
