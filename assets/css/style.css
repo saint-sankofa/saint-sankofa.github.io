@@ -817,9 +817,6 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .pi-thrusters { animation: pi-thrust .25s ease-in-out infinite alternate; transform-origin: center; }
 @keyframes pi-thrust { to { opacity: .6; } }
 @keyframes pi-pullin { 0% { transform: translate(-150vw, -50%); } 85% { transform: translate(-48%, -50%); } 100% { transform: translate(-50%, -50%); } }
-.pi-door-l, .pi-door-r { transition: transform .9s cubic-bezier(.5,0,.3,1); }
-.pi--bus .pi-door-l { animation: pi-door-l .8s cubic-bezier(.4,0,.2,1) 2.6s forwards; }
-.pi--bus .pi-door-r { animation: pi-door-r .8s cubic-bezier(.4,0,.2,1) 2.6s forwards; }
 @keyframes pi-door-l { to { transform: translateX(-48px); } }
 @keyframes pi-door-r { to { transform: translateX(48px); } }
 .pi-door-flood { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #f3d77a 45%, #c9a227 80%); opacity: 0; }

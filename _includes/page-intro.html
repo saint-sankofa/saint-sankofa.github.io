@@ -136,6 +136,9 @@
     setTimeout(function type(){ if(done) return; tp.textContent=msg.slice(0,++n); if(n<msg.length) setTimeout(type,55); }, 1300);
   }
   if(KIND==='bus'){
+    var dl=el.querySelector('.pi-door-l'), dr=el.querySelector('.pi-door-r');
+    setTimeout(function(){ var s0=performance.now(); (function open(now){ var k=Math.min(1,(now-s0)/800); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      dl.setAttribute('transform','translate('+(-48*k)+',0)'); dr.setAttribute('transform','translate('+(48*k)+',0)'); if(k<1 && !done) requestAnimationFrame(open); })(s0); }, 2600);
     setTimeout(function(){
       var d=el.querySelector('.pi-bus rect[fill="url(#piDoorLight)"]'), f=el.querySelector('.pi-door-flood');
       if(!d||!f) return; var r=d.getBoundingClientRect();
