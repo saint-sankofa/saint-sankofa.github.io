@@ -109,7 +109,7 @@
   if((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.remove(); return; }
   try{ sessionStorage.setItem(key,'1'); }catch(e){}
   document.documentElement.classList.add('ss-intro-on');
-  var DUR={sunrise:4600, cypher:4600, transmission:5000, bus:5200}[KIND]||4600;
+  var DUR={sunrise:4600, cypher:4600, transmission:5000, bus:5400}[KIND]||4600;
   var done=false, rafs=[];
   /* drifting stars (horizontal for the bus, gentle twinkle otherwise) */
   var cv=document.getElementById('pi-stars'), cx=cv.getContext('2d'), W, H, st=[];
@@ -142,7 +142,7 @@
       f.style.setProperty('--t', r.top+'px'); f.style.setProperty('--l', r.left+'px');
       f.style.setProperty('--b', (innerHeight-r.bottom)+'px'); f.style.setProperty('--r', (innerWidth-r.right)+'px');
       f.classList.add('go');
-    }, 3750);
+    }, 4000);
   }
   function finish(){
     if(done) return; done=true; rafs.forEach(cancelAnimationFrame);
