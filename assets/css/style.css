@@ -1022,3 +1022,10 @@ html, body { overflow-x: clip; }
 .journal-intro p { margin: 0 0 12px; color: #e6e2d8; font-size: 17px; line-height: 1.75; }
 .journal-intro p:last-child { margin-bottom: 0; }
 .journal-intro strong { color: var(--gold); }
+
+/* Journal intro as handwritten gold cursive */
+.journal-intro--hand { border-left: 0; background: none; padding: 10px 6px 4px; max-width: 760px; }
+.journal-intro--hand p { font: 400 25px/1.75 'La Belle Aurore', cursive; color: #e7c873; letter-spacing: .01em; text-shadow: 0 0 1px rgba(231,200,115,.5), 0 0 10px rgba(226,197,107,.18); }
+.journal-intro--hand p:nth-child(2) { transform: rotate(-.4deg); }
+.journal-intro--hand strong { font-weight: 400; color: #f6dc8c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 600px) { .journal-intro--hand p { font-size: 21px; } }
