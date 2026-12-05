@@ -33,4 +33,7 @@ exclude:
 whatsapp_community: "https://chat.whatsapp.com/E8Btbjzppxh2jgayYIaZdc"
 
 # Square payment link for workshop registration (empty = old form)
+# Academy checkout. The button stays hidden until academy_enrollment_open is set to true.
+academy_pay_url: "https://square.link/u/MbQidqbI"
+academy_enrollment_open: false
 workshop_pay_url: "https://square.link/u/5pqxulu5"
