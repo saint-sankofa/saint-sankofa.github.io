@@ -756,3 +756,5 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .ws-reg-note { font-size: 15px; opacity: .8; text-align: center; }
 #ws-pay-block { text-align: center; }
 .ws-pay-btn { font-size: 18px; padding: 16px 34px; margin-top: 8px; }
+.ws-refer-rules { max-width: 640px; margin: 12px auto 0; text-align: left; line-height: 1.7; }
+#ws-info-form { margin: 18px auto; max-width: 640px; text-align: left; }

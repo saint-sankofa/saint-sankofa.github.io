@@ -96,6 +96,24 @@ full_width: true
   <div class="ws-thanks" id="ws-paid" hidden>
     <h3>You're registered and paid. ◆</h3>
     <p>Your receipt is on its way to your email. See you in the room. Bring one poem.</p>
+    <p class="cs-thanks" id="ws-info-thanks" hidden>Thank you! We've got your details. ◆</p>
+    <form class="cs-form ws-form" id="ws-info-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+      <p class="full ws-reg-note">Optional: help us get to know you before the workshop.</p>
+      <input type="hidden" name="_subject" value="Workshop registrant details">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="{{ site.url }}/workshops/?paid=1&info=1#register">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label class="ws-field"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
+      <label class="ws-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <label class="ws-field"><span>How long have you been writing?</span>
+        <select name="years_writing"><option value="" disabled selected>Choose one</option><option>Less than a year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>More than 10 years</option></select>
+      </label>
+      <label class="ws-field"><span>Location (city, state)</span><input type="text" name="location" autocomplete="address-level2"></label>
+      <label class="ws-field full"><span>Is this your first Sankofa Workshop?</span>
+        <select name="first_workshop"><option value="" disabled selected>Choose one</option><option>Yes, first time</option><option>No, I've attended before</option></select>
+      </label>
+      <button class="btn full" type="submit">Send my details</button>
+    </form>
     <p>Put your workshop on your calendar:</p>
     <a class="btn btn-ghost" href="#dates">Choose your date's ＋ Add to calendar</a>
   </div>
@@ -103,7 +121,7 @@ full_width: true
     <p class="ws-reg-intro">Seats are limited to 10. Registration and payment happen together in one secure checkout. Your seat is reserved once your <strong>$25</strong> tuition goes through.</p>
     <ol class="ws-steps">
       <li>Tap <strong>Register &amp; Pay</strong> below.</li>
-      <li>Enter your name, email, and phone, and choose your workshop date.</li>
+      <li>Enter your name, email, and phone, choose your workshop date, and tell us who referred you (if anyone).</li>
       <li>Pay with <strong>Cash App Pay</strong>, Apple Pay, Google Pay, or a card.</li>
       <li>You'll both get a receipt by email: you, and the workshop leader.</li>
     </ol>
@@ -111,7 +129,17 @@ full_width: true
     <a class="btn ws-pay-btn" href="{{ site.workshop_pay_url }}" target="_blank" rel="noopener">Register &amp; Pay $25</a>
   </div>
 </section>
-<script>if(/[?&]paid=1/.test(location.search)){document.getElementById('ws-pay-block').hidden=true;document.getElementById('ws-paid').hidden=false;}</script>
+<section class="ws-section ws-refer" id="refer">
+  <h2 class="ws-h">Refer a Friend, Earn a Free Session</h2>
+  <p>Bring <strong>two new writers</strong> to Sankofa Workshops in the same calendar year, and your next session is <strong>free</strong>.</p>
+  <ul class="ws-refer-rules">
+    <li>When your friends register, they type <strong>your full name</strong> in the <em>"Who referred you?"</em> box at checkout.</li>
+    <li>A referral counts once your friend has <strong>paid</strong> and it's their <strong>first</strong> Sankofa Workshop.</li>
+    <li>Two referrals in one calendar year (January–December) earn <strong>one free session</strong>. Limit one free session per year.</li>
+    <li>When you've earned it, you'll get an email with a code that makes your next registration free.</li>
+  </ul>
+</section>
+<script>if(/[?&]paid=1/.test(location.search)){document.getElementById('ws-pay-block').hidden=true;document.getElementById('ws-paid').hidden=false;if(/[?&]info=1/.test(location.search)){document.getElementById('ws-info-form').hidden=true;document.getElementById('ws-info-thanks').hidden=false;}}</script>
 {% else %}
 <section class="ws-section ws-register" id="register">
   <h2 class="ws-h">Reserve Your Seat</h2>
