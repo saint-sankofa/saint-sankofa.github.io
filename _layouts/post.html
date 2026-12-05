@@ -47,7 +47,7 @@ layout: default
   <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
 
   <nav class="post-nav">
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {% if page.previous.categories contains 'poetry' %}{{ page.previous.title | downcase }}{% else %}{{ page.previous.title }}{% endif %}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{% if page.next.categories contains 'poetry' %}{{ page.next.title | downcase }}{% else %}{{ page.next.title }}{% endif %} &rarr;</a>{% endif %}
   </nav>
 </article>

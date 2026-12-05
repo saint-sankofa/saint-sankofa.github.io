@@ -21,7 +21,7 @@
       <li{% if p.url == page.url %} class="current"{% endif %}>
         <a href="{{ p.url | relative_url }}">
           <span class="e-date">{{ p.date | date: '%b %-d' }}</span>
-          <span class="e-title">{{ p.title }}</span>
+          <span class="e-title">{% if p.categories contains 'poetry' %}{{ p.title | downcase }}{% else %}{{ p.title }}{% endif %}</span>
           {% unless sec %}<span class="e-type">{% include type-label.html post=p %}</span>{% endunless %}
         </a>
       </li>
