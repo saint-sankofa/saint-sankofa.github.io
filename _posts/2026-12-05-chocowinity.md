@@ -2,13 +2,13 @@
 layout: post
 title: "chocowinity"
 subtitle: "(1980)"
-date: 2026-12-05 10:20:00 -0500
+date: 2026-12-05 10:25:00 -0500
 categories: [poetry]
 image: /assets/img/poems/chocowinity.webp
 image_wide: true
-image_alt: "An Indigenous man with glowing circuit tattoos stands before a desert settlement of adobe homes, greenhouses and solar panels under a ringed planet"
+image_alt: "A Native American man with cybernetic forearms, in a beaded necklace and ribbon shirt, overlooking an adobe frontier town with greenhouse domes on a red desert planet beneath a ringed planet at dusk"
 ---
-<div class="poem-pre">it is a small town of five lights
+<pre class="poem-spaced">it is a small town of five lights
 regurgitating
 the same paper-cut people
 annually
@@ -103,4 +103,4 @@ we can be no bigger than her
 
 it restricts our ability to breathe
 
-we fight one another for air</div>
+we fight one another for air</pre>
