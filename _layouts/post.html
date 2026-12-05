@@ -31,6 +31,7 @@ layout: default
   {% if page.categories contains 'journal' %}{% unless page.youtube %}
   <img class="signature journal-signature" src="{{ '/assets/img/signature.png' | relative_url }}" alt="Signature of Tariq Toussaint Sankofa" width="1200" height="579" loading="lazy">
   {% endunless %}{% endif %}
+  {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}{% include copyright-notice.html %}{% endif %}
 
   <div class="like-row">
     <div class="like-btn"
