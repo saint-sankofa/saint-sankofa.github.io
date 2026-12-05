@@ -1017,3 +1017,8 @@ html, body { overflow-x: clip; }
 /* Poems whose indents and spacing must stay exactly as typed */
 .post-body.poem pre.poem-spaced { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 6; -moz-tab-size: 6; }
 @media (max-width: 600px) { .post-body.poem pre.poem-spaced { tab-size: 3; -moz-tab-size: 3; } }
+
+.journal-intro { max-width: 720px; margin: 6px auto 34px; padding: 22px 26px; border-left: 3px solid var(--gold); background: linear-gradient(90deg, rgba(226,197,107,.07), transparent 80%); border-radius: 0 12px 12px 0; }
+.journal-intro p { margin: 0 0 12px; color: #e6e2d8; font-size: 17px; line-height: 1.75; }
+.journal-intro p:last-child { margin-bottom: 0; }
+.journal-intro strong { color: var(--gold); }
