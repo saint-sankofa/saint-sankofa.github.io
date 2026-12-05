@@ -3,7 +3,7 @@
   <li>
     <a href="{{ post.url | relative_url }}">
       <span class="pl-type">{% include type-label.html post=post %}</span>
-      <span class="pl-title">{{ post.title }}</span>
+      <span class="pl-title">{% if post.categories contains 'poetry' %}{{ post.title | downcase }}{% else %}{{ post.title }}{% endif %}</span>
       <span class="pl-date">{{ post.date | date: '%b %-d, %Y' }}</span>
     </a>
   </li>
