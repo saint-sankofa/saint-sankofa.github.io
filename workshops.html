@@ -90,6 +90,29 @@ full_width: true
   </div>
 </section>
 
+{% if site.workshop_pay_url and site.workshop_pay_url != "" %}
+<section class="ws-section ws-register" id="register">
+  <h2 class="ws-h">Reserve Your Seat</h2>
+  <div class="ws-thanks" id="ws-paid" hidden>
+    <h3>You're registered and paid. ◆</h3>
+    <p>Your receipt is on its way to your email. See you in the room. Bring one poem.</p>
+    <p>Put your workshop on your calendar:</p>
+    <a class="btn btn-ghost" href="#dates">Choose your date's ＋ Add to calendar</a>
+  </div>
+  <div id="ws-pay-block">
+    <p class="ws-reg-intro">Seats are limited to 10. Registration and payment happen together in one secure checkout. Your seat is reserved once your <strong>$25</strong> tuition goes through.</p>
+    <ol class="ws-steps">
+      <li>Tap <strong>Register &amp; Pay</strong> below.</li>
+      <li>Enter your name, email, and phone, and choose your workshop date.</li>
+      <li>Pay with <strong>Cash App Pay</strong>, Apple Pay, Google Pay, or a card.</li>
+      <li>You'll both get a receipt by email: you, and the workshop leader.</li>
+    </ol>
+    <p class="ws-reg-note">Tuition is due by the 15th of the month before your workshop (January: December 30).</p>
+    <a class="btn ws-pay-btn" href="{{ site.workshop_pay_url }}" target="_blank" rel="noopener">Register &amp; Pay $25</a>
+  </div>
+</section>
+<script>if(/[?&]paid=1/.test(location.search)){document.getElementById('ws-pay-block').hidden=true;document.getElementById('ws-paid').hidden=false;}</script>
+{% else %}
 <section class="ws-section ws-register" id="register">
   <h2 class="ws-h">Reserve Your Seat</h2>
   <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $25 tuition by Cash App by the <strong>15th of the month before</strong> your workshop to hold your spot.</p>
@@ -135,6 +158,7 @@ full_width: true
     <button class="btn full" type="submit">Register</button>
   </form>
 </section>
+{% endif %}
 
 
 
@@ -142,6 +166,7 @@ full_width: true
 <script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
 (function(){
+  if(!document.getElementById('ws-form')) return;
   if(/[?&]registered=1/.test(location.search)){
     document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false;
     var picked=''; try{ picked=sessionStorage.getItem('ws-picked')||''; }catch(e){}
