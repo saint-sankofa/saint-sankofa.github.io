@@ -33,6 +33,7 @@ full_width: true
       <li><strong>Writing exercises and activities</strong> that turn each lesson into practice on the page</li>
       <li><strong>A one-time virtual consultation</strong> with me about your writing</li>
     </ul>
+    <p class="academy-install">◆ Installment payments available, so you can spread your tuition out over time.</p>
     <p class="academy-fine">The consultation is an initial one-on-one conversation about you as a writer: where you are, what you're working on, and where you want to grow. It is not a writing workshop.</p>
   </div>
 </section>
@@ -65,6 +66,28 @@ full_width: true
   </article>
 </div>
 
+<section class="academy-contact" id="interested">
+  <p class="academy-num">Free 15-Minute Call</p>
+  <h2>Are You Interested?</h2>
+  <p>Not sure which module fits you, or whether the academy is right for where you are as a writer? Request a <strong>free 15-minute call</strong> and let's talk it through. No pressure, no commitment.</p>
+  <p class="cs-thanks" id="ac-thanks" hidden>Thank you! Your request is in. I'll reach out soon to set up your call. ◆</p>
+  <form class="cs-form ws-form" id="ac-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+    <input type="hidden" name="_subject" value="Academy: free 15-minute call request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ site.url }}/academy/?sent=1#interested">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="ws-field"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
+    <label class="ws-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="ws-field"><span>Phone (optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+    <label class="ws-field"><span>Which module interests you?</span>
+      <select name="module_interest"><option value="" disabled selected>Choose one</option><option>Module 1: The Poet's Toolkit</option><option>Module 2: Sound, Shape &amp; Stage</option><option>Both</option><option>Not sure yet</option></select>
+    </label>
+    <label class="ws-field full"><span>Best days and times to reach you</span><input type="text" name="best_times" placeholder="e.g., weekday evenings after 6pm ET"></label>
+    <label class="ws-field full"><span>Tell me a little about you as a writer (optional)</span><textarea name="message" rows="4"></textarea></label>
+    <button class="btn full" type="submit">Request My Free Call</button>
+  </form>
+</section>
+
 <section class="merch-notify">
   <h3>Be First Through the Door</h3>
   <p>Follow the site and you'll get an email when enrollment opens on January 1, 2027.</p>
@@ -75,3 +98,7 @@ full_width: true
   </form>
   <p class="merch-alt">Want to write with me live in the meantime? Join a <a href="{{ '/workshops/' | relative_url }}">Sankofa Virtual Workshop</a>.</p>
 </section>
+
+<script>
+(function(){ if (new URLSearchParams(location.search).has('sent')) { var f=document.getElementById('ac-form'), t=document.getElementById('ac-thanks'); if(f) f.hidden=true; if(t) t.hidden=false; } })();
+</script>

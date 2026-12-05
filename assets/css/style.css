@@ -929,3 +929,12 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-price-mini { margin: 0 0 8px; font: 500 12px var(--sans); letter-spacing: .14em; color: #4fd1c5; }
 .academy-logo { display: block; width: 190px; height: 190px; margin: 0 auto 18px; border-radius: 50%; filter: drop-shadow(0 0 22px rgba(43,179,168,.35)); }
 @media (max-width: 600px) { .academy-logo { width: 150px; height: 150px; } }
+
+.academy-install { margin: 14px 0 0; color: #4fd1c5; font-weight: 500; }
+.academy-contact { margin: 46px auto 10px; max-width: 680px; padding: 34px 30px; text-align: center; border-radius: 16px; background: linear-gradient(#0e0e0e,#0e0e0e) padding-box, linear-gradient(135deg, rgba(43,179,168,.8), rgba(226,197,107,.8)) border-box; border: 1px solid transparent; }
+.academy-contact h2 { margin: 6px 0 10px; color: var(--gold); }
+.academy-contact > p { color: #ddd; }
+.academy-contact .cs-form { margin-top: 22px; }
+.academy-contact textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); resize: vertical; }
+.academy-contact textarea:focus { outline: none; border-color: var(--teal); }
+@media (max-width: 600px) { .academy-contact .cs-form { grid-template-columns: 1fr; } }
