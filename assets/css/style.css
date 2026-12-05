@@ -880,9 +880,15 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sg-hl img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0b0b; border: 3px solid #0b0b0b; }
 .sg-highlights a:hover .sg-hl { transform: translateY(-2px); box-shadow: 0 0 16px rgba(43,179,168,.4); }
 .sg-tabs { display: flex; justify-content: center; gap: 48px; border-top: 1px solid rgba(255,255,255,.1); margin-bottom: 18px; }
-.sg-tabs a { display: flex; align-items: center; gap: 6px; padding: 14px 0 0; margin-top: -1px; font: 500 12px var(--sans); letter-spacing: .18em; color: #8f8a80; text-decoration: none; border-top: 1px solid transparent; }
-.sg-tabs a.on, .sg-tabs a:hover { color: var(--gold); border-top-color: var(--gold); }
-.sg-tabs svg { width: 13px; height: 13px; }
+.sg-tabs button { display: flex; align-items: center; gap: 7px; padding: 14px 2px 4px; margin-top: -1px; background: none; border: 0; border-top: 2px solid transparent; font: 500 12px var(--sans); letter-spacing: .18em; color: #8f8a80; cursor: pointer; transition: color .2s, border-color .2s, text-shadow .2s; }
+.sg-tabs button.on, .sg-tabs button:hover { color: var(--gold); border-top-color: var(--gold); text-shadow: 0 0 10px rgba(226,197,107,.5); }
+.sg-tabs button.on svg { filter: drop-shadow(0 0 4px rgba(226,197,107,.7)); }
+.sg-tabs svg { width: 15px; height: 15px; }
+@media (max-width: 600px) { .sg-tabs { gap: 22px; } .sg-tabs button { font-size: 0; letter-spacing: 0; } .sg-tabs svg { width: 22px; height: 22px; } }
+.sg-empty { text-align: center; padding: 60px 20px 80px; }
+.sg-empty-icon { width: 78px; height: 78px; margin: 0 auto 18px; display: grid; place-items: center; font-size: 30px; color: var(--gold); border-radius: 50%; background: linear-gradient(#0d0d0d,#0d0d0d) padding-box, linear-gradient(120deg,#f3d77a,#b8327c,#2bb3a8) border-box; border: 2px solid transparent; box-shadow: 0 0 22px rgba(43,179,168,.25); }
+.sg-empty h3 { margin: 0 0 8px; font: 300 26px 'Oswald', var(--sans); letter-spacing: .08em; color: #f2efe8; }
+.sg-empty p { margin: 0; color: #9a958b; }
 @media (max-width: 600px) {
   .sg-profile { gap: 18px; }
   .sg-avatar { width: 92px; height: 92px; }
