@@ -1,0 +1,147 @@
+{%- assign k = include.kind -%}
+<div id="pi" class="pi pi--{{ k }}" aria-hidden="true">
+  <canvas class="pi-stars" id="pi-stars"></canvas>
+
+  {%- if k == 'sunrise' %}
+  <div class="pi-sun-wrap">
+    <svg class="pi-rays" viewBox="-300 -300 600 600" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="piRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient></defs>
+      <g fill="url(#piRay)">
+        {%- for i in (0..23) %}{% assign a = i | times: 15 %}{% assign m = i | modulo: 2 %}<polygon points="-9,-150 9,-150 0,{% if m == 0 %}-295{% else %}-245{% endif %}" transform="rotate({{ a }})" opacity="{% if m == 0 %}.9{% else %}.55{% endif %}"/>{% endfor %}
+      </g>
+    </svg>
+    <div class="pi-sun"><img src="{{ '/assets/img/sun-face.webp' | relative_url }}" alt=""></div>
+  </div>
+  <div class="pi-horizon"></div>
+  <p class="pi-title pi-title--script">Sun-Day Sessions</p>
+
+  {%- elsif k == 'cypher' %}
+  <div class="pi-spot"></div>
+  <svg class="pi-mic" viewBox="0 0 200 420" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="piChrome" x1="0" x2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".35" stop-color="#f2f2f2"/><stop offset=".6" stop-color="#9a9a9a"/><stop offset="1" stop-color="#3c3c3c"/></linearGradient>
+      <linearGradient id="piGoldBar" x1="0" x2="1"><stop offset="0" stop-color="#7a5f12"/><stop offset=".5" stop-color="#f3d77a"/><stop offset="1" stop-color="#7a5f12"/></linearGradient>
+    </defs>
+    <rect x="52" y="20" width="96" height="150" rx="48" fill="url(#piChrome)"/>
+    <g stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <line x1="66" y1="62" x2="134" y2="62"/><line x1="62" y1="80" x2="138" y2="80"/><line x1="60" y1="98" x2="140" y2="98"/><line x1="60" y1="116" x2="140" y2="116"/><line x1="62" y1="134" x2="138" y2="134"/>
+    </g>
+    <rect x="48" y="88" width="104" height="16" rx="6" fill="url(#piGoldBar)"/>
+    <path d="M40 120 Q40 200 100 200 Q160 200 160 120" fill="none" stroke="url(#piChrome)" stroke-width="9"/>
+    <rect x="94" y="200" width="12" height="160" fill="url(#piChrome)"/>
+    <ellipse cx="100" cy="372" rx="62" ry="14" fill="url(#piChrome)"/>
+  </svg>
+  <svg class="pi-wave" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 100 C 60 100, 80 40, 120 100 S 180 160, 220 100 S 280 20, 330 100 S 390 180, 440 100 S 500 30, 550 100 S 610 170, 660 100 S 720 10, 770 100 S 830 190, 880 100 S 940 40, 990 100 S 1050 160, 1100 100 S 1160 70, 1200 100" fill="none" stroke="#7fe3d9" stroke-width="4"/>
+  </svg>
+  <p class="pi-title">THE SANKOFA <span>CYPHER</span></p>
+
+  {%- elsif k == 'transmission' %}
+  <canvas class="pi-static" id="pi-static"></canvas>
+  <div class="pi-radar"><div class="pi-sweep"></div><i class="pi-blip"></i><i class="pi-ring r1"></i><i class="pi-ring r2"></i><i class="pi-ring r3"></i></div>
+  <p class="pi-type" id="pi-type"></p>
+  <p class="pi-title pi-title--late">ALIEN-NATION <span>INTERVIEWS</span></p>
+  <div class="pi-scan"></div>
+
+  {%- elsif k == 'bus' %}
+  <div class="pi-road"></div>
+  <div class="pi-bus-wrap">
+    <svg class="pi-bus" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="piBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2e2e"/><stop offset=".55" stop-color="#151515"/><stop offset="1" stop-color="#060606"/></linearGradient>
+        <linearGradient id="piStripe" x1="0" x2="1"><stop offset="0" stop-color="#7a5f12"/><stop offset=".5" stop-color="#f3d77a"/><stop offset="1" stop-color="#7a5f12"/></linearGradient>
+        <linearGradient id="piWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff6f0"/><stop offset="1" stop-color="#1d6f69"/></linearGradient>
+        <radialGradient id="piThrust" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#d9fffb"/><stop offset=".4" stop-color="#2bb3a8" stop-opacity=".9"/><stop offset="1" stop-color="#2bb3a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="piDoorLight" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#f3d77a"/><stop offset="1" stop-color="#c9a227"/></radialGradient>
+        <filter id="piGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <!-- hover thrusters -->
+      <g class="pi-thrusters">
+        <ellipse cx="200" cy="300" rx="70" ry="26" fill="url(#piThrust)" filter="url(#piGlow)"/>
+        <ellipse cx="660" cy="300" rx="70" ry="26" fill="url(#piThrust)" filter="url(#piGlow)"/>
+      </g>
+      <rect x="150" y="262" width="100" height="22" rx="11" fill="#1c1c1c" stroke="url(#piStripe)" stroke-width="2"/>
+      <rect x="610" y="262" width="100" height="22" rx="11" fill="#1c1c1c" stroke="url(#piStripe)" stroke-width="2"/>
+      <circle cx="200" cy="273" r="6" fill="#7fe3d9"/><circle cx="660" cy="273" r="6" fill="#7fe3d9"/>
+      <!-- fins -->
+      <path d="M60 120 L10 70 L30 150 Z" fill="#1b1b1b" stroke="url(#piStripe)" stroke-width="2"/>
+      <path d="M70 220 L15 262 L60 240 Z" fill="#1b1b1b" stroke="url(#piStripe)" stroke-width="2"/>
+      <!-- body -->
+      <path d="M50 110 Q50 60 110 56 L760 52 Q840 54 865 120 L880 210 Q884 262 830 266 L90 268 Q50 266 50 220 Z" fill="url(#piBody)" stroke="url(#piStripe)" stroke-width="4"/>
+      <!-- roof dome -->
+      <path d="M300 56 Q430 8 560 54" fill="none" stroke="#7fe3d9" stroke-opacity=".6" stroke-width="3"/>
+      <ellipse cx="430" cy="40" rx="40" ry="12" fill="#2bb3a8" opacity=".55" filter="url(#piGlow)"/>
+      <!-- gold stripe -->
+      <rect x="54" y="196" width="822" height="10" fill="url(#piStripe)"/>
+      <!-- windows -->
+      <g fill="url(#piWin)" stroke="#9ff3ea" stroke-opacity=".5">
+        <rect x="90" y="86" width="90" height="74" rx="14"/><rect x="196" y="86" width="90" height="74" rx="14"/><rect x="302" y="86" width="90" height="74" rx="14"/>
+        <rect x="528" y="86" width="90" height="74" rx="14"/><rect x="634" y="86" width="90" height="74" rx="14"/>
+        <path d="M744 84 L800 84 Q842 92 858 150 L858 160 L744 160 Z"/>
+      </g>
+      <!-- alien passengers -->
+      <g fill="#0a2e2b" opacity=".75">
+        <ellipse cx="135" cy="128" rx="17" ry="21"/><ellipse cx="241" cy="132" rx="15" ry="19"/><ellipse cx="347" cy="128" rx="17" ry="21"/><ellipse cx="679" cy="130" rx="16" ry="20"/>
+      </g>
+      <!-- destination sign -->
+      <rect x="560" y="60" width="200" height="22" rx="4" fill="#050505" stroke="#c9a227" stroke-opacity=".6"/>
+      <text x="660" y="76" text-anchor="middle" fill="#f3d77a" font-family="Oswald, sans-serif" font-size="13" letter-spacing="3">SANKOFA WORKSHOPS</text>
+      <!-- headlight -->
+      <ellipse cx="868" cy="190" rx="10" ry="16" fill="#fffbe8"/>
+      <ellipse cx="885" cy="190" rx="34" ry="24" fill="#fffbe8" opacity=".35" filter="url(#piGlow)"/>
+      <!-- door: light behind, two panels in front -->
+      <rect x="410" y="78" width="100" height="186" rx="10" fill="url(#piDoorLight)"/>
+      <g class="pi-door-l"><rect x="410" y="78" width="50" height="186" rx="8" fill="#1d1d1d" stroke="url(#piStripe)" stroke-width="2"/><rect x="420" y="92" width="30" height="64" rx="6" fill="url(#piWin)" opacity=".85"/></g>
+      <g class="pi-door-r"><rect x="460" y="78" width="50" height="186" rx="8" fill="#1d1d1d" stroke="url(#piStripe)" stroke-width="2"/><rect x="470" y="92" width="30" height="64" rx="6" fill="url(#piWin)" opacity=".85"/></g>
+    </svg>
+  </div>
+  <div class="pi-door-flood"></div>
+  <p class="pi-title">SANKOFA <span>VIRTUAL WORKSHOPS</span></p>
+  {%- endif %}
+
+  <button type="button" class="ss-skip pi-skip" id="pi-skip">Skip intro ›</button>
+</div>
+<script>
+(function(){
+  var KIND={{ k | jsonify }}, el=document.getElementById('pi');
+  var key='ss-pi-'+KIND, force=/[?&]intro\b/.test(location.search), seen=false;
+  try{ seen=sessionStorage.getItem(key)==='1'; }catch(e){}
+  if((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.remove(); return; }
+  try{ sessionStorage.setItem(key,'1'); }catch(e){}
+  document.documentElement.classList.add('ss-intro-on');
+  var DUR={sunrise:4600, cypher:4600, transmission:5000, bus:5200}[KIND]||4600;
+  var done=false, rafs=[];
+  /* drifting stars (horizontal for the bus, gentle twinkle otherwise) */
+  var cv=document.getElementById('pi-stars'), cx=cv.getContext('2d'), W, H, st=[];
+  function size(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  var cols=['#ffffff','#ffffff','#ffffff','#7fe3d9','#e2c56b'];
+  for(var i=0;i<260;i++) st.push({x:Math.random(), y:Math.random(), r:Math.random()*1.4+.3, s:Math.random()*.6+.2, p:Math.random()*6.28, c:cols[i%5]});
+  var t0=performance.now();
+  (function stars(now){
+    var t=(now-t0)/1000; cx.clearRect(0,0,W,H);
+    var drift = KIND==='bus' ? Math.max(0, .35 - t*.07) : 0;
+    for(var i=0;i<st.length;i++){ var s=st[i];
+      if(drift){ s.x-=drift*s.s*.01; if(s.x<0) s.x+=1; }
+      cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s*2+s.p)); cx.fillStyle=s.c;
+      cx.beginPath(); cx.arc(s.x*W, s.y*H, s.r*devicePixelRatio, 0, 6.28); cx.fill(); }
+    cx.globalAlpha=1; if(!done) rafs.push(requestAnimationFrame(stars));
+  })(t0);
+  /* transmission: TV static + typed line */
+  if(KIND==='transmission'){
+    var sc=document.getElementById('pi-static'), sx=sc.getContext('2d'); sc.width=320; sc.height=180;
+    var img=sx.createImageData(320,180);
+    (function noise(){ var d=img.data; for(var i=0;i<d.length;i+=4){ var v=Math.random()*255|0; d[i]=v*.6; d[i+1]=v; d[i+2]=v*.95; d[i+3]=255; } sx.putImageData(img,0,0); if(!done) rafs.push(requestAnimationFrame(noise)); })();
+    var msg='INCOMING TRANSMISSION . . .', tp=document.getElementById('pi-type'), n=0;
+    setTimeout(function type(){ if(done) return; tp.textContent=msg.slice(0,++n); if(n<msg.length) setTimeout(type,55); }, 1300);
+  }
+  function finish(){
+    if(done) return; done=true; rafs.forEach(cancelAnimationFrame);
+    el.classList.add('pi-open');
+    setTimeout(function(){ el.remove(); document.documentElement.classList.remove('ss-intro-on'); }, 1200);
+  }
+  setTimeout(finish, DUR);
+  document.getElementById('pi-skip').addEventListener('click', finish);
+  addEventListener('keydown', function(e){ if(e.key==='Escape') finish(); }, { once:true });
+})();
+</script>

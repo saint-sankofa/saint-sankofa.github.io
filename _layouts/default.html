@@ -13,6 +13,7 @@
 </head>
 <body>
   {% if page.intro %}{% include intro.html %}{% endif %}
+{% if page.page_intro %}{% include page-intro.html kind=page.page_intro %}{% endif %}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="{{ '/' | relative_url }}">
