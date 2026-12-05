@@ -821,8 +821,9 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .pi--bus .pi-door-r { animation: pi-door-r .9s cubic-bezier(.5,0,.3,1) 2.9s forwards; }
 @keyframes pi-door-l { to { transform: translateX(-48px); } }
 @keyframes pi-door-r { to { transform: translateX(48px); } }
-.pi-door-flood { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #f3d77a 45%, #c9a227 80%); opacity: 0; animation: pi-flood 1.3s ease-in 3.8s forwards; }
-@keyframes pi-flood { 0% { opacity: 0; clip-path: inset(38% 47% 38% 47%); } 30% { opacity: 1; } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+.pi-door-flood { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #f3d77a 45%, #c9a227 80%); opacity: 0; }
+.pi-door-flood.go { animation: pi-flood 1.3s cubic-bezier(.6,0,.4,1) forwards; }
+@keyframes pi-flood { 0% { opacity: 1; clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 10px); } 100% { opacity: 1; clip-path: inset(0 0 0 0 round 0); } }
 .pi--bus .pi-title { animation-delay: .9s; }
 .pi--bus.pi-open { -webkit-mask-image: none; mask-image: none; animation: pi-fadeout .9s ease forwards; }
 @keyframes pi-fadeout { to { opacity: 0; } }
