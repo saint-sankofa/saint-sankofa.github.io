@@ -1029,3 +1029,5 @@ html, body { overflow-x: clip; }
 .journal-intro--hand p:nth-child(2) { transform: rotate(-.4deg); }
 .journal-intro--hand strong { font-weight: 400; color: #f6dc8c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 @media (max-width: 600px) { .journal-intro--hand p { font-size: 21px; } }
+
+.copyright-notice { max-width: 560px; margin: 40px auto 10px; text-align: center; font: 300 11.5px/1.7 'Oswald', var(--sans); letter-spacing: .06em; color: #8a857b; }
