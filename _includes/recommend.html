@@ -1,0 +1,29 @@
+{% assign rtitle = include.title | default: page.title %}
+{% assign rtext = include.text | default: "I thought you might be interested in this." %}
+<div class="recommend" data-url="{{ site.url }}{{ page.url }}" data-title="{{ rtitle | escape }}" data-text="{{ rtext | escape }}">
+  <button type="button" class="recommend-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Recommend to a Friend</button>
+  <div class="recommend-menu" hidden>
+    <a class="rec-email" href="#">✉ Email</a>
+    <a class="rec-sms" href="#">💬 Text</a>
+    <button type="button" class="rec-copy">🔗 Copy link</button>
+  </div>
+</div>
+<script>
+(function(){
+  var box = document.currentScript.previousElementSibling;
+  var url = box.dataset.url, title = box.dataset.title, text = box.dataset.text;
+  var btn = box.querySelector('.recommend-btn'), menu = box.querySelector('.recommend-menu');
+  var msg = text + ' ' + title + ': ' + url;
+  box.querySelector('.rec-email').href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(msg);
+  box.querySelector('.rec-sms').href = 'sms:?&body=' + encodeURIComponent(msg);
+  box.querySelector('.rec-copy').addEventListener('click', function(){
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = '✓ Link copied'; }, function(){ prompt('Copy this link:', url); });
+  });
+  btn.addEventListener('click', function(){
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function(){}); }
+    else { menu.hidden = !menu.hidden; }
+  });
+  document.addEventListener('click', function(e){ if (!box.contains(e.target)) menu.hidden = true; });
+})();
+</script>
