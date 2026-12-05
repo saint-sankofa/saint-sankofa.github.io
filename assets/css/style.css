@@ -970,3 +970,14 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 @media (max-width: 600px) { .academy-letter { padding: 26px 20px; } }
 .academy-letter p.academy-greet { font: italic 400 30px 'Cormorant Garamond', var(--serif); color: var(--gold); margin: 0 0 10px; }
 .academy-letter p.academy-num { font: 500 12px var(--sans); letter-spacing: .24em; color: #4fd1c5; }
+
+/* Academy tagline: glowing cursive with a comet tail */
+.academy-tag { margin: 14px 0 6px; font-style: normal; overflow: visible; }
+.academy-tag-text { display: inline-block; position: relative; padding-right: 230px; margin-right: -230px; font: 400 38px/1.25 'Great Vibes', cursive; color: #8ff7ec; text-shadow: 0 0 6px rgba(95,242,228,.9), 0 0 16px rgba(43,179,168,.7), 0 0 30px rgba(43,179,168,.45); animation: tagGlow 3.2s ease-in-out infinite; }
+.comet-letter { position: relative; display: inline-block; }
+.comet-letter::after { content: ""; position: absolute; left: 82%; top: 58%; width: 220px; height: 3px; border-radius: 3px; transform-origin: left center; transform: rotate(-9deg); background: linear-gradient(90deg, #ffffff 0%, #b8fff8 6%, rgba(95,242,228,.85) 22%, rgba(43,179,168,.45) 55%, rgba(226,197,107,.18) 80%, transparent 100%); box-shadow: 0 0 8px rgba(95,242,228,.8), 0 0 18px rgba(43,179,168,.5); }
+.comet-letter::before { content: ""; position: absolute; left: 82%; top: 58%; width: 220px; height: 14px; margin-top: -5px; transform-origin: left center; transform: rotate(-9deg); background: radial-gradient(ellipse at left center, rgba(143,247,236,.55), transparent 70%); filter: blur(4px); animation: cometShimmer 3.2s ease-in-out infinite; }
+@keyframes tagGlow { 50% { text-shadow: 0 0 9px rgba(143,247,236,1), 0 0 22px rgba(43,179,168,.9), 0 0 40px rgba(43,179,168,.55); } }
+@keyframes cometShimmer { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@media (max-width: 700px) { .academy-tag-text { font-size: 27px; padding-right: 0; margin-right: 0; } .comet-letter::after, .comet-letter::before { width: 90px; } }
+@media (prefers-reduced-motion: reduce) { .academy-tag-text, .comet-letter::before { animation: none; } }
