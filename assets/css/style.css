@@ -909,3 +909,21 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-module li { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.08); color: #eee; }
 .academy-module li span { display: block; font: 500 11px var(--sans); letter-spacing: .16em; color: var(--gold); opacity: .8; margin-bottom: 2px; }
 @media (min-width: 1000px) { .nav-row { gap: 6px 12px; } .nav-row--community a { font-size: 11.5px !important; letter-spacing: .05em; } }
+
+.academy-instructor { display: flex; gap: 26px; align-items: center; margin: 34px 0; padding: 26px; border-radius: 16px; background: rgba(255,255,255,.02); border: 1px solid rgba(43,179,168,.35); }
+.academy-instructor img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--gold); box-shadow: 0 0 18px rgba(226,197,107,.3); }
+.academy-instructor h2 { margin: 4px 0 8px; color: var(--gold); }
+.academy-instructor p:last-child { margin: 0; color: #ddd; }
+@media (max-width: 600px) { .academy-instructor { flex-direction: column; text-align: center; } }
+.academy-price { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; margin: 0 0 40px; padding: 30px; border-radius: 16px; background: linear-gradient(#0e0e0e,#0e0e0e) padding-box, linear-gradient(135deg, rgba(226,197,107,.9), rgba(43,179,168,.7)) border-box; border: 1px solid transparent; }
+.academy-price-tag { text-align: center; color: #9a958b; font: 500 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.academy-price-tag span { display: block; font: 400 64px 'Cormorant Garamond', var(--serif); letter-spacing: 0; color: var(--gold); text-shadow: 0 0 18px rgba(226,197,107,.4); line-height: 1.05; }
+.academy-price-list h2 { margin: 0 0 12px; color: #f2efe8; }
+.academy-price-list ul { margin: 0; padding-left: 20px; }
+.academy-price-list li { margin: 0 0 9px; color: #ddd; }
+.academy-price-list li::marker { color: var(--gold); }
+.academy-fine { margin: 14px 0 0; font-size: 14px; font-style: italic; color: #9a958b; }
+@media (max-width: 700px) { .academy-price { grid-template-columns: 1fr; } }
+.academy-section-title { text-align: center; color: var(--gold); margin: 0; }
+.academy-modules { margin-top: 20px !important; }
+.academy-price-mini { margin: 0 0 8px; font: 500 12px var(--sans); letter-spacing: .14em; color: #4fd1c5; }
