@@ -5,18 +5,33 @@ section: social
 permalink: /social/
 ---
 {% assign sec = site.data.sections | where: "key", "social" | first %}
-<header class="page-header">
-  <h1>{% if sec.alien %}<img class="emblem" src="{{ sec.alien | relative_url }}" alt="" width="56" height="56">{% endif %}{{ sec.label }}</h1>
+<header class="page-header sg-header">
+  <h1 class="sg-title">{% include sankofagram-logo.svg %}<span>{{ sec.label }}</span></h1>
 </header>
 
 <h2 class="sub-title">Photos</h2>
-<div class="photo-grid">
+<div class="photo-grid sg-grid">
   {% for p in site.data.social_photos %}
-  <button class="photo" type="button" data-full="{{ '/assets/img/social/full/' | append: p | append: '.webp' | relative_url }}" aria-label="Open photo {{ forloop.index }}">
-    <img src="{{ '/assets/img/social/thumb/' | append: p | append: '.webp' | relative_url }}" alt="" loading="lazy" width="480" height="480">
-  </button>
+  <figure class="sg-card">
+    <button class="photo" type="button" data-full="{{ '/assets/img/social/full/' | append: p | append: '.webp' | relative_url }}" aria-label="Open photo {{ forloop.index }}">
+      <img src="{{ '/assets/img/social/thumb/' | append: p | append: '.webp' | relative_url }}" alt="" loading="lazy" width="480" height="480">
+    </button>
+    <figcaption class="sg-bar">
+      <div class="sg-like"
+        data-lyket-type="like"
+        data-lyket-namespace="simply-sankofa"
+        data-lyket-id="sankofagram-photo-{{ p }}"
+        data-lyket-template="twitter"
+        data-lyket-color-primary="#c9a227"
+        data-lyket-color-background="#151515"
+        data-lyket-color-text="#d9d6cf"
+        data-lyket-color-icon="#c9a227"
+        data-lyket-color-highlight="#e2c56b"></div>
+    </figcaption>
+  </figure>
   {% endfor %}
 </div>
+<script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
 
 {% assign vids = site.categories.social %}
 {% if vids and vids.size > 0 %}
