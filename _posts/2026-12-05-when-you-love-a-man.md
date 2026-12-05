@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "when you love a man"
-date: 2026-12-05 10:15:00 -0500
+date: 2026-12-05 10:05:00 -0500
 categories: [poetry]
 image: /assets/img/poems/when-you-love-a-man.webp
 image_wide: true
