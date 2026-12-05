@@ -1002,3 +1002,14 @@ html, body { overflow-x: clip; }
 .review-form-wrap[open] summary { margin-bottom: 20px; }
 .reviews textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); resize: vertical; }
 @media (max-width: 600px) { .reviews .cs-form { grid-template-columns: 1fr; } }
+
+/* Recommend button */
+.recommend { position: relative; display: flex; justify-content: center; margin: 14px 0 6px; }
+.recommend-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; cursor: pointer; font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #f2efe8; background: linear-gradient(#0d0d0d,#0d0d0d) padding-box, linear-gradient(120deg,#f3d77a,#2bb3a8) border-box; border: 1.5px solid transparent; box-shadow: 0 0 14px rgba(43,179,168,.2); transition: box-shadow .2s, color .2s; }
+.recommend-btn:hover { color: var(--gold); box-shadow: 0 0 20px rgba(226,197,107,.4); }
+.recommend-btn svg { width: 16px; height: 16px; }
+.recommend-menu { position: absolute; top: calc(100% + 8px); z-index: 20; display: flex; gap: 6px; padding: 8px; border-radius: 12px; background: #111; border: 1px solid rgba(43,179,168,.5); box-shadow: 0 8px 26px rgba(0,0,0,.6); }
+.recommend-menu[hidden] { display: none; }
+.recommend-menu a, .recommend-menu button { padding: 8px 12px; border-radius: 8px; background: none; border: 0; color: #e6e2d8; font: 14px var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.recommend-menu a:hover, .recommend-menu button:hover { background: rgba(43,179,168,.15); color: #5ff2e4; }
+.recommend-bottom { margin-top: 40px; }

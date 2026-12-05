@@ -11,6 +11,7 @@ full_width: true
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
   <p class="academy-tag"><span class="academy-tag-text">Go back for what you forgot. Come back with a poem.</span></p>
 </header>
+{% include recommend.html title="Simply Sankofa Creative Academy" text="Thought of you when I saw this creative writing academy." %}
 
 <section class="academy-letter">
   <p class="academy-num">A Letter to You</p>
@@ -120,4 +121,6 @@ full_width: true
 (function(){ if (new URLSearchParams(location.search).has('sent')) { var f=document.getElementById('ac-form'), t=document.getElementById('ac-thanks'); if(f) f.hidden=true; if(t) t.hidden=false; } })();
 </script>
 
+<div class="recommend-bottom">{% include recommend.html title="Simply Sankofa Creative Academy" text="Thought of you when I saw this creative writing academy." %}
+</div>
 {% include reviews.html program="academy" %}
