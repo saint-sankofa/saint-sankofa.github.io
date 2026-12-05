@@ -939,3 +939,12 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-contact textarea:focus { outline: none; border-color: var(--teal); }
 @media (max-width: 600px) { .academy-contact .cs-form { grid-template-columns: 1fr; } }
 .academy-pay-btn { display: inline-block; margin-top: 18px; }
+
+.academy-desc { margin: 30px 0 0; }
+.academy-desc .academy-section-title, .academy-slo .academy-section-title { text-align: left; font-size: 15px; font-family: var(--sans); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 12px; }
+.academy-desc .cypher-intro { margin-top: 0; }
+.academy-slo { margin: 34px 0 0; }
+.academy-slo-lead { margin: 0 0 12px; color: #ddd; }
+.academy-slo ol { margin: 0; padding-left: 24px; max-width: 820px; }
+.academy-slo li { margin: 0 0 10px; color: #ddd; line-height: 1.6; }
+.academy-slo li::marker { color: var(--gold); font-weight: 600; }
