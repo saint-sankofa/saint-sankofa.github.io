@@ -957,3 +957,14 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 @keyframes navGlowGold { 50% { text-shadow: 0 0 9px rgba(243,215,122,1), 0 0 22px rgba(226,170,60,.85); } }
 @keyframes navGlowTeal { 50% { text-shadow: 0 0 9px rgba(95,242,228,1), 0 0 22px rgba(43,179,168,.9); } }
 @media (prefers-reduced-motion: reduce) { .nav-glow-gold, .nav-glow-teal { animation: none !important; } }
+
+.academy-letter { max-width: 760px; margin: 34px auto 10px; padding: 36px 40px 30px; border-radius: 16px; background: radial-gradient(ellipse at top, rgba(226,197,107,.07), transparent 60%), #0e0e0e; border: 1px solid rgba(226,197,107,.35); box-shadow: 0 0 30px rgba(226,197,107,.06); }
+.academy-letter p { color: #e6e2d8; line-height: 1.75; font-size: 17px; }
+.academy-letter .academy-num { text-align: center; margin-bottom: 16px; }
+.academy-greet { font: italic 400 26px 'Cormorant Garamond', var(--serif); color: var(--gold) !important; margin-bottom: 8px; }
+.academy-letter strong { color: var(--gold); font-weight: 600; }
+.academy-closing { margin: 26px 0 0; font-style: italic; }
+.academy-signature { display: block; max-width: 220px; margin: 4px 0 2px; }
+.academy-signoff { margin: 0; font-weight: 600; color: #f2efe8 !important; }
+.academy-signoff span { font-weight: 400; font-size: 14px; color: #9a958b; }
+@media (max-width: 600px) { .academy-letter { padding: 26px 20px; } }
