@@ -135,6 +135,15 @@
     var msg='INCOMING TRANSMISSION . . .', tp=document.getElementById('pi-type'), n=0;
     setTimeout(function type(){ if(done) return; tp.textContent=msg.slice(0,++n); if(n<msg.length) setTimeout(type,55); }, 1300);
   }
+  if(KIND==='bus'){
+    setTimeout(function(){
+      var d=el.querySelector('.pi-bus rect[fill="url(#piDoorLight)"]'), f=el.querySelector('.pi-door-flood');
+      if(!d||!f) return; var r=d.getBoundingClientRect();
+      f.style.setProperty('--t', r.top+'px'); f.style.setProperty('--l', r.left+'px');
+      f.style.setProperty('--b', (innerHeight-r.bottom)+'px'); f.style.setProperty('--r', (innerWidth-r.right)+'px');
+      f.classList.add('go');
+    }, 3750);
+  }
   function finish(){
     if(done) return; done=true; rafs.forEach(cancelAnimationFrame);
     el.classList.add('pi-open');
