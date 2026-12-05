@@ -984,3 +984,5 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-head { overflow-x: clip; overflow-y: visible; }
 html, body { overflow-x: clip; }
 .comet-letter::after, .comet-letter::before { width: 190px; }
+.academy-tag-text { padding-right: 0 !important; margin-right: 0 !important; }
+.comet-letter::after, .comet-letter::before { display: none !important; }
