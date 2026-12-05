@@ -1013,3 +1013,7 @@ html, body { overflow-x: clip; }
 .recommend-menu a, .recommend-menu button { padding: 8px 12px; border-radius: 8px; background: none; border: 0; color: #e6e2d8; font: 14px var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
 .recommend-menu a:hover, .recommend-menu button:hover { background: rgba(43,179,168,.15); color: #5ff2e4; }
 .recommend-bottom { margin-top: 40px; }
+
+/* Poems whose indents and spacing must stay exactly as typed */
+.post-body.poem pre.poem-spaced { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 6; -moz-tab-size: 6; }
+@media (max-width: 600px) { .post-body.poem pre.poem-spaced { tab-size: 3; -moz-tab-size: 3; } }
