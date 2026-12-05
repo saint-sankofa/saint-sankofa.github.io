@@ -981,3 +981,6 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 @keyframes cometShimmer { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
 @media (max-width: 700px) { .academy-tag-text { font-size: 27px; padding-right: 0; margin-right: 0; } .comet-letter::after, .comet-letter::before { width: 90px; } }
 @media (prefers-reduced-motion: reduce) { .academy-tag-text, .comet-letter::before { animation: none; } }
+.academy-head { overflow-x: clip; overflow-y: visible; }
+html, body { overflow-x: clip; }
+.comet-letter::after, .comet-letter::before { width: 190px; }
