@@ -30,8 +30,8 @@
         </div>
         <div class="nav-row nav-row--community">
           <a href="{{ '/cypher/' | relative_url }}" class="nav-live{% if path contains '/cypher/' %} active{% endif %}">Cypher</a>
-          <a href="{{ '/workshops/' | relative_url }}" {% if path == '/workshops/' %}class="active"{% endif %}>Workshops</a>
-          <a href="{{ '/academy/' | relative_url }}" {% if path == '/academy/' %}class="active"{% endif %}>Academy</a>
+          <a href="{{ '/workshops/' | relative_url }}" class="nav-glow-gold{% if path == '/workshops/' %} active{% endif %}">Workshops</a>
+          <a href="{{ '/academy/' | relative_url }}" class="nav-glow-teal{% if path == '/academy/' %} active{% endif %}">Academy</a>
           <a href="{{ '/interviews/' | relative_url }}" {% if path contains '/interviews/' %}class="active"{% endif %}>Alien-Nation Interviews</a>
           <a href="{{ '/sun-day-sessions/' | relative_url }}" {% if path contains '/sun-day' %}class="active"{% endif %}>Sun-Day Sessions</a>
           <a href="{{ '/discussions/' | relative_url }}" {% if path contains '/discussions/' %}class="active"{% endif %}>Discuss</a>

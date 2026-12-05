@@ -948,3 +948,12 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-slo ol { margin: 0; padding-left: 24px; max-width: 820px; }
 .academy-slo li { margin: 0 0 10px; color: #ddd; line-height: 1.6; }
 .academy-slo li::marker { color: var(--gold); font-weight: 600; }
+
+/* Standout nav links */
+.nav-row--community a.nav-glow-gold { color: #f3d77a !important; opacity: 1; font-weight: 600; text-shadow: 0 0 6px rgba(243,215,122,.85), 0 0 14px rgba(226,170,60,.6); animation: navGlowGold 2.6s ease-in-out infinite; }
+.nav-row--community a.nav-glow-teal { color: #5ff2e4 !important; opacity: 1; font-weight: 600; text-shadow: 0 0 6px rgba(95,242,228,.85), 0 0 14px rgba(43,179,168,.65); animation: navGlowTeal 2.6s ease-in-out infinite; }
+.nav-row--community a.nav-glow-gold.active, .nav-row--community a.nav-glow-gold:hover { border-bottom-color: #f3d77a; }
+.nav-row--community a.nav-glow-teal.active, .nav-row--community a.nav-glow-teal:hover { border-bottom-color: #5ff2e4; }
+@keyframes navGlowGold { 50% { text-shadow: 0 0 9px rgba(243,215,122,1), 0 0 22px rgba(226,170,60,.85); } }
+@keyframes navGlowTeal { 50% { text-shadow: 0 0 9px rgba(95,242,228,1), 0 0 22px rgba(43,179,168,.9); } }
+@media (prefers-reduced-motion: reduce) { .nav-glow-gold, .nav-glow-teal { animation: none !important; } }
