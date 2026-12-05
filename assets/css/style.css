@@ -895,3 +895,16 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
   .sg-handle-row { gap: 10px; }
   .sg-btn { padding: 7px 10px; font-size: 10px; }
 }
+
+/* Academy placeholder */
+.academy-head { text-align: center; }
+.academy-badge { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border: 1px solid var(--gold); border-radius: 999px; font: 500 11px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); box-shadow: 0 0 14px rgba(226,197,107,.25); }
+.academy-tag { margin: 8px 0 0; font-style: italic; color: #4fd1c5; }
+.academy-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; margin: 34px 0 44px; }
+.academy-module { padding: 28px 26px; border-radius: 16px; background: linear-gradient(#0e0e0e,#0e0e0e) padding-box, linear-gradient(135deg, rgba(226,197,107,.8), rgba(43,179,168,.6)) border-box; border: 1px solid transparent; }
+.academy-num { margin: 0; font: 500 11px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #4fd1c5; }
+.academy-module h2 { margin: 6px 0 6px; color: var(--gold); }
+.academy-sub { margin: 0 0 18px; color: #9a958b; font-style: italic; }
+.academy-module ol { list-style: none; margin: 0; padding: 0; }
+.academy-module li { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.08); color: #eee; }
+.academy-module li span { display: block; font: 500 11px var(--sans); letter-spacing: .16em; color: var(--gold); opacity: .8; margin-bottom: 2px; }

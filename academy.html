@@ -1,0 +1,49 @@
+---
+layout: default
+title: Simply Sankofa Creative Academy
+permalink: /academy/
+full_width: true
+---
+<header class="page-header academy-head">
+  <span class="academy-badge">Coming Soon</span>
+  <h1>Simply Sankofa Creative Academy</h1>
+  <p class="academy-tag">Go back for what you forgot. Come back with a poem.</p>
+</header>
+
+<p class="cypher-intro">A self-paced online academy for writers who want to understand <em>why</em> language moves people, and how to make theirs do it on purpose. Each module is a four-course package of recorded lectures, slides, and a student manual, grounded in craft and in the Black poetic tradition. <strong>The doors open soon.</strong> Here's what's being built.</p>
+
+<div class="academy-modules">
+  <article class="academy-module">
+    <p class="academy-num">Module 1</p>
+    <h2>The Poet's Toolkit</h2>
+    <p class="academy-sub">Why language moves people, and how to make yours do it on purpose</p>
+    <ol>
+      <li><span>SSCA 101</span> Language Strategy: Rhetoric for Poets</li>
+      <li><span>SSCA 102</span> Showing vs. Telling</li>
+      <li><span>SSCA 103</span> Crafting a Speaker &amp; Tailoring to an Audience</li>
+      <li><span>SSCA 104</span> The Heat Check: Reading, Revising &amp; Testing Your Poem</li>
+    </ol>
+  </article>
+  <article class="academy-module">
+    <p class="academy-num">Module 2</p>
+    <h2>Sound, Shape &amp; Stage</h2>
+    <p class="academy-sub">How a poem is built, and where it lives: on the page or in the voice</p>
+    <ol>
+      <li><span>SSCA 201</span> The Music of Poetry: Rhyme Scheme, Meter &amp; Structure</li>
+      <li><span>SSCA 202</span> Form &amp; Freedom</li>
+      <li><span>SSCA 203</span> What Is Spoken Word?</li>
+      <li><span>SSCA 204</span> What Kind of Writer Am I? Page vs. Performance</li>
+    </ol>
+  </article>
+</div>
+
+<section class="merch-notify">
+  <h3>Be First Through the Door</h3>
+  <p>Follow the site and you'll get an email the moment enrollment opens.</p>
+  <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
+    <label class="visually-hidden" for="academy-email">Email address</label>
+    <input id="academy-email" type="email" name="email" placeholder="Your email address" required>
+    <button class="btn" type="submit">Notify Me</button>
+  </form>
+  <p class="merch-alt">Want to write with me live in the meantime? Join a <a href="{{ '/workshops/' | relative_url }}">Sankofa Virtual Workshop</a>.</p>
+</section>
