@@ -14,7 +14,7 @@ full_width: true
 
 <div class="ws-facts">
   <div><span class="ws-k">When</span><span class="ws-v">Fridays</span><span class="ws-s">7–9 PM Eastern, once a month</span></div>
-  <div><span class="ws-k">Tuition</span><span class="ws-v">$25</span><span class="ws-s">Due the 15th of the month before</span></div>
+  <div><span class="ws-k">Tuition</span><span class="ws-v">$35</span><span class="ws-s">Due the 15th of the month before</span></div>
   <div><span class="ws-k">Group size</span><span class="ws-v">10 max</span><span class="ws-s">Small by design</span></div>
   <div><span class="ws-k">Where</span><span class="ws-v">Right here</span><span class="ws-s">In the workshop room below</span></div>
 </div>
@@ -76,7 +76,7 @@ full_width: true
       <span class="ws-due">Pay by {{ w.due | date: '%b %-d' }}</span>
       <div class="ws-meter" aria-hidden="true"><span></span></div>
       <span class="ws-seats" aria-live="polite">{{ site.workshop_seats }} of {{ site.workshop_seats }} seats open</span>
-      {% unless wd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="workshop" data-date="{{ wd }}" data-title="Sankofa Workshop" data-desc="Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Tuition $25 (Register &amp; Pay on the Workshops page) by {{ w.due | date: '%B %-d' }}." data-url="{{ site.url }}/workshops/#room">＋ Add to calendar</button></div>{% endunless %}
+      {% unless wd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="workshop" data-date="{{ wd }}" data-title="Sankofa Workshop" data-desc="Monthly writing workshop, 7–9 PM Eastern. Bring one poem. Tuition $35 (Register &amp; Pay on the Workshops page) by {{ w.due | date: '%B %-d' }}." data-url="{{ site.url }}/workshops/#room">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
@@ -119,7 +119,7 @@ full_width: true
     <a class="btn btn-ghost" href="#dates">Choose your date's ＋ Add to calendar</a>
   </div>
   <div id="ws-pay-block">
-    <p class="ws-reg-intro">Seats are limited to 10. Registration and payment happen together in one secure checkout. Your seat is reserved once your <strong>$25</strong> tuition goes through.</p>
+    <p class="ws-reg-intro">Seats are limited to 10. Registration and payment happen together in one secure checkout. Your seat is reserved once your <strong>$35</strong> tuition goes through.</p>
     <ol class="ws-steps">
       <li>Tap <strong>Register &amp; Pay</strong> below.</li>
       <li>Enter your name, email, and phone, choose your workshop date, and tell us who referred you (if anyone).</li>
@@ -127,7 +127,7 @@ full_width: true
       <li>You'll both get a receipt by email: you, and the workshop leader.</li>
     </ol>
     <p class="ws-reg-note">Tuition is due by the 15th of the month before your workshop (January: December 30).</p>
-    <a class="btn ws-pay-btn" href="{{ site.workshop_pay_url }}" target="_blank" rel="noopener">Register &amp; Pay $25</a>
+    <a class="btn ws-pay-btn" href="{{ site.workshop_pay_url }}" target="_blank" rel="noopener">Register &amp; Pay $35</a>
   </div>
 </section>
 <section class="ws-section ws-refer" id="refer">
@@ -144,12 +144,12 @@ full_width: true
 {% else %}
 <section class="ws-section ws-register" id="register">
   <h2 class="ws-h">Reserve Your Seat</h2>
-  <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $25 tuition by Cash App by the <strong>15th of the month before</strong> your workshop to hold your spot.</p>
+  <p class="ws-reg-intro">Seats are limited to 10. Register below, then send your $35 tuition by Cash App by the <strong>15th of the month before</strong> your workshop to hold your spot.</p>
 
   <div class="ws-thanks" id="ws-thanks" hidden>
     <h3>You're registered. ◆</h3>
-    <p>Last step: send your <strong>$25</strong> tuition via Cash App by the 15th of the month before your workshop. Put your name and "Workshop" in the note.</p>
-    <a class="btn" href="https://cash.app/$Tariq43/25" target="_blank" rel="noopener">Pay $25 · $Tariq43</a>
+    <p>Last step: send your <strong>$35</strong> tuition via Cash App by the 15th of the month before your workshop. Put your name and "Workshop" in the note.</p>
+    <a class="btn" href="https://cash.app/$Tariq43/35" target="_blank" rel="noopener">Pay $35 · $Tariq43</a>
     <div class="ws-thanks-cal" id="ws-thanks-cal" hidden>
       <p>Put your workshop on your calendar:</p>
       <a class="btn btn-ghost" id="ws-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
@@ -183,7 +183,7 @@ full_width: true
         {% for w in site.data.workshops %}{% assign wd = w.date | date: '%Y-%m-%d' %}{% if wd >= today %}<option value="{{ wd }}" data-label="{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET">{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET</option>{% endif %}{% endfor %}
       </select>
     </label>
-    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $25, paid via Cash App to $Tariq43 by the 15th of the month before my workshop, and that seats are limited to 10.</label>
+    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $35, paid via Cash App to $Tariq43 by the 15th of the month before my workshop, and that seats are limited to 10.</label>
     <button class="btn full" type="submit">Register</button>
   </form>
 </section>
