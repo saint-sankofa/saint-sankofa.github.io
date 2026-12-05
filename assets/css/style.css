@@ -1017,3 +1017,7 @@ html, body { overflow-x: clip; }
 /* Poems whose indents and spacing must stay exactly as typed */
 .post-body.poem pre.poem-spaced { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 6; -moz-tab-size: 6; }
 @media (max-width: 600px) { .post-body.poem pre.poem-spaced { tab-size: 3; -moz-tab-size: 3; } }
+
+/* Poems whose spacing must be kept exactly */
+.poem-pre { white-space: pre-wrap; tab-size: 4; -moz-tab-size: 4; font: inherit; line-height: inherit; }
+@media (max-width: 600px) { .poem-pre { tab-size: 2; -moz-tab-size: 2; } }
