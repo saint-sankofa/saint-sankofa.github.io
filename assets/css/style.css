@@ -836,4 +836,4 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sg-card { margin: 0; background: #111; border: 1px solid rgba(201,162,39,.25); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s, box-shadow .25s, border-color .25s; }
 .sg-card:hover { transform: translateY(-3px); border-color: rgba(201,162,39,.6); box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 18px rgba(43,179,168,.15); }
 .sg-card .photo { display: block; width: 100%; border-radius: 0; }
-.sg-bar { display: flex; align-items: center; justify-content: flex-start; padding: 8px 12px; min-height: 44px; border-top: 1px solid rgba(255,255,255,.06); }
+.sg-bar { display: flex; align-items: center; justify-content: flex-start; padding: 2px 8px; min-height: 0; max-height: 52px; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06); }
