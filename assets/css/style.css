@@ -927,3 +927,5 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-section-title { text-align: center; color: var(--gold); margin: 0; }
 .academy-modules { margin-top: 20px !important; }
 .academy-price-mini { margin: 0 0 8px; font: 500 12px var(--sans); letter-spacing: .14em; color: #4fd1c5; }
+.academy-logo { display: block; width: 190px; height: 190px; margin: 0 auto 18px; border-radius: 50%; filter: drop-shadow(0 0 22px rgba(43,179,168,.35)); }
+@media (max-width: 600px) { .academy-logo { width: 150px; height: 150px; } }
