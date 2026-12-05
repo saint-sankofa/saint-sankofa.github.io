@@ -968,3 +968,5 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-signoff { margin: 0; font-weight: 600; color: #f2efe8 !important; }
 .academy-signoff span { font-weight: 400; font-size: 14px; color: #9a958b; }
 @media (max-width: 600px) { .academy-letter { padding: 26px 20px; } }
+.academy-letter p.academy-greet { font: italic 400 30px 'Cormorant Garamond', var(--serif); color: var(--gold); margin: 0 0 10px; }
+.academy-letter p.academy-num { font: 500 12px var(--sans); letter-spacing: .24em; color: #4fd1c5; }
