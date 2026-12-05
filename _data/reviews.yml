@@ -1,0 +1,7 @@
+# Real reviews only. Add one entry per approved review, using the reviewer's own words.
+# program: workshops or academy
+# - program: workshops
+#   name: "First name or initials"
+#   rating: 5
+#   text: "The review, exactly as submitted."
+#   date: 2027-01-15

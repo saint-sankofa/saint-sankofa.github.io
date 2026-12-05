@@ -986,3 +986,19 @@ html, body { overflow-x: clip; }
 .comet-letter::after, .comet-letter::before { width: 190px; }
 .academy-tag-text { padding-right: 0 !important; margin-right: 0 !important; }
 .comet-letter::after, .comet-letter::before { display: none !important; }
+
+/* Reviews */
+.reviews { margin: 56px auto 20px; max-width: 900px; text-align: center; }
+.reviews h2 { margin: 6px 0 18px; color: var(--gold); }
+.reviews-empty { color: #9a958b; font-style: italic; margin: 0 0 22px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 0 0 26px; text-align: left; }
+.review-card { margin: 0; padding: 22px; border-radius: 14px; background: #0e0e0e; border: 1px solid rgba(226,197,107,.3); }
+.review-stars { color: var(--gold); letter-spacing: 3px; font-size: 18px; text-shadow: 0 0 8px rgba(226,197,107,.5); }
+.review-stars .dim { color: #3a362e; text-shadow: none; }
+.review-card blockquote { margin: 12px 0; color: #e6e2d8; line-height: 1.65; font-style: italic; }
+.review-card figcaption { color: #4fd1c5; font-size: 14px; }
+.review-form-wrap summary { list-style: none; display: inline-block; cursor: pointer; }
+.review-form-wrap summary::-webkit-details-marker { display: none; }
+.review-form-wrap[open] summary { margin-bottom: 20px; }
+.reviews textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); resize: vertical; }
+@media (max-width: 600px) { .reviews .cs-form { grid-template-columns: 1fr; } }
