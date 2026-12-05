@@ -750,3 +750,8 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .wa-btn { white-space: nowrap; }
 .journal-signature { max-width: 220px; margin: 32px auto 8px; }
 @media (max-width: 600px) { .journal-signature { max-width: 170px; } }
+
+/* Workshop: Square checkout block */
+.ws-steps { margin: 10px auto 14px; max-width: 560px; text-align: left; line-height: 1.7; }
+.ws-reg-note { font-size: 15px; opacity: .8; }
+.ws-pay-btn { font-size: 18px; padding: 16px 34px; margin-top: 8px; }
