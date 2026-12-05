@@ -908,3 +908,4 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-module ol { list-style: none; margin: 0; padding: 0; }
 .academy-module li { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.08); color: #eee; }
 .academy-module li span { display: block; font: 500 11px var(--sans); letter-spacing: .16em; color: var(--gold); opacity: .8; margin-bottom: 2px; }
+@media (min-width: 1000px) { .nav-row { gap: 6px 12px; } .nav-row--community a { font-size: 11.5px !important; letter-spacing: .05em; } }
