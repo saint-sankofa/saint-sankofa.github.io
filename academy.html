@@ -58,6 +58,35 @@ full_width: true
   </div>
 </section>
 
+<section class="academy-peek" id="look-inside">
+  <p class="academy-num">Included With Tuition</p>
+  <h2 class="academy-section-title">Look Inside the Course Text</h2>
+  <p class="academy-peek-lede">A few pages from <em>The SSCA Guide to Creative Writing, Vol. 1: The Poet's Toolkit</em>, the textbook for Module 1. Enrolled students get the full book in the Sankofa Classroom.</p>
+  <div class="academy-peek-row">
+    <button class="academy-peek-page" type="button" data-i="0"><img src="{{ '/assets/img/academy/peek/vol1-1.webp' | relative_url }}" alt="Cover of The SSCA Guide to Creative Writing, Volume 1: The Poet's Toolkit" loading="lazy"><span>The Cover</span></button>
+    <button class="academy-peek-page" type="button" data-i="1"><img src="{{ '/assets/img/academy/peek/vol1-2.webp' | relative_url }}" alt="Table of contents for Volume 1" loading="lazy"><span>Contents</span></button>
+    <button class="academy-peek-page" type="button" data-i="2"><img src="{{ '/assets/img/academy/peek/vol1-3.webp' | relative_url }}" alt="Course opener page for SSCA 101: Language Strategy, Rhetoric for Poets" loading="lazy"><span>SSCA 101 Opener</span></button>
+    <button class="academy-peek-page" type="button" data-i="3"><img src="{{ '/assets/img/academy/peek/vol1-4.webp' | relative_url }}" alt="Sample lesson page: Who Was Aristotle?" loading="lazy"><span>A Sample Lesson</span></button>
+  </div>
+  <div class="lightbox academy-peek-lb" hidden role="dialog" aria-modal="true" aria-label="Textbook preview">
+    <img class="lb-img" alt="">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-prev" type="button" aria-label="Previous page">&lsaquo;</button>
+    <button class="lb-next" type="button" aria-label="Next page">&rsaquo;</button>
+  </div>
+</section>
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.academy-peek-page')), lb=document.querySelector('.academy-peek-lb'), img=lb.querySelector('.lb-img'), i=0;
+  function show(n){ i=(n+pages.length)%pages.length; var s=pages[i].querySelector('img'); img.src=s.src; img.alt=s.alt; lb.hidden=false; document.body.style.overflow='hidden'; }
+  function close(){ lb.hidden=true; document.body.style.overflow=''; pages[i].focus(); }
+  pages.forEach(function(p,n){ p.onclick=function(){ show(n); }; });
+  lb.querySelector('.lb-close').onclick=close; lb.querySelector('.lb-prev').onclick=function(){ show(i-1); }; lb.querySelector('.lb-next').onclick=function(){ show(i+1); };
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
+})();
+</script>
+
 <h2 class="academy-section-title">The Modules</h2>
 <div class="academy-modules">
   <article class="academy-module">
