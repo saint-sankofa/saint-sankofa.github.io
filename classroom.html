@@ -1,0 +1,240 @@
+---
+layout: default
+title: Sankofa Classroom
+permalink: /classroom/
+full_width: true
+noindex: true
+sitemap: false
+---
+<link rel="stylesheet" href="{{ '/assets/css/classroom.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="scr" id="scr">
+
+  <div class="scr-locked" id="scr-locked" hidden>
+    <h1>The Classroom Is Locked</h1>
+    <p>Enter the access code from your enrollment email at the classroom door.</p>
+    <a class="btn" href="{{ '/academy/#classroom' | relative_url }}">Go to the Classroom Door</a>
+  </div>
+
+  <div id="scr-room" hidden>
+    <div class="scr-top">
+      <div class="scr-brand"><img src="{{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }}" alt="">Sankofa Classroom</div>
+      <div class="scr-pills" id="scr-pills"></div>
+      <button class="scr-ghost" id="scr-lock" type="button">Lock Classroom</button>
+    </div>
+
+    <header class="scr-banner">
+      <p class="academy-num" id="scr-num"></p>
+      <h1 id="scr-title"></h1>
+      <p id="scr-sub"></p>
+      <p class="scr-inst">Instructor: Dr. Al-Tariq Toussaint Sankofa</p>
+    </header>
+
+    <nav class="scr-tabs" role="tablist">
+      <button class="scr-tab" role="tab" data-tab="stream" aria-selected="true">Stream</button>
+      <button class="scr-tab" role="tab" data-tab="classwork" aria-selected="false">Classwork</button>
+      <button class="scr-tab" role="tab" data-tab="textbooks" aria-selected="false">Textbooks</button>
+      <button class="scr-tab" role="tab" data-tab="forms" aria-selected="false">Forms</button>
+    </nav>
+
+    <section class="scr-panel" data-panel="stream">
+      <div class="scr-grid">
+        <div id="scr-stream"></div>
+        <aside class="scr-side">
+          <div class="scr-card">
+            <h4>Start Here</h4>
+            <button class="scr-link" data-go="textbooks">◆ Your Student Manual</button>
+            <button class="scr-link" data-go="classwork">◆ Lecture slides by course</button>
+            <button class="scr-link" data-go="forms">◆ Turn in an assignment</button>
+            <button class="scr-link" data-go="forms">◆ Book your consultation</button>
+          </div>
+          <div class="scr-card">
+            <h4>Another Module?</h4>
+            <p class="scr-msg">Enrolled in more than one? Enter that module's code to add it here.</p>
+            <form class="scr-add" id="scr-add" autocomplete="off">
+              <input id="scr-add-code" inputmode="numeric" maxlength="14" placeholder="----.----.----" aria-label="Access code">
+              <button class="scr-btn" type="submit">Add</button>
+            </form>
+            <p class="scr-msg" id="scr-add-msg" role="status"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="scr-panel" data-panel="classwork" hidden><div id="scr-classwork"></div></section>
+    <section class="scr-panel" data-panel="textbooks" hidden><div id="scr-textbooks"></div></section>
+
+    <section class="scr-panel" data-panel="forms" hidden>
+      <p class="scr-card scr-thanks" id="scr-sent" hidden>Thank you! Your form came through. I'll be in touch soon. ◆</p>
+      <div class="scr-forms">
+        <div class="scr-card">
+          <p class="scr-meta">Classwork</p>
+          <h3>Turn In an Assignment</h3>
+          <p>Upload your writing exercise or poem for the course you're working on.</p>
+          <form class="scr-form" action="https://formsubmit.co/{{ site.email }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="Classroom: assignment submitted">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="{{ site.url }}/classroom/?sent=1">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="module" class="scr-mod-field">
+            <label><span>Full name</span><input name="name" required autocomplete="name"></label>
+            <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+            <label><span>Course</span><select name="course" class="scr-course-field" required></select></label>
+            <label><span>Assignment</span><input name="assignment" placeholder="e.g., Section 2 poetry prompt" required></label>
+            <label><span>Your file (Word, PDF, or text, up to 10 MB)</span><input type="file" name="attachment" accept=".doc,.docx,.pdf,.txt,.rtf,.pages,.odt" required></label>
+            <label><span>Notes for me (optional)</span><textarea name="notes" rows="3"></textarea></label>
+            <button class="btn" type="submit">Submit Assignment</button>
+          </form>
+        </div>
+        <div class="scr-card">
+          <p class="scr-meta">Included in Tuition</p>
+          <h3>Book Your Consultation</h3>
+          <p>Your one-time virtual consultation: a conversation about where you are as a writer and where you want to grow.</p>
+          <form class="scr-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+            <input type="hidden" name="_subject" value="Classroom: consultation request">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="{{ site.url }}/classroom/?sent=1">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="module" class="scr-mod-field">
+            <label><span>Full name</span><input name="name" required autocomplete="name"></label>
+            <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+            <label><span>Best days and times (with time zone)</span><input name="best_times" placeholder="e.g., Tues/Thurs after 6 PM ET" required></label>
+            <label><span>What would you like to talk about?</span><textarea name="topics" rows="3"></textarea></label>
+            <button class="btn" type="submit">Request My Consultation</button>
+          </form>
+        </div>
+        <div class="scr-card">
+          <p class="scr-meta">Questions</p>
+          <h3>Ask Dr. Sankofa</h3>
+          <p>Stuck on a concept, a prompt, or a file that won't open? Ask here.</p>
+          <form class="scr-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+            <input type="hidden" name="_subject" value="Classroom: student question">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="{{ site.url }}/classroom/?sent=1">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="module" class="scr-mod-field">
+            <label><span>Full name</span><input name="name" required autocomplete="name"></label>
+            <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+            <label><span>Course</span><select name="course" class="scr-course-field"></select></label>
+            <label><span>Your question</span><textarea name="question" rows="4" required></textarea></label>
+            <button class="btn" type="submit">Send Question</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="scr-viewer" id="scr-viewer" hidden role="dialog" aria-modal="true" aria-label="File viewer">
+    <div class="scr-viewer-bar"><b id="scr-viewer-title"></b>
+      <a class="scr-btn" id="scr-viewer-dl" download>Download</a>
+      <a class="scr-btn is-gold" id="scr-viewer-tab" target="_blank" rel="noopener">Full Screen</a>
+      <button class="scr-btn" id="scr-viewer-x" type="button">Close</button></div>
+    <iframe id="scr-viewer-frame" title="File"></iframe>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/classroom-vault.js' | relative_url }}"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PROFILE = {{ '/assets/img/profile.webp' | relative_url | jsonify }}, DOOR = {{ '/academy/#classroom' | relative_url | jsonify }};
+  var keys = SSVault.load(), mans = {}, cur = null, cache = {};
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function size(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
+  function date(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function yt(u) { var m = String(u).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0' : u; }
+
+  function mat(m, f, book, desc) {
+    var e = m.files[f.file]; if (!e) return '';
+    var ext = f.file.split('.').pop().toUpperCase();
+    return '<li class="scr-mat"><span class="scr-ico' + (book ? ' is-book' : '') + '">' + ext + '</span>' +
+      '<span class="scr-mat-name">' + esc(f.label) + '<small>' + (desc ? esc(desc) + ' · ' : '') + size(e.size) + '</small></span>' +
+      (e.type === 'application/pdf' ? '<button class="scr-btn" data-view="' + esc(f.file) + '" data-label="' + esc(f.label) + '">View</button>' : '') +
+      '<button class="scr-btn is-gold" data-dl="' + esc(f.file) + '" data-label="' + esc(f.label) + '">Download</button></li>';
+  }
+
+  function render(id) {
+    cur = id; var m = mans[id];
+    document.querySelectorAll('.scr-pill').forEach(function (p) { p.setAttribute('aria-pressed', p.dataset.mod === id); });
+    $('scr-num').textContent = m.number; $('scr-title').textContent = m.title; $('scr-sub').textContent = m.subtitle;
+    $('scr-stream').innerHTML = m.announcements.length ? m.announcements.map(function (a) {
+      return '<article class="scr-card"><div class="scr-who"><img src="' + PROFILE + '" alt=""><div><b>' + esc(m.instructor) + '</b><span class="scr-meta">' + date(a.date) + '</span></div></div>' +
+        '<h3>' + esc(a.title) + '</h3><p>' + esc(a.text) + '</p></article>';
+    }).join('') : '<p class="scr-soon">No announcements yet.</p>';
+    $('scr-classwork').innerHTML = m.courses.map(function (c) {
+      return '<article class="scr-card scr-course"><p class="scr-code">' + esc(c.code) + '</p><h3>' + esc(c.title) + '</h3>' +
+        '<div class="scr-video' + (c.video ? '' : ' is-empty') + '">' + (c.video ? '<iframe src="' + esc(yt(c.video)) + '" title="' + esc(c.code) + ' video lecture" allow="encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>' : '▶ Video lecture coming soon') + '</div>' +
+        (c.materials.length ? '<ul class="scr-mats">' + c.materials.map(function (f) { return mat(m, f); }).join('') + '</ul>' : '<p class="scr-soon">Materials for this course are on the way.</p>') + '</article>';
+    }).join('') + ((m.supplementary || []).length ? '<article class="scr-card"><p class="scr-code">Supplementary</p><h3>Extra Reading &amp; Resources</h3><ul class="scr-mats">' +
+      m.supplementary.map(function (s) { return s.file ? mat(m, s, false, s.desc) : '<li class="scr-mat"><span class="scr-ico">LINK</span><span class="scr-mat-name">' + esc(s.label) + '</span><a class="scr-btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">Open</a></li>'; }).join('') + '</ul></article>' : '');
+    $('scr-textbooks').innerHTML = '<article class="scr-card"><p class="scr-code">Course Text</p><h3>Your Textbooks</h3><ul class="scr-mats">' +
+      m.textbooks.map(function (t) { return mat(m, t, true, t.desc); }).join('') + '</ul></article>';
+    var opts = '<option value="" disabled selected>Choose a course</option>' + m.courses.map(function (c) { return '<option>' + esc(c.code + ': ' + c.title) + '</option>'; }).join('');
+    document.querySelectorAll('.scr-course-field').forEach(function (s) { s.innerHTML = opts; });
+    document.querySelectorAll('.scr-mod-field').forEach(function (i) { i.value = m.number + ': ' + m.title; });
+  }
+
+  function tab(name) {
+    document.querySelectorAll('.scr-tab').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === name); });
+    document.querySelectorAll('.scr-panel').forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  document.querySelectorAll('.scr-tab').forEach(function (t) { t.onclick = function () { tab(t.dataset.tab); }; });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { tab(b.dataset.go); window.scrollTo({ top: $('scr').offsetTop, behavior: 'smooth' }); }; });
+
+  function getFile(name) {
+    var k = cur + '/' + name;
+    return cache[k] || (cache[k] = SSVault.file(keys[cur], mans[cur].files[name]).then(function (b) { return URL.createObjectURL(b); }).catch(function (e) { delete cache[k]; throw e; }));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-view],[data-dl]'); if (!b) return;
+    var name = b.dataset.view || b.dataset.dl, label = b.dataset.label, view = !!b.dataset.view, was = b.textContent;
+    b.disabled = true; b.textContent = 'Opening…';
+    getFile(name).then(function (url) {
+      var fname = label.replace(/[\\/:*?"<>|]/g, '') + '.' + name.split('.').pop();
+      if (view) {
+        $('scr-viewer-title').textContent = label; $('scr-viewer-frame').src = url;
+        $('scr-viewer-dl').href = url; $('scr-viewer-dl').download = fname; $('scr-viewer-tab').href = url;
+        $('scr-viewer').hidden = false; document.body.style.overflow = 'hidden';
+      } else { var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
+    }).catch(function () { alertish(b); }).then(function () { b.disabled = false; b.textContent = was; });
+  });
+  function alertish(b) { var p = document.createElement('p'); p.className = 'scr-msg err'; p.textContent = "That file didn't open. Refresh and try again, or use Ask Dr. Sankofa."; b.closest('.scr-card').appendChild(p); }
+  function closeViewer() { $('scr-viewer').hidden = true; $('scr-viewer-frame').src = 'about:blank'; document.body.style.overflow = ''; }
+  $('scr-viewer-x').onclick = closeViewer;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('scr-viewer').hidden) closeViewer(); });
+
+  $('scr-lock').onclick = function () { SSVault.lock(); location.href = DOOR; };
+
+  var addIn = $('scr-add-code');
+  addIn.addEventListener('input', function () { addIn.value = addIn.value.replace(/\D/g, '').slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1-'); });
+  $('scr-add').onsubmit = function (e) {
+    e.preventDefault(); var msg = $('scr-add-msg'); msg.className = 'scr-msg'; msg.textContent = 'Checking…';
+    SSVault.unlock(addIn.value).then(function (k) {
+      var ids = Object.keys(k).filter(function (id) { return !keys[id]; });
+      if (!Object.keys(k).length) { msg.className = 'scr-msg err'; msg.textContent = "That code didn't work."; return; }
+      if (!ids.length) { msg.textContent = 'That module is already in your classroom.'; return; }
+      keys = SSVault.save(k); addIn.value = ''; msg.textContent = 'Added!'; return boot(ids[0]);
+    }).catch(function () { msg.className = 'scr-msg err'; msg.textContent = 'Something went wrong. Try again.'; });
+  };
+
+  function boot(pick) {
+    var ids = Object.keys(keys).sort();
+    if (!ids.length) { $('scr-locked').hidden = false; return Promise.resolve(); }
+    return Promise.all(ids.map(function (id) {
+      return SSVault.manifest(id, keys[id]).then(function (m) { mans[id] = m; }, function () { delete keys[id]; });
+    })).then(function () {
+      ids = Object.keys(mans).sort();
+      if (!ids.length) { SSVault.lock(); $('scr-locked').hidden = false; return; }
+      $('scr-pills').innerHTML = ids.length > 1 ? ids.map(function (id) { return '<button class="scr-pill" type="button" data-mod="' + id + '">' + esc(mans[id].number) + '</button>'; }).join('') : '';
+      document.querySelectorAll('.scr-pill').forEach(function (p) { p.onclick = function () { render(p.dataset.mod); }; });
+      $('scr-room').hidden = false;
+      render(pick && mans[pick] ? pick : (mans[localStorage.getItem('ssc-last')] ? localStorage.getItem('ssc-last') : ids[0]));
+    });
+  }
+  var _render = render; render = function (id) { try { localStorage.setItem('ssc-last', id); } catch (e) {} _render(id); };
+
+  boot().then(function () {
+    if (new URLSearchParams(location.search).has('sent')) { tab('forms'); $('scr-sent').hidden = false; }
+  });
+})();
+</script>
