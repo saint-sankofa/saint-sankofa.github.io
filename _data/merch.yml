@@ -1,6 +1,9 @@
 # Merch items. When a product is ready, set status: available, add a price, and paste the store link into url.
 - name: "The Sankofa Journal"
-  image: ../aliens/journal.webp
+  image: sankofa-journal.webp
+  photo: true
+  gallery:
+    - sankofa-journal.webp
   blurb: "A black matte hardcover with the gold Sankofa heart. Inside: a personal letter, the story of Sankofa and the Adinkra symbols, then page after blank page for the poems that come at 3 a.m. 6 × 9 in, 200 pages."
   status: on-the-way
   price: "$30"
