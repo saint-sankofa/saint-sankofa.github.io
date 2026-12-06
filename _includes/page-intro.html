@@ -101,7 +101,28 @@
   <div class="pi-dj">
     <svg class="pi-waves pi-waves--l" viewBox="0 0 200 400"><path d="M150 120 Q110 200 150 280"/><path d="M110 80 Q50 200 110 320"/><path d="M70 40 Q-10 200 70 360"/></svg>
     <svg class="pi-waves pi-waves--r" viewBox="0 0 200 400"><path d="M50 120 Q90 200 50 280"/><path d="M90 80 Q150 200 90 320"/><path d="M130 40 Q210 200 130 360"/></svg>
-    <img class="pi-dj-head" src="{{ '/assets/img/intro/music-head.webp' | relative_url }}" alt="">
+    <svg class="pi-dj-head" viewBox="0 0 490 700" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="aSkin" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#9ff5ea"/><stop offset=".45" stop-color="#2bb3a8"/><stop offset="1" stop-color="#0a3f3b"/></radialGradient>
+        <radialGradient id="aEye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2a2f45"/><stop offset=".6" stop-color="#07080d"/><stop offset="1" stop-color="#000"/></radialGradient>
+        <linearGradient id="aGold" x1="0" x2="1"><stop offset="0" stop-color="#7a5f12"/><stop offset=".5" stop-color="#f3d77a"/><stop offset="1" stop-color="#7a5f12"/></linearGradient>
+      </defs>
+      <path d="M200 600 Q245 700 290 600 L300 700 H190z" fill="#0f5e58"/>
+      <path d="M245 36 C 432 36 476 214 456 330 C 436 472 334 636 245 676 C 156 636 54 472 34 330 C 14 214 58 36 245 36Z" fill="url(#aSkin)" stroke="#0a3f3b" stroke-width="4"/>
+      <path d="M160 90 C 210 64 300 64 340 96" fill="none" stroke="#d9fffb" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+      <g class="pi-alien-eyes">
+        <path d="M70 330 C 90 250 190 250 222 330 C 236 380 196 420 150 410 C 100 400 60 380 70 330Z" fill="url(#aEye)" transform="rotate(14 150 340)"/>
+        <path d="M420 330 C 400 250 300 250 268 330 C 254 380 294 420 340 410 C 390 400 430 380 420 330Z" fill="url(#aEye)" transform="rotate(-14 340 340)"/>
+        <ellipse cx="128" cy="318" rx="20" ry="12" fill="#fff" opacity=".75" transform="rotate(14 128 318)"/>
+        <ellipse cx="318" cy="318" rx="20" ry="12" fill="#fff" opacity=".75" transform="rotate(-14 318 318)"/>
+        <circle cx="168" cy="358" r="6" fill="#7fe3d9" opacity=".7"/><circle cx="356" cy="358" r="6" fill="#7fe3d9" opacity=".7"/>
+      </g>
+      <ellipse cx="231" cy="470" rx="6" ry="9" fill="#0a3f3b"/><ellipse cx="259" cy="470" rx="6" ry="9" fill="#0a3f3b"/>
+      <path d="M210 540 Q245 570 280 540" fill="none" stroke="#0a3f3b" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(245 190) scale(.55)" fill="none" stroke="url(#aGold)" stroke-width="10" stroke-linecap="round">
+        <path d="M0 40 C -60 -10 -50 -60 -20 -60 C 0 -60 0 -40 -10 -32"/><path d="M0 40 C 60 -10 50 -60 20 -60 C 0 -60 0 -40 10 -32"/>
+      </g>
+    </svg>
     <svg class="pi-phones" viewBox="0 0 490 700" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="piBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>

@@ -1095,3 +1095,6 @@ html, body { overflow-x: clip; }
 @keyframes pi-nod { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(4px) rotate(1deg); } }
 @keyframes pi-dj-zoom { 0% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -50%) scale(14); opacity: 0; } }
 .pi--music .pi-title { animation-duration: 3s; }
+
+.pi-alien-eyes { animation: pi-blink 3.2s steps(1) 1.4s infinite; transform-box: view-box; transform-origin: 245px 340px; }
+@keyframes pi-blink { 0%, 92%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.08); } }
