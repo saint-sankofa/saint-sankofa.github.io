@@ -6,7 +6,12 @@
   price: ""
   url: ""
 - name: "Simply Sankofa Mug"
-  image: simply-sankofa-mug.webp
+  image: simply-sankofa-mug-logo.webp
+  photo: true
+  gallery:
+    - simply-sankofa-mug-logo.webp
+    - simply-sankofa-mug-script.webp
+    - simply-sankofa-mug-side.webp
   blurb: "Your morning coffee, served with a side of soul. Glossy black 11 oz mug with the gold Sankofa heart on one side and \"Simply Sankofa\" on the other."
   status: available
   price: "$20"
