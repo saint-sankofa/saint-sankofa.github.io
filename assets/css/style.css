@@ -1136,3 +1136,8 @@ html, body { overflow-x: clip; }
 .academy-peek-page:focus-visible { outline: none; }
 .academy-peek-page span { display: block; margin-top: 12px; }
 .academy-peek-page:nth-child(1) span { color: var(--gold); }
+.academy-peek-stats { list-style: none; padding: 0; margin: 0 auto 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.academy-peek-stats li { min-width: 108px; padding: 12px 14px; border: 1px solid rgba(201,162,39,.4); border-radius: 10px; background: #0f0f0f; }
+.academy-peek-stats b { display: block; font: 500 28px/1.1 var(--serif); color: var(--gold); }
+.academy-peek-stats span { font: 500 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+.academy-peek-also { color: var(--muted); font-size: 14px; margin: 0 auto 26px; max-width: 600px; }
