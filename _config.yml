@@ -29,6 +29,9 @@ plugins:
 exclude:
   - README.md
 
+# Instagram handle (no @)
+instagram: "saint_sankofa"
+
 # WhatsApp community invite
 whatsapp_community: "https://chat.whatsapp.com/E8Btbjzppxh2jgayYIaZdc"
 

@@ -56,6 +56,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      {% if site.instagram %}<p class="footer-guestbook"><a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Follow @{{ site.instagram }} on Instagram →</a></p>{% endif %}
       {% if site.whatsapp_community %}<p class="footer-guestbook"><a href="{{ site.whatsapp_community }}" target="_blank" rel="noopener">Join the Simply Sankofa WhatsApp Community →</a></p>{% endif %}
       {% if site.fastcomments_tenant %}<p class="footer-guestbook"><a href="{{ '/' | relative_url }}#guestbook">Leave a Word in the Guestbook →</a></p>{% endif %}
       <p><span class="gold">◆</span> SIMPLY SANKOFA &middot; &copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
