@@ -1068,8 +1068,8 @@ html, body { overflow-x: clip; }
 @keyframes pi-stu-in { to { transform: translateX(-50%) scale(.6); opacity: 0; filter: brightness(2.5) drop-shadow(0 0 20px #f3d77a); } }
 @keyframes pi-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 @keyframes pi-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.pi-gate-flood { position: absolute; left: 50%; bottom: 22vh; width: 30vh; height: 40vh; transform: translateX(-50%) scale(0); border-radius: 50%; background: radial-gradient(circle, #fffdf0, #f3d77a 55%, rgba(201,162,39,0) 75%); animation: pi-flood 1.3s cubic-bezier(.6,0,.4,1) 4.2s forwards; z-index: 6; }
-@keyframes pi-flood { to { transform: translateX(-50%) scale(9); } }
+.pi-gate-flood { position: absolute; left: 50%; bottom: 22vh; width: 30vh; height: 40vh; transform: translateX(-50%) scale(0); border-radius: 50%; background: radial-gradient(circle, #fffdf0, #f3d77a 55%, rgba(201,162,39,0) 75%); animation: pi-acad-flood 1.3s cubic-bezier(.6,0,.4,1) 4.2s forwards; z-index: 6; }
+@keyframes pi-acad-flood { to { transform: translateX(-50%) scale(9); } }
 .pi-title--top { top: 6vh; bottom: auto; }
 
 /* ===== Music intro: alien in headphones, zoom into the face ===== */
