@@ -1030,6 +1030,13 @@ html, body { overflow-x: clip; }
 .journal-intro--hand p:nth-child(2) { transform: rotate(-.4deg); }
 .journal-intro--hand strong { font-weight: 400; color: #f6dc8c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 @media (max-width: 600px) { .journal-intro--hand p { font-size: 21px; } }
+/* Letter writes itself in: each word is revealed left to right with a soft ink edge */
+.journal-intro--hand .jw { display: inline-block; padding: .2em .25em; margin: -.2em -.25em; }
+.journal-intro--hand strong .jw { text-decoration: inherit; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.journal-intro--hand.is-writing .jw { -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.journal-intro--hand.is-writing.go .jw { animation-name: jw-ink; animation-timing-function: linear; animation-fill-mode: both; }
+.journal-intro--hand.is-writing { cursor: pointer; }
+@keyframes jw-ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 
 .copyright-notice { max-width: 560px; margin: 40px auto 10px; text-align: center; font: 300 11.5px/1.7 'Oswald', var(--sans); letter-spacing: .06em; color: #8a857b; }
 
