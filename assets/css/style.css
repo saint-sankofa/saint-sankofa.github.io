@@ -1099,3 +1099,21 @@ html, body { overflow-x: clip; }
 
 .pi-alien-eyes { animation: pi-blink 3.2s steps(1) 1.4s infinite; transform-box: view-box; transform-origin: 245px 340px; }
 @keyframes pi-blink { 0%, 92%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.08); } }
+
+/* Merch: real product photos + lightbox */
+.merch-img.merch-photo { background: #fff; }
+.merch-img.merch-photo img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.merch-zoom { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; position: relative; }
+.merch-zoom:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.merch-zoom-hint { position: absolute; right: 10px; bottom: 10px; font: 500 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.72); padding: 7px 9px; }
+.merch-lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.merch-lightbox[hidden] { display: none; }
+.merch-lightbox figure { margin: 0; max-width: min(92vw, 900px); text-align: center; }
+.merch-lightbox img { width: 100%; max-height: 82vh; object-fit: contain; background: #fff; display: block; }
+.merch-lightbox figcaption { color: var(--white-dim); font: 400 13px/1.4 var(--sans); letter-spacing: .08em; margin-top: 12px; }
+.mlb-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 40px; line-height: 1; cursor: pointer; }
+.mlb-nav { background: rgba(255,255,255,.08); border: 1px solid rgba(201,162,39,.5); color: var(--gold); font-size: 34px; width: 48px; height: 64px; cursor: pointer; flex: none; }
+.mlb-nav:hover { background: rgba(201,162,39,.18); }
+.mlb-prev { margin-right: 14px; } .mlb-next { margin-left: 14px; }
+.merch-lightbox.single .mlb-nav { visibility: hidden; }
+@media (max-width: 600px) { .mlb-nav { position: absolute; bottom: 18px; } .mlb-prev { left: 18px; margin: 0; } .mlb-next { right: 18px; margin: 0; } }
