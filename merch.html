@@ -16,7 +16,7 @@ full_width: true
   {% for m in site.data.merch %}
   <article class="merch-card">
     <div class="merch-img{% if m.photo %} merch-photo{% endif %}">
-      {% if m.gallery %}<button type="button" class="merch-zoom" data-name="{{ m.name | escape }}" data-gallery="{% for g in m.gallery %}{{ '/assets/img/merch/' | append: g | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}" aria-label="View larger photos of the {{ m.name | escape }}">
+      {% if m.image %}<button type="button" class="merch-zoom" data-name="{{ m.name | escape }}" data-gallery="{% if m.gallery %}{% for g in m.gallery %}{{ '/assets/img/merch/' | append: g | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% else %}{{ '/assets/img/merch/' | append: m.image | relative_url }}{% endif %}" aria-label="View larger photos of the {{ m.name | escape }}">
         <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="{{ m.name | escape }}" loading="lazy">
         <span class="merch-zoom-hint">Tap to enlarge{% if m.gallery.size > 1 %} · {{ m.gallery.size }} photos{% endif %}</span>
       </button>{% else %}<img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="" loading="lazy">{% endif %}
