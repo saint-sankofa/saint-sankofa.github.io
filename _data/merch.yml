@@ -33,6 +33,34 @@
   status: available
   price: "$32"
   url: "https://square.link/u/YhdH9jb7"
+- name: "Sankofa Pattern Tumbler (Black)"
+  image: sankofa-pattern-tumbler-black.webp
+  photo: true
+  blurb: "Black on black, all the way around. Matte black 20 oz stainless steel tumbler covered in glossy black Sankofa hearts, alternating right side up and upside down, with the Simply Sankofa logo in gold and teal at the base. Lid and metal straw included."
+  status: available
+  price: "$32"
+  url: "https://square.link/u/FwuTY1Jr"
+- name: "Sankofa Pattern Tumbler (Black & Gold)"
+  image: sankofa-pattern-tumbler-gold.webp
+  photo: true
+  blurb: "The same all-over pattern in gold. Matte black 20 oz stainless steel tumbler covered in gold Sankofa hearts, with the Simply Sankofa logo in gold and teal. Lid and metal straw included."
+  status: available
+  price: "$32"
+  url: "https://square.link/u/HISqI8QX"
+- name: "Sankofa Pattern Mug (Charcoal)"
+  image: sankofa-pattern-mug-charcoal.webp
+  photo: true
+  blurb: "Your morning ritual, wrapped in Sankofa. Glossy black 11 oz mug covered in charcoal Sankofa hearts, alternating up and down, with the Simply Sankofa logo in gold and teal."
+  status: available
+  price: "$20"
+  url: "https://square.link/u/mntGyBfh"
+- name: "Sankofa Pattern Mug (Black & Gold)"
+  image: sankofa-pattern-mug-gold.webp
+  photo: true
+  blurb: "Gold Sankofa hearts all the way around a glossy black 11 oz mug, alternating up and down, with the Simply Sankofa logo in gold and teal."
+  status: available
+  price: "$20"
+  url: "https://square.link/u/RqKAXWoj"
 - name: "Alien Nation Tee"
   image: alien-nation-tee-front.webp
   photo: true
