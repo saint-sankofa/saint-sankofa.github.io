@@ -16,6 +16,16 @@
   status: available
   price: "$20"
   url: "https://square.link/u/InribLaV"
+- name: "Simply Sankofa Travel Tumbler"
+  image: simply-sankofa-tumbler-logo.webp
+  photo: true
+  gallery:
+    - simply-sankofa-tumbler-logo.webp
+    - simply-sankofa-tumbler-script.webp
+  blurb: "Take a little soul on the road. Black 20 oz stainless steel tumbler with lid and metal straw, gold Sankofa heart on one side and \"Simply Sankofa\" on the other."
+  status: available
+  price: "$32"
+  url: "https://square.link/u/YhdH9jb7"
 - name: "Alien Nation Tee"
   image: alien-nation-tee-front.webp
   photo: true
