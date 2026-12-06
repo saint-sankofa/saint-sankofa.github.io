@@ -97,6 +97,103 @@
   </div>
   <div class="pi-door-flood"></div>
   <p class="pi-title">SANKOFA <span>VIRTUAL WORKSHOPS</span></p>
+  {%- elsif k == 'music' %}
+  <div class="pi-dj">
+    <svg class="pi-waves pi-waves--l" viewBox="0 0 200 400"><path d="M150 120 Q110 200 150 280"/><path d="M110 80 Q50 200 110 320"/><path d="M70 40 Q-10 200 70 360"/></svg>
+    <svg class="pi-waves pi-waves--r" viewBox="0 0 200 400"><path d="M50 120 Q90 200 50 280"/><path d="M90 80 Q150 200 90 320"/><path d="M130 40 Q210 200 130 360"/></svg>
+    <img class="pi-dj-head" src="{{ '/assets/img/intro/music-head.webp' | relative_url }}" alt="">
+    <svg class="pi-phones" viewBox="0 0 490 700" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="piBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+        <linearGradient id="piCup" x1="0" x2="1"><stop offset="0" stop-color="#7a5f12"/><stop offset=".5" stop-color="#f3d77a"/><stop offset="1" stop-color="#7a5f12"/></linearGradient>
+      </defs>
+      <path d="M22 330 C 6 -70, 484 -70, 468 330" fill="none" stroke="url(#piBand)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M22 330 C 6 -70, 484 -70, 468 330" fill="none" stroke="#e2c56b" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g class="pi-cup">
+        <rect x="-26" y="262" width="74" height="150" rx="34" fill="#141414" stroke="url(#piCup)" stroke-width="7"/>
+        <ellipse cx="11" cy="337" rx="20" ry="46" fill="none" stroke="#7fe3d9" stroke-width="5" class="pi-cup-glow"/>
+      </g>
+      <g class="pi-cup">
+        <rect x="442" y="262" width="74" height="150" rx="34" fill="#141414" stroke="url(#piCup)" stroke-width="7"/>
+        <ellipse cx="479" cy="337" rx="20" ry="46" fill="none" stroke="#7fe3d9" stroke-width="5" class="pi-cup-glow"/>
+      </g>
+    </svg>
+    <span class="pi-note n1">♪</span><span class="pi-note n2">♫</span><span class="pi-note n3">♪</span><span class="pi-note n4">♬</span><span class="pi-note n5">♫</span><span class="pi-note n6">♪</span>
+  </div>
+  <p class="pi-title">SANKOFA <span>MUSIC</span></p>
+  {%- elsif k == 'academy' %}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="stuMetal" x1="0" x2="1"><stop offset="0" stop-color="#5c6168"/><stop offset=".45" stop-color="#e8edf2"/><stop offset=".7" stop-color="#9aa3ad"/><stop offset="1" stop-color="#3d4248"/></linearGradient>
+      <linearGradient id="stuShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--shirt2)"/><stop offset="1" stop-color="var(--shirt)"/></linearGradient>
+
+    </defs>
+  </svg>
+  {%- capture stu_body %}
+        <!-- backpack peeking out behind shoulders -->
+        <rect x="38" y="132" width="124" height="120" rx="26" fill="var(--pack)"/>
+        <path d="M70 136 Q100 112 130 136" fill="none" stroke="var(--pack)" stroke-width="9" stroke-linecap="round"/>
+        <!-- legs (cyborg) -->
+        <g class="stu-leg stu-leg-l">
+          <rect x="68" y="262" width="26" height="78" rx="11" fill="url(#stuMetal)"/>
+          <circle cx="81" cy="340" r="10" fill="#1b1f24" stroke="#7fe3d9" stroke-width="3"/>
+          <rect x="70" y="344" width="22" height="74" rx="9" fill="url(#stuMetal)"/>
+          <path d="M64 418 h34 q8 0 8 9 v6 h-48 v-6 q0-9 6-9z" fill="#20252b"/>
+        </g>
+        <g class="stu-leg stu-leg-r">
+          <rect x="106" y="262" width="26" height="78" rx="11" fill="url(#stuMetal)"/>
+          <circle cx="119" cy="340" r="10" fill="#1b1f24" stroke="#7fe3d9" stroke-width="3"/>
+          <rect x="108" y="344" width="22" height="74" rx="9" fill="url(#stuMetal)"/>
+          <path d="M102 418 h34 q6 0 6 9 v6 h-48 v-6 q0-9 8-9z" fill="#20252b"/>
+        </g>
+        <!-- swinging arm (right side of figure) -->
+        <g class="stu-arm">
+          <path d="M146 150 q16 6 18 30 l4 46 h-22 l-6-50z" fill="var(--shirt)"/>
+          <rect x="148" y="222" width="18" height="46" rx="8" fill="url(#stuMetal)"/>
+          <circle cx="157" cy="226" r="6" fill="#1b1f24" stroke="#7fe3d9" stroke-width="2.5"/>
+          <circle cx="157" cy="274" r="10" fill="url(#stuMetal)"/>
+        </g>
+        <!-- sweatshirt torso + hood -->
+        <path d="M70 128 q30 22 60 0 l6 12 q-36 24 -72 0z" fill="var(--shirt2)"/>
+        <path d="M60 140 q40 -12 80 0 q14 4 12 26 l-6 104 q-46 12 -92 0 l-6 -104 q-2 -22 12 -26z" fill="var(--shirt)"/>
+        <path d="M58 258 q42 12 84 0 v12 q-42 12 -84 0z" fill="var(--shirt2)" opacity=".9"/>
+        <!-- backpack straps -->
+        <path d="M74 142 q-4 50 2 96" fill="none" stroke="var(--pack)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M126 142 q4 50 -2 96" fill="none" stroke="var(--pack)" stroke-width="9" stroke-linecap="round"/>
+        <!-- college lettering -->
+        <text x="100" y="186" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="26" letter-spacing="1.5" fill="var(--letter)" stroke="var(--letter-edge)" stroke-width="1.2">SSCA</text>
+        <path d="M86 196 q14 6 28 0" fill="none" stroke="var(--letter)" stroke-width="2"/>
+        <!-- book arm holding books to chest -->
+        <path d="M54 150 q-16 6 -16 32 l2 44 q18 6 34 -6 l-10 -10 l-4 -30z" fill="var(--shirt)"/>
+        <g transform="rotate(-14 86 222)">
+          <rect x="50" y="200" width="72" height="14" rx="2" fill="#7a1f2b"/><rect x="50" y="200" width="72" height="3" fill="#e2c56b"/>
+          <rect x="54" y="214" width="66" height="13" rx="2" fill="#1f4f6b"/><rect x="54" y="214" width="66" height="3" fill="#e2c56b"/>
+          <rect x="48" y="227" width="74" height="15" rx="2" fill="#2b2b2b"/><text x="85" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#e2c56b" letter-spacing="1">SSCA GUIDE</text>
+        </g>
+        <rect x="58" y="214" width="34" height="16" rx="7" fill="url(#stuMetal)"/>
+        <!-- cyborg neck -->
+        <rect x="88" y="114" width="24" height="26" rx="6" fill="url(#stuMetal)"/>
+        <line x1="88" y1="122" x2="112" y2="122" stroke="#7fe3d9" stroke-width="2"/>
+        <line x1="88" y1="130" x2="112" y2="130" stroke="#3d4248" stroke-width="2"/>
+        <!-- head -->
+  {%- endcapture %}
+  <div class="pi-floor"></div>
+  <div class="pi-gate">
+    <div class="pi-gate-banner"><span>SIMPLY SANKOFA</span><b>CREATIVE ACADEMY</b><i>EST. 2027</i></div>
+    <div class="pi-gate-col pi-gate-col--l"></div><div class="pi-gate-col pi-gate-col--r"></div>
+    <div class="pi-gate-frame">
+      <div class="pi-gate-light"></div>
+      <div class="pi-leaf pi-leaf--l"><span class="pi-crest" style="background-image:url({{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }})"></span><em>SS</em></div>
+      <div class="pi-leaf pi-leaf--r"><span class="pi-crest" style="background-image:url({{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }})"></span><em>CA</em></div>
+    </div>
+  </div>
+  {%- assign heads = "academic,journal,poetry,music,spoken-word" | split: "," -%}
+  {%- assign shirts = "#121212|#2a2a2a|#e2c56b|#c9a227|#0f5e58|#1d8077|#121212|#2a2a2a|#c9a227|#e2c56b" | split: "|" -%}
+  {%- for h in heads %}{% assign i2 = forloop.index0 | times: 2 %}{% assign i3 = i2 | plus: 1 %}
+  <svg class="pi-stu pi-stu--{{ forloop.index }}" viewBox="0 0 200 440" style="--shirt:{{ shirts[i2] }};--shirt2:{{ shirts[i3] }};--pack:{% cycle '#0f5e58','#2a2a2a','#7a1f2b','#2a2a2a','#0f5e58' %};--letter:{% cycle '#e2c56b','#111','#e2c56b','#111','#e2c56b' %};--letter-edge:{% cycle '#7a5f12','#e2c56b','#7a5f12','#7a5f12','#7a5f12' %}"><g class="stu-walk">{{ stu_body }}<image href="{{ '/assets/img/academy/heads/' | append: h | append: '.webp' | relative_url }}" x="57" y="0" width="86" height="126"/></g></svg>
+  {%- endfor %}
+  <div class="pi-gate-flood"></div>
+  <p class="pi-title pi-title--top">SIMPLY SANKOFA <span>CREATIVE ACADEMY</span></p>
   {%- endif %}
 
   <button type="button" class="ss-skip pi-skip" id="pi-skip">Skip intro ›</button>
@@ -109,7 +206,7 @@
   if((seen && !force) || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.remove(); return; }
   try{ sessionStorage.setItem(key,'1'); }catch(e){}
   document.documentElement.classList.add('ss-intro-on');
-  var DUR={sunrise:4600, cypher:4600, transmission:5000, bus:5400}[KIND]||4600;
+  var DUR={sunrise:4600, cypher:4600, transmission:5000, bus:5400, academy:5800, music:5000}[KIND]||4600;
   var done=false, rafs=[];
   /* drifting stars (horizontal for the bus, gentle twinkle otherwise) */
   var cv=document.getElementById('pi-stars'), cx=cv.getContext('2d'), W, H, st=[];
