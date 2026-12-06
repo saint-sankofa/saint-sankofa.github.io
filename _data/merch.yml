@@ -5,12 +5,12 @@
   status: coming-soon
   price: ""
   url: ""
-- name: "Sankofa Sips Mug"
-  image: ../aliens/spoken-word.webp
-  blurb: "Your morning coffee, served with a side of soul. Black and gold, built for long writing sessions."
-  status: coming-soon
-  price: ""
-  url: ""
+- name: "Simply Sankofa Mug"
+  image: simply-sankofa-mug.webp
+  blurb: "Your morning coffee, served with a side of soul. Glossy black 11 oz mug with the gold Sankofa heart on one side and \"Simply Sankofa\" on the other."
+  status: available
+  price: "$20"
+  url: "https://square.link/u/InribLaV"
 - name: "Alien-Nation Tee"
   image: ../aliens/music.webp
   blurb: "For the outsiders and the otherworldly — the ones who were never meant to fit in."
