@@ -40,6 +40,11 @@ sitemap: false
       <div class="scr-grid">
         <div id="scr-stream"></div>
         <aside class="scr-side">
+          <div class="scr-card scr-todo" id="scr-todo">
+            <h4>Required Forms</h4>
+            <button class="scr-link" data-open="req-enroll"><span data-badge="enroll" class="scr-badge">To do</span> Enrollment Form</button>
+            <button class="scr-link" data-open="req-agree"><span data-badge="agree" class="scr-badge">To do</span> Confidentiality &amp; Copyright Agreement</button>
+          </div>
           <div class="scr-card">
             <h4>Start Here</h4>
             <button class="scr-link" data-go="textbooks">◆ Your Student Manual</button>
@@ -60,11 +65,12 @@ sitemap: false
       </div>
     </section>
 
-    <section class="scr-panel" data-panel="classwork" hidden><div id="scr-classwork"></div></section>
-    <section class="scr-panel" data-panel="textbooks" hidden><div id="scr-textbooks"></div></section>
+    <section class="scr-panel" data-panel="classwork" hidden><div class="scr-gate-note" hidden></div><div id="scr-classwork"></div></section>
+    <section class="scr-panel" data-panel="textbooks" hidden><div class="scr-gate-note" hidden></div><div id="scr-textbooks"></div></section>
 
     <section class="scr-panel" data-panel="forms" hidden>
       <p class="scr-card scr-thanks" id="scr-sent" hidden>Thank you! Your form came through. I'll be in touch soon. ◆</p>
+      {% include classroom-required.html %}
       <div class="scr-forms">
         <div class="scr-card">
           <p class="scr-meta">Classwork</p>
@@ -144,13 +150,35 @@ sitemap: false
   function date(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
   function yt(u) { var m = String(u).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0' : u; }
 
+  var REQ = ['enroll', 'agree'];
+  function done(k) { try { return localStorage.getItem('ssc-req-' + k) === '1'; } catch (e) { return false; } }
+  function mark(k) { try { localStorage.setItem('ssc-req-' + k, '1'); } catch (e) {} }
+  function reqOK() { return REQ.every(done); }
+  function badges() {
+    document.querySelectorAll('[data-badge]').forEach(function (b) { var k = b.dataset.badge; if (done(k)) { b.textContent = 'Done ✓'; b.classList.add('is-done'); } });
+    var ok = reqOK();
+    document.querySelectorAll('.scr-gate-note').forEach(function (n) {
+      n.hidden = ok;
+      n.innerHTML = '<div class="scr-card scr-gate"><h3>One step before your files open</h3><p>Please complete your two required forms: the Enrollment Form and the Confidentiality, Access &amp; Copyright Agreement.</p>' +
+        '<p><button class="btn" type="button" data-open="req-enroll">Go to Required Forms</button></p>' +
+        '<p class="scr-msg">Already completed them on another device? <button class="scr-linkish" type="button" data-already>Tap here</button>.</p></div>';
+    });
+    var t = $('scr-todo'); if (t) t.hidden = ok;
+  }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]');
+    if (o) { tab('forms'); var d = $(o.dataset.open); if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); } return; }
+    if (e.target.closest('[data-already]')) { REQ.forEach(mark); badges(); if (cur) render(cur); }
+  });
+
   function mat(m, f, book, desc) {
     var e = m.files[f.file]; if (!e) return '';
     var ext = f.file.split('.').pop().toUpperCase();
     return '<li class="scr-mat"><span class="scr-ico' + (book ? ' is-book' : '') + '">' + ext + '</span>' +
       '<span class="scr-mat-name">' + esc(f.label) + '<small>' + (desc ? esc(desc) + ' · ' : '') + size(e.size) + '</small></span>' +
+      (!reqOK() ? '<button class="scr-btn" data-open="req-enroll">🔒 Forms first</button>' :
       (e.type === 'application/pdf' ? '<button class="scr-btn" data-view="' + esc(f.file) + '" data-label="' + esc(f.label) + '">View</button>' : '') +
-      '<button class="scr-btn is-gold" data-dl="' + esc(f.file) + '" data-label="' + esc(f.label) + '">Download</button></li>';
+      '<button class="scr-btn is-gold" data-dl="' + esc(f.file) + '" data-label="' + esc(f.label) + '">Download</button>') + '</li>';
   }
 
   function render(id) {
@@ -233,8 +261,27 @@ sitemap: false
   }
   var _render = render; render = function (id) { try { localStorage.setItem('ssc-last', id); } catch (e) {} _render(id); };
 
+  // form helpers: timestamps, today's date, under-18 section
+  var now = new Date();
+  document.querySelectorAll('.scr-today').forEach(function (i) { i.value = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); });
+  document.querySelectorAll('form.scr-form').forEach(function (f) { f.addEventListener('submit', function () { var s = f.querySelector('.scr-stamp'); if (s) s.value = new Date().toString(); }); });
+  document.querySelectorAll('[data-minor]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var box = sel.closest('fieldset').querySelector('.scr-minor'), minor = /under/i.test(sel.value);
+      box.hidden = !minor; box.querySelectorAll('input').forEach(function (i) { i.required = minor; });
+    });
+  });
+
+  var sent = new URLSearchParams(location.search).get('sent');
+  if (sent && sent !== '1') mark(sent);
+  badges();
   boot().then(function () {
-    if (new URLSearchParams(location.search).has('sent')) { tab('forms'); $('scr-sent').hidden = false; }
+    if (sent) {
+      tab('forms'); var t = $('scr-sent'); t.hidden = false;
+      if (sent === 'enroll' || sent === 'agree') t.textContent = reqOK() ? 'Thank you! Both required forms are in, and your course files are now open in Classwork and Textbooks. ◆' : 'Thank you! That form is in. One more required form to go, just below. ◆';
+      if (sent === 'eval') t.textContent = 'Thank you for your evaluation! It means a great deal. ◆';
+      window.scrollTo(0, 0);
+    }
   });
 })();
 </script>
