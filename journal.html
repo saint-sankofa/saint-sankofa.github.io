@@ -10,5 +10,43 @@ permalink: /journal/
   <p>Welcome to my journal. These are my <strong>real</strong> daily reflections on writing, creativity, spirituality, and life in general. Nothing here is staged or polished into something it isn't. These entries are the thoughts I wrestle with, the lessons I'm learning, and the questions I'm still sitting with.</p>
   <p>Think of this as a peek inside my mind and an open door into who I am. Come in, stay awhile, and take whatever speaks to you.</p>
 </div>
+<script>
+/* Write the letter in, word by word, like ink from a pen. */
+(function () {
+  var box = document.querySelector('.journal-intro--hand');
+  if (!box || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var CPS = 150, PARA_PAUSE = 0.3, t = 0.15, words = [];
+  box.querySelectorAll('p').forEach(function (p, pi) {
+    if (pi) t += PARA_PAUSE;
+    var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); t += 1 / CPS; return; }
+        var w = document.createElement('span'), d = part.length / CPS;
+        w.className = 'jw'; w.textContent = part;
+        w.style.animationDelay = t.toFixed(3) + 's';
+        w.style.animationDuration = Math.max(d, 0.06).toFixed(3) + 's';
+        frag.appendChild(w); words.push(w); t += d;
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  });
+  box.classList.add('is-writing');
+  function start() { if (!box.classList.contains('is-written')) box.classList.add('go'); }
+  function finish() { box.classList.add('is-written'); box.classList.remove('is-writing', 'go'); }
+  box.addEventListener('click', finish);
+  if (words.length) words[words.length - 1].addEventListener('animationend', finish);
+  if (document.fonts && document.fonts.load) {
+    Promise.race([
+      document.fonts.load('25px "La Belle Aurore"'),
+      new Promise(function (r) { setTimeout(r, 1200); })
+    ]).then(start, start);
+  } else start();
+})();
+</script>
 {% endcapture %}
 {% include section-page.html key="journal" intro=journal_intro %}
