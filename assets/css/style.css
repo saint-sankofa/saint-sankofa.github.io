@@ -1117,3 +1117,8 @@ html, body { overflow-x: clip; }
 .mlb-prev { margin-right: 14px; } .mlb-next { margin-left: 14px; }
 .merch-lightbox.single .mlb-nav { visibility: hidden; }
 @media (max-width: 600px) { .mlb-nav { position: absolute; bottom: 18px; } .mlb-prev { left: 18px; margin: 0; } .mlb-next { right: 18px; margin: 0; } }
+
+/* Merch shipping note */
+.merch-ship { max-width: 680px; margin: -8px 0 32px; padding: 14px 18px; border-left: 3px solid var(--teal, #5FD3CC); background: rgba(255,255,255,0.03); border-radius: 4px; }
+.merch-ship p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--white-dim); }
+.merch-ship strong { color: var(--gold); font-weight: 500; }
