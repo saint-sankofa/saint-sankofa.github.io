@@ -1122,3 +1122,17 @@ html, body { overflow-x: clip; }
 .merch-ship { max-width: 680px; margin: -8px 0 32px; padding: 14px 18px; border-left: 3px solid var(--teal, #5FD3CC); background: rgba(255,255,255,0.03); border-radius: 4px; }
 .merch-ship p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--white-dim); }
 .merch-ship strong { color: var(--gold); font-weight: 500; }
+
+/* Academy: look inside the course text */
+.academy-peek { margin: 50px auto 46px; max-width: 980px; text-align: center; }
+.academy-peek .academy-num { margin-bottom: 6px; }
+.academy-peek-lede { color: var(--white-dim); max-width: 600px; margin: 12px auto 26px; }
+.academy-peek-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 720px) { .academy-peek-row { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.academy-peek-page { padding: 0; border: 0; background: none; cursor: zoom-in; color: var(--white-dim); font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.academy-peek-page img { display: block; width: 100%; aspect-ratio: 900 / 1165; object-fit: cover; border-radius: 4px; border: 1px solid rgba(201,162,39,.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,.6), 0 0 0 4px #0b0b0b, 0 0 16px rgba(43,179,168,.18); transition: transform .25s, box-shadow .25s; }
+.academy-peek-page:hover img, .academy-peek-page:focus-visible img { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(0,0,0,.7), 0 0 0 4px #0b0b0b, 0 0 24px rgba(43,179,168,.4); }
+.academy-peek-page:focus-visible { outline: none; }
+.academy-peek-page span { display: block; margin-top: 12px; }
+.academy-peek-page:nth-child(1) span { color: var(--gold); }
