@@ -20,7 +20,7 @@ full_width: true
         <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="{{ m.name | escape }}" loading="lazy">
         <span class="merch-zoom-hint">Tap to enlarge{% if m.gallery.size > 1 %} · {{ m.gallery.size }} photos{% endif %}</span>
       </button>{% else %}<img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="" loading="lazy">{% endif %}
-      {% unless m.status == 'available' %}<span class="merch-badge">Coming Soon</span>{% endunless %}
+      {% if m.status == 'on-the-way' %}<span class="merch-badge">On the Way</span>{% elsif m.status != 'available' %}<span class="merch-badge">Coming Soon</span>{% endif %}
     </div>
     <h2>{{ m.name }}</h2>
     <p>{{ m.blurb }}</p>
@@ -28,6 +28,9 @@ full_width: true
       {% if m.status == 'available' and m.url != '' %}
         <span class="merch-price">{{ m.price }}</span>
         <a class="btn" href="{{ m.url }}" target="_blank" rel="noopener">Buy</a>
+      {% elsif m.status == 'on-the-way' %}
+        <span class="merch-price">{{ m.price }}</span>
+        <span class="merch-soon">Arriving soon</span>
       {% else %}
         <span class="merch-soon">In the works</span>
       {% endif %}

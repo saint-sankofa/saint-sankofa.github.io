@@ -1,9 +1,9 @@
 # Merch items. When a product is ready, set status: available, add a price, and paste the store link into url.
 - name: "The Sankofa Journal"
   image: ../aliens/journal.webp
-  blurb: "A black hardcover with the gold Sankofa heart. For the poems that come at 3 a.m."
-  status: coming-soon
-  price: ""
+  blurb: "A black matte hardcover with the gold Sankofa heart. Inside: a letter from Tariq, the story of Sankofa and the Adinkra symbols, then page after blank page for the poems that come at 3 a.m. 6 × 9 in, 200 pages."
+  status: on-the-way
+  price: "$30"
   url: ""
 - name: "Simply Sankofa Mug"
   image: simply-sankofa-mug-logo.webp
