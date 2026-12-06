@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="{{ '/assets/css/classroom.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<section class="ssc-portal" id="classroom">
+  <p class="academy-num">Enrolled Students</p>
+  <h2 class="academy-section-title">The Sankofa Classroom</h2>
+  <p class="ssc-portal-lede">Your textbooks, lecture slides, forms, and announcements wait behind this door. Enter the access code from your enrollment email.</p>
+
+  <div class="ssc-gate" id="ssc-gate">
+    <div class="ssc-door" aria-hidden="true">
+      <div class="ssc-frame"></div>
+      <div class="ssc-opening">
+        <div class="ssc-beyond"><span>Welcome, writer</span></div>
+        <div class="ssc-leaf ssc-leaf--l"><i class="ssc-emblem"></i></div>
+        <div class="ssc-leaf ssc-leaf--r"><i class="ssc-emblem"></i></div>
+      </div>
+      <div class="ssc-lintel"><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="ssc-floor"></div>
+    </div>
+
+    <form class="ssc-keypad" id="ssc-keypad" autocomplete="off" novalidate>
+      <div class="ssc-screen">
+        <span class="ssc-led" id="ssc-led" aria-hidden="true"></span>
+        <label class="visually-hidden" for="ssc-code">Access code</label>
+        <input class="ssc-code" id="ssc-code" type="text" inputmode="numeric" maxlength="14" placeholder="----.----.----" spellcheck="false">
+        <p class="ssc-status" id="ssc-status" role="status" aria-live="polite">ENTER CODE</p>
+      </div>
+      <div class="ssc-keys">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="clr" class="ssc-k-clr" aria-label="Clear">CLR</button><button type="button" data-k="0">0</button>
+        <button type="submit" class="ssc-k-go" aria-label="Enter">&#x23CE;</button>
+      </div>
+      <label class="ssc-remember"><input type="checkbox" id="ssc-remember"> Keep me signed in on this device</label>
+    </form>
+  </div>
+  <p class="ssc-portal-fine">Lost your code? Use the <a href="#interested">form below</a> or email me, and I'll resend it.</p>
+</section>
+<script src="{{ '/assets/js/classroom-vault.js' | relative_url }}"></script>
+<script>
+(function () {
+  var gate = document.getElementById('ssc-gate'), form = document.getElementById('ssc-keypad'),
+      input = document.getElementById('ssc-code'), status = document.getElementById('ssc-status'),
+      led = document.getElementById('ssc-led'), remember = document.getElementById('ssc-remember'),
+      DEST = {{ '/classroom/' | relative_url | jsonify }}, busy = false;
+
+  function fmt(d) { return d.slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1-'); }
+  function digits() { return input.value.replace(/\D/g, ''); }
+  function set(msg, state) { status.textContent = msg; gate.setAttribute('data-state', state || ''); }
+  function beep(k) { var b = form.querySelector('[data-k="' + k + '"]'); if (b) { b.classList.add('is-hit'); setTimeout(function () { b.classList.remove('is-hit'); }, 140); } }
+  function type(k) {
+    if (busy) return;
+    if (gate.getAttribute('data-state') === 'denied') set('ENTER CODE');
+    if (k === 'clr') { input.value = fmt(digits().slice(0, -1)); if (!digits()) set('ENTER CODE'); }
+    else if (digits().length < 12) input.value = fmt(digits() + k);
+    beep(k);
+  }
+  function open() {
+    busy = true; set('ACCESS GRANTED', 'granted');
+    setTimeout(function () { gate.classList.add('is-open'); }, 350);
+    setTimeout(function () { location.href = DEST; }, 2300);
+  }
+
+  input.addEventListener('input', function () { input.value = fmt(digits()); if (gate.getAttribute('data-state') === 'denied') set('ENTER CODE'); });
+  input.addEventListener('keydown', function (e) { if (/^\d$/.test(e.key)) beep(e.key); });
+  form.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { type(b.getAttribute('data-k')); }); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var have = Object.keys(SSVault.load()).length;
+    if (!digits() && have) { open(); return; }
+    if (digits().length !== 12) { set('12 DIGITS', 'denied'); return; }
+    busy = true; set('SCANNING', 'scanning');
+    SSVault.unlock(digits()).then(function (keys) {
+      busy = false;
+      if (!Object.keys(keys).length) { set('ACCESS DENIED', 'denied'); gate.classList.remove('is-shake'); void gate.offsetWidth; gate.classList.add('is-shake'); return; }
+      SSVault.save(keys, remember.checked); input.value = ''; open();
+    }).catch(function () { busy = false; set('TRY AGAIN', 'denied'); });
+  });
+
+  if (Object.keys(SSVault.load()).length) { set('WELCOME BACK', 'ready'); input.placeholder = 'PRESS ENTER'; }
+})();
+</script>
