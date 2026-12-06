@@ -1,0 +1,227 @@
+{% assign fs = 'https://formsubmit.co/' | append: site.email %}
+{% assign nx = site.url | append: '/classroom/?sent=' %}
+<h2 class="scr-h2">Required Before You Begin</h2>
+<p class="scr-msg scr-h2-sub">Complete both of these once. Your course files open as soon as they're in.</p>
+
+<details class="scr-card scr-req" id="req-enroll" data-req="enroll">
+  <summary><span class="scr-meta">Required · Form 1</span><h3>Student Enrollment Form</h3><span class="scr-badge" data-badge="enroll">To do</span></summary>
+  <p>This is your official academy record. I keep it private and use it only to run your enrollment, reach you, and support you as a writer.</p>
+  <form class="scr-form scr-form--wide" action="{{ fs }}" method="POST" data-done="enroll">
+    <input type="hidden" name="_subject" value="SSCA RECORD: Enrollment form">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ nx }}enroll">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="module" class="scr-mod-field">
+    <input type="hidden" name="submitted_at" class="scr-stamp">
+    <input type="hidden" name="_autoresponse" value="Thank you for enrolling in the Simply Sankofa Creative Academy. Your enrollment form was received and is now part of your academy record. With love and light, Dr. Al-Tariq Toussaint Sankofa">
+
+    <fieldset><legend>About You</legend>
+      <label><span>Legal first name</span><input name="legal_first_name" required autocomplete="given-name"></label>
+      <label><span>Legal last name</span><input name="legal_last_name" required autocomplete="family-name"></label>
+      <label><span>Name you'd like me to use (optional)</span><input name="preferred_name" autocomplete="nickname"></label>
+      <label><span>Pronouns (optional)</span><input name="pronouns" placeholder="e.g., she/her, he/him, they/them"></label>
+      <label><span>Pen name or stage name (optional)</span><input name="pen_name"></label>
+      <label><span>Date of birth</span><input type="date" name="date_of_birth" required autocomplete="bday"></label>
+    </fieldset>
+
+    <fieldset><legend>Contact</legend>
+      <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <label><span>Phone</span><input type="tel" name="phone" required autocomplete="tel"></label>
+      <label class="full"><span>Street address</span><input name="street_address" required autocomplete="street-address"></label>
+      <label><span>City</span><input name="city" required autocomplete="address-level2"></label>
+      <label><span>State / province</span><input name="state" required autocomplete="address-level1"></label>
+      <label><span>ZIP / postal code</span><input name="zip" required autocomplete="postal-code"></label>
+      <label><span>Country</span><input name="country" required value="United States" autocomplete="country-name"></label>
+      <label><span>Your time zone</span><select name="time_zone" required><option value="" disabled selected>Choose one</option><option>Eastern</option><option>Central</option><option>Mountain</option><option>Pacific</option><option>Alaska</option><option>Hawaii</option><option>Outside the U.S. (note below)</option></select></label>
+      <label><span>Best way to reach you</span><select name="preferred_contact" required><option value="" disabled selected>Choose one</option><option>Email</option><option>Text message</option><option>Phone call</option></select></label>
+    </fieldset>
+
+    <fieldset><legend>Emergency Contact (optional)</legend>
+      <label><span>Name</span><input name="emergency_contact_name"></label>
+      <label><span>Relationship</span><input name="emergency_contact_relationship"></label>
+      <label><span>Phone</span><input type="tel" name="emergency_contact_phone"></label>
+    </fieldset>
+
+    <fieldset><legend>Age</legend>
+      <label class="full"><span>Are you 18 or older?</span><select name="age_18_plus" required data-minor><option value="" disabled selected>Choose one</option><option>Yes, I am 18 or older</option><option>No, I am under 18</option></select></label>
+      <div class="scr-minor full" hidden>
+        <p class="scr-msg">Students under 18 need a parent or guardian to complete this section and to sign the Confidentiality Agreement with them.</p>
+        <label><span>Parent / guardian full name</span><input name="guardian_name"></label>
+        <label><span>Parent / guardian email</span><input type="email" name="guardian_email"></label>
+        <label><span>Parent / guardian phone</span><input type="tel" name="guardian_phone"></label>
+        <label class="scr-check full"><input type="checkbox" name="guardian_consent" value="Parent/guardian consents to enrollment"> I am this student's parent or guardian and I consent to their enrollment.</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Enrollment &amp; Tuition</legend>
+      <label><span>Module(s) you paid for</span><select name="modules_enrolled" required><option value="" disabled selected>Choose one</option><option>Module 1: The Poet's Toolkit</option><option>Module 2: Sound, Shape &amp; Stage</option><option>Modules 1 and 2</option></select></label>
+      <label><span>Payment date</span><input type="date" name="payment_date" required></label>
+      <label><span>Payment type</span><select name="payment_type" required><option value="" disabled selected>Choose one</option><option>Paid in full</option><option>Installment plan</option><option>Scholarship / other (note below)</option></select></label>
+      <label><span>Square receipt or order number (optional)</span><input name="square_receipt"></label>
+      <label class="full"><span>How did you hear about the academy?</span><select name="referral_source"><option value="" disabled selected>Choose one</option><option>Instagram</option><option>Facebook</option><option>A friend or family member</option><option>Sankofa Workshops</option><option>Sankofa Cypher</option><option>simplysankofa.com</option><option>A former student of Dr. Sankofa</option><option>Other</option></select></label>
+    </fieldset>
+
+    <fieldset><legend>You as a Writer</legend>
+      <label><span>How would you describe your experience?</span><select name="experience_level" required><option value="" disabled selected>Choose one</option><option>Brand new to writing</option><option>I write for myself</option><option>I share or perform my work</option><option>I've been published or featured</option><option>I teach or lead writing spaces</option></select></label>
+      <label><span>Highest level of school completed</span><select name="education_level"><option value="" disabled selected>Choose one</option><option>Some high school</option><option>High school diploma / GED</option><option>Some college</option><option>Associate degree</option><option>Bachelor's degree</option><option>Graduate degree</option><option>Prefer not to say</option></select></label>
+      <label class="full"><span>What do you write? (check all that apply)</span>
+        <span class="scr-checks"><label class="scr-check"><input type="checkbox" name="writes_page_poetry" value="Yes"> Page poetry</label><label class="scr-check"><input type="checkbox" name="writes_spoken_word" value="Yes"> Spoken word</label><label class="scr-check"><input type="checkbox" name="writes_song_lyrics_rap" value="Yes"> Song lyrics / rap</label><label class="scr-check"><input type="checkbox" name="writes_fiction" value="Yes"> Fiction</label><label class="scr-check"><input type="checkbox" name="writes_memoir_essay" value="Yes"> Memoir / essay</label><label class="scr-check"><input type="checkbox" name="writes_journaling" value="Yes"> Journaling</label><label class="scr-check"><input type="checkbox" name="writes_other" value="Yes"> Other</label></span></label>
+      <label class="full"><span>Writing workshops, classes, or programs you've taken (optional)</span><textarea name="prior_training" rows="2"></textarea></label>
+      <label class="full"><span>What do you most want to get out of this module?</span><textarea name="goals" rows="3" required></textarea></label>
+      <label class="full"><span>Writers or poets who inspire you (optional)</span><input name="influences"></label>
+    </fieldset>
+
+    <fieldset><legend>Support</legend>
+      <label class="full"><span>Accommodations that would help you learn (optional and confidential)</span><textarea name="accommodations" rows="2" placeholder="e.g., large-print files, extra time, captions, anything else"></textarea></label>
+      <label class="full"><span>Anything else I should know? (optional)</span><textarea name="notes" rows="2"></textarea></label>
+      <label class="scr-check full"><input type="checkbox" name="email_updates" value="Yes, send me academy updates"> Send me email updates about new modules, workshops, and events.</label>
+    </fieldset>
+
+    <fieldset><legend>Certification</legend>
+      <label class="scr-check full"><input type="checkbox" name="certify_accurate" value="Certified true and accurate" required> I certify that the information above is true and accurate, and I understand it becomes part of my academy record.</label>
+      <label><span>Type your full legal name as your signature</span><input name="signature" required class="scr-sig"></label>
+      <label><span>Date</span><input name="signature_date" class="scr-today" readonly></label>
+    </fieldset>
+    <button class="btn" type="submit">Submit Enrollment Form</button>
+  </form>
+</details>
+
+<details class="scr-card scr-req" id="req-agree" data-req="agree">
+  <summary><span class="scr-meta">Required · Form 2</span><h3>Confidentiality, Access &amp; Copyright Agreement</h3><span class="scr-badge" data-badge="agree">To do</span></summary>
+  <form class="scr-form scr-form--wide" action="{{ fs }}" method="POST" data-done="agree">
+    <input type="hidden" name="_subject" value="SSCA RECORD: Signed Confidentiality, Access & Copyright Agreement">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ nx }}agree">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="module" class="scr-mod-field">
+    <input type="hidden" name="submitted_at" class="scr-stamp">
+    <input type="hidden" name="agreement_version" value="SSCA Confidentiality, Access & Copyright Agreement, v1.0 (December 6, 2026)">
+    <input type="hidden" name="_autoresponse" value="This confirms that you signed the SSCA Confidentiality, Access & Copyright Agreement (v1.0). A full copy is always available in the Forms tab of your Sankofa Classroom. Please keep this email for your records. Simply Sankofa Creative Academy">
+
+    <div class="scr-legal">
+      <p>This Agreement is between <strong>Simply Sankofa Creative Academy ("SSCA")</strong>, owned and operated by <strong>Dr. Al-Tariq Toussaint Sankofa</strong>, and the student signing below ("you"). It takes effect when you sign it and covers every module you take with SSCA.</p>
+      <h4>1. What this Agreement protects</h4>
+      <p>"Course Materials" means everything SSCA provides to you, in any form, including: <em>The SSCA Guide to Creative Writing</em> and every Student Manual; lecture slides; recorded video lectures and their scripts; writing prompts, exercises, activities, assignments, rubrics, and checklists; announcements, forms, and handouts; the Sankofa Classroom itself; and the <strong>access code</strong> you were issued. All Course Materials are confidential and proprietary.</p>
+      <h4>2. Your access code is personal</h4>
+      <p>Your access code is issued to you alone, after payment of your tuition, and is tied to your academy record. It is not transferable. You agree <strong>never to share, give, sell, post, or disclose your access code</strong> to anyone, and never to let another person use it or view the Sankofa Classroom through your access.</p>
+      <h4>3. What you may do</h4>
+      <p>SSCA grants you a limited, personal, non-exclusive, non-transferable, revocable license to view and download the Course Materials <strong>for your own private, non-commercial study</strong> during and after your enrollment. You may print one copy of each file for your own use, take your own notes, and quote a brief line with credit to SSCA when discussing your learning.</p>
+      <h4>4. What you agree not to do</h4>
+      <p>Without SSCA's prior written permission, you will not, in whole or in part:</p>
+      <ul>
+        <li>share, forward, send, upload, post, or otherwise distribute any Course Materials to anyone, in print, by email, by text, on social media, on file-sharing or cloud sites, or by any other means;</li>
+        <li>copy, reproduce, record, screen-record, photograph, screenshot, scan, transcribe, or republish any Course Materials, except the single personal print copy allowed above;</li>
+        <li><strong>use any Course Materials, or their structure, sequence, lesson design, prompts, or exercises, as a template, model, or basis for any other workshop, class, course, curriculum, coaching program, book, product, or business venture</strong>, whether paid or free, and whether or not you change the wording;</li>
+        <li>teach, present, sell, license, or rent any Course Materials, or offer them as your own;</li>
+        <li>upload any Course Materials into an artificial intelligence tool, chatbot, or dataset, or use them to train or prompt one to recreate SSCA content; or</li>
+        <li>remove or alter any copyright notice, name, or branding on the Course Materials.</li>
+      </ul>
+      <h4>5. Consequences of a violation</h4>
+      <p>A violation of this Agreement is a <strong>serious breach</strong> and may also be <strong>copyright infringement under federal law</strong>. If SSCA determines that you have violated this Agreement:</p>
+      <ul>
+        <li>your access to the Sankofa Classroom and all SSCA programs will be <strong>terminated immediately, without refund</strong>;</li>
+        <li>SSCA may pursue <strong>all legal remedies available to it</strong>, including a lawsuit for breach of contract and for copyright infringement;</li>
+        <li>SSCA may seek a <strong>court order (injunction)</strong> to stop the violation, which you agree SSCA may seek because money alone may not repair the harm;</li>
+        <li>you may be held liable for SSCA's <strong>actual damages and lost profits</strong>, or, for registered works, <strong>statutory damages under the U.S. Copyright Act of up to $150,000 per work</strong> for willful infringement (17 U.S.C. § 504(c));</li>
+        <li>you may be responsible for SSCA's <strong>attorneys' fees and court costs</strong> to the extent the law allows (17 U.S.C. § 505); and</li>
+        <li>SSCA may file takedown notices under the Digital Millennium Copyright Act with any website or platform where Course Materials appear.</li>
+      </ul>
+      <h4>6. How long this lasts</h4>
+      <p>Your obligations under this Agreement <strong>continue permanently</strong>, including after your module ends, after you complete or leave the academy, and after your access ends.</p>
+      <h4>7. General terms</h4>
+      <p>This Agreement is the full understanding between you and SSCA about the Course Materials. If any part is found unenforceable, the rest remains in effect. SSCA's choice not to enforce any part at one time does not waive its right to enforce it later. You agree that typing your name below is your legal electronic signature and has the same effect as signing by hand.</p>
+    </div>
+
+    <fieldset><legend>Initial each promise by checking the box</legend>
+      <label class="scr-check full"><input type="checkbox" name="agree_code" value="Agreed" required> I will never share my access code or let anyone else use my access.</label>
+      <label class="scr-check full"><input type="checkbox" name="agree_no_share" value="Agreed" required> I will not share, forward, post, or distribute any Course Materials.</label>
+      <label class="scr-check full"><input type="checkbox" name="agree_no_copy" value="Agreed" required> I will not copy, record, screenshot, scan, or reproduce any Course Materials, except one personal print copy.</label>
+      <label class="scr-check full"><input type="checkbox" name="agree_no_template" value="Agreed" required> I will not use any Course Materials as a template or basis for another workshop, course, product, or business venture.</label>
+      <label class="scr-check full"><input type="checkbox" name="agree_no_ai" value="Agreed" required> I will not upload Course Materials into AI tools or use them to train or prompt AI.</label>
+      <label class="scr-check full"><input type="checkbox" name="agree_consequences" value="Understood" required> I understand that violating this Agreement can end my access without a refund and can lead to legal action, damages, and fees.</label>
+    </fieldset>
+
+    <div class="scr-legal scr-legal--copyright">
+      <h4>Copyright Acknowledgement</h4>
+      <p>All Course Materials are <strong>© 2026 Dr. Al-Tariq Toussaint Sankofa and Simply Sankofa Creative Academy. All rights reserved.</strong> They are original works of authorship protected by the copyright laws of the United States (Title 17, U.S. Code) and by international copyright treaties. Enrolling in, paying for, or completing any SSCA module gives you <strong>no ownership</strong> of any Course Materials and <strong>no right to teach, adapt, or reproduce them</strong>. Copyright and all other rights remain solely with Dr. Al-Tariq Toussaint Sankofa and SSCA.</p>
+    </div>
+    <fieldset><legend>Acknowledge copyright separately</legend>
+      <label class="scr-check full"><input type="checkbox" name="copyright_acknowledged" value="Acknowledged" required> I acknowledge that all Course Materials are the copyrighted property of Dr. Al-Tariq Toussaint Sankofa and Simply Sankofa Creative Academy, that I receive no ownership or teaching rights, and that unauthorized use may be prosecuted as copyright infringement.</label>
+      <label><span>Type your full legal name to sign the Copyright Acknowledgement</span><input name="copyright_signature" required class="scr-sig"></label>
+    </fieldset>
+
+    <fieldset><legend>Signature</legend>
+      <label><span>Full legal name (signature)</span><input name="signature" required class="scr-sig"></label>
+      <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <label><span>Date</span><input name="signature_date" class="scr-today" readonly></label>
+      <label><span>If under 18: parent / guardian full name (signature)</span><input name="guardian_signature"></label>
+    </fieldset>
+    <button class="btn" type="submit">Sign the Agreement</button>
+  </form>
+</details>
+
+<h2 class="scr-h2">Your Rights</h2>
+<details class="scr-card scr-req" id="req-pledge">
+  <summary><span class="scr-meta">For Your Records</span><h3>Your Work Belongs to You: SSCA's Pledge to Students</h3></summary>
+  <div class="scr-legal scr-pledge">
+    <p>Dear Writer,</p>
+    <p>What you write in this academy is yours. Every poem, exercise, draft, reflection, and assignment you create or submit belongs to you, and you keep every right to it.</p>
+    <p>Simply Sankofa Creative Academy promises that it will <strong>not use, reproduce, publish, perform, display, share, or distribute any of your work without first getting your written permission.</strong> In particular:</p>
+    <ul>
+      <li>Your submissions are read only by me, and only to support your learning and give you feedback.</li>
+      <li>Your work will never appear in SSCA materials, on the website, on social media, in marketing, or in future courses unless you say yes in writing.</li>
+      <li>Your work will never be sold, licensed, or given to anyone, and it will never be uploaded to train artificial intelligence.</li>
+      <li>If SSCA ever hopes to feature your work, I will ask you first, tell you exactly how it would be used, and credit you the way you choose. Saying no will never affect your standing in the academy.</li>
+      <li>If you give permission and later change your mind, you may withdraw it for any future use.</li>
+    </ul>
+    <p>Go back for what you forgot. Come back with a poem. And know that the poem stays yours.</p>
+    <p class="academy-closing">With love and light,</p>
+    <img class="signature scr-pledge-sig" src="{{ '/assets/img/signature.png' | relative_url }}" alt="Signature of Dr. Al-Tariq Toussaint Sankofa">
+    <p class="academy-signoff">Dr. Al-Tariq Toussaint Sankofa<br><span>Founder &amp; Instructor, Simply Sankofa Creative Academy</span></p>
+    <p class="scr-msg">Effective December 6, 2026. This pledge is informational and requires no signature from you.</p>
+  </div>
+</details>
+
+<h2 class="scr-h2">When You Finish the Module</h2>
+<details class="scr-card scr-req" id="req-eval" data-req="eval">
+  <summary><span class="scr-meta">End of Module · Form 3</span><h3>Course Evaluation</h3><span class="scr-badge" data-badge="eval">When you finish</span></summary>
+  <p>Please complete this once you've finished all four courses. Your honest answers shape how the academy grows.</p>
+  <form class="scr-form scr-form--wide" action="{{ fs }}" method="POST" data-done="eval">
+    <input type="hidden" name="_subject" value="SSCA RECORD: Course evaluation">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ nx }}eval">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="module" class="scr-mod-field">
+    <input type="hidden" name="submitted_at" class="scr-stamp">
+    <fieldset><legend>You</legend>
+      <label><span>Name</span><input name="name" required autocomplete="name"></label>
+      <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <label><span>When did you finish?</span><input type="date" name="completion_date" required></label>
+      <label><span>Did you complete all four courses?</span><select name="completed_all" required><option value="" disabled selected>Choose one</option><option>Yes, all four</option><option>Three</option><option>Two</option><option>One</option></select></label>
+    </fieldset>
+    <fieldset><legend>Rate each part (5 = excellent, 1 = poor)</legend>
+      <div class="scr-ratings full">
+        {% assign items = "Overall experience of the module|How clearly the lectures explained ideas|The lecture slides|The Student Manual (course text)|The writing exercises and prompts|The pace and amount of work|How much your writing improved|Your one-on-one consultation|Ease of using the Sankofa Classroom" | split: "|" %}
+        {% for it in items %}{% assign nm = it | slugify | replace: '-', '_' %}
+        <div class="scr-rate"><span>{{ it }}</span><div>{% for n in (1..5) %}<label><input type="radio" name="rate_{{ nm }}" value="{{ n }}" required><b>{{ n }}</b></label>{% endfor %}</div></div>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset><legend>In Your Words</legend>
+      <label class="full"><span>Which course meant the most to you, and why?</span><textarea name="favorite_course" rows="3" required></textarea></label>
+      <label class="full"><span>What did you learn that you'll carry into your writing?</span><textarea name="key_takeaway" rows="3" required></textarea></label>
+      <label class="full"><span>What should be improved, cut, or added?</span><textarea name="improvements" rows="3"></textarea></label>
+      <label class="full"><span>Topics you'd like a future module to cover</span><input name="future_topics"></label>
+      <label class="full"><span>How likely are you to recommend the academy to a friend? (0 = not at all, 10 = absolutely)</span>
+        <span class="scr-nps">{% for n in (0..10) %}<label><input type="radio" name="recommend_0_10" value="{{ n }}" required><b>{{ n }}</b></label>{% endfor %}</span></label>
+      <label><span>Would you take another SSCA module?</span><select name="take_another"><option value="" disabled selected>Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></label>
+    </fieldset>
+    <fieldset><legend>Testimonial (optional)</legend>
+      <label class="full"><span>A sentence or two I may share about your experience</span><textarea name="testimonial" rows="2"></textarea></label>
+      <label class="full"><span>May SSCA quote your testimonial publicly?</span><select name="testimonial_permission"><option value="No, keep it private" selected>No, keep it private</option><option>Yes, with my full name</option><option>Yes, with my first name only</option><option>Yes, anonymously</option></select></label>
+    </fieldset>
+    <button class="btn" type="submit">Submit Evaluation</button>
+  </form>
+</details>
+
+<h2 class="scr-h2">Anytime</h2>

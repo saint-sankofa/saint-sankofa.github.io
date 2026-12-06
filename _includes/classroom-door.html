@@ -5,12 +5,132 @@
   <p class="ssc-portal-lede">Your textbooks, lecture slides, forms, and announcements wait behind this door. Enter the access code from your enrollment email.</p>
 
   <div class="ssc-gate" id="ssc-gate">
+    <div class="ssc-guard">
+      <svg class="ssc-dog" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cyborg German shepherd sitting on guard">
+  <defs>
+    <linearGradient id="sscTan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c48a4a"/><stop offset="1" stop-color="#7a4f24"/></linearGradient>
+    <linearGradient id="sscMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e1e6"/><stop offset=".45" stop-color="#7d8a94"/><stop offset="1" stop-color="#2f363c"/></linearGradient>
+  </defs>
+  <!-- tail -->
+  <path d="M70,194 C44,198 20,204 6,194 C8,208 40,214 74,206 Z" fill="#20160d"/>
+  <path d="M6,194 C8,204 18,208 30,208 C20,204 12,200 6,194Z" fill="#a8763e"/>
+  <!-- far front leg -->
+  <path d="M140,138 L153,138 L152,204 L138,204 Z" fill="#7a4f24"/>
+  <ellipse cx="144" cy="206" rx="10" ry="4" fill="#5e3c1b"/>
+  <!-- haunch -->
+  <ellipse cx="80" cy="170" rx="46" ry="38" fill="url(#sscTan)"/>
+  <ellipse cx="104" cy="205" rx="26" ry="6" fill="#8a5a2b"/>
+  <!-- torso -->
+  <path d="M60,152 C68,112 98,80 128,66 L152,74 C164,96 170,122 166,150 C152,172 110,182 78,176 Z" fill="url(#sscTan)"/>
+  <!-- black saddle -->
+  <path d="M60,152 C68,112 98,80 128,66 L138,70 C118,96 100,122 94,162 C80,164 68,160 60,152 Z" fill="#1a1410"/>
+  <!-- cyborg hip plate -->
+  <path d="M52,150 C58,134 76,128 94,134 L100,168 C88,178 66,178 52,168 Z" fill="url(#sscMetal)"/>
+  <path d="M60,152 L92,146 M62,162 L94,160" stroke="#5ff0e2" stroke-width="1.6" opacity=".9"/>
+  <circle cx="58" cy="158" r="2" fill="#5ff0e2"/>
+  <!-- near front leg: cybernetic -->
+  <path d="M152,122 L171,122 L169,172 L155,172 Z" fill="url(#sscMetal)"/>
+  <circle cx="162" cy="174" r="7" fill="#2f363c" stroke="#c9a227" stroke-width="2"/>
+  <circle cx="162" cy="174" r="2.4" fill="#5ff0e2"/>
+  <path d="M157,180 L167,180 L169,202 L155,202 Z" fill="url(#sscMetal)"/>
+  <path d="M152,202 L176,202 L178,209 L150,209 Z" fill="#2f363c"/>
+  <path d="M160,130 L160,166" stroke="#5ff0e2" stroke-width="1.4"/>
+  <!-- chest ruff -->
+  <path d="M150,96 C168,104 172,130 162,150 C156,136 150,118 150,96Z" fill="#b98146"/>
+  <!-- neck + head -->
+  <path d="M124,74 C122,52 130,36 146,28 L168,30 C176,34 184,40 198,46 C208,50 211,56 206,61 C200,65 186,66 176,67 C168,72 162,84 158,96 Z" fill="url(#sscTan)"/>
+  <!-- black muzzle + brow -->
+  <path d="M178,40 C186,42 196,45 202,48 C210,51 210,58 204,61 C196,64 186,64 178,63 Z" fill="#1a1410"/>
+  <!-- ears -->
+  <path d="M138,36 L143,6 L156,30 Z" fill="#5e3c1b"/>
+  <path d="M150,32 L162,4 L170,34 Z" fill="url(#sscMetal)"/>
+  <path d="M156,28 L162,12 L166,30" fill="none" stroke="#5ff0e2" stroke-width="1.4"/>
+  <!-- skull plate -->
+  <path d="M146,28 L168,29 C174,33 178,38 180,46 L156,50 C150,44 146,36 146,28Z" fill="url(#sscMetal)"/>
+  <circle cx="152" cy="34" r="1.3" fill="#2f363c"/><circle cx="160" cy="46" r="1.3" fill="#2f363c"/>
+  <!-- cyber eye -->
+  <circle cx="172" cy="42" r="5.5" fill="#0b0b0b" stroke="#c9a227" stroke-width="1.5"/>
+  <circle class="ssc-eye" cx="172" cy="42" r="2.8" fill="#5ff0e2"/>
+  <!-- nose + mouth -->
+  <ellipse cx="206" cy="53" rx="4.5" ry="3.5" fill="#050505"/>
+  <path d="M204,62 C196,66 186,66 180,64" stroke="#050505" stroke-width="1.4" fill="none"/>
+  <!-- collar -->
+  <path d="M126,78 C138,86 150,90 160,90 L158,100 C146,100 134,96 122,88 Z" fill="#c9a227"/>
+  <circle cx="148" cy="96" r="4" fill="#5ff0e2"/>
+</svg>
+      <svg class="ssc-alien" viewBox="0 0 200 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An alien guard holding a glowing space blaster">
+  <defs>
+    <radialGradient id="sscSkin" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5d8580"/><stop offset=".6" stop-color="#36524e"/><stop offset="1" stop-color="#1c2b29"/></radialGradient>
+    <linearGradient id="sscArmor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset=".5" stop-color="#1c1c1c"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+    <linearGradient id="sscGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d27a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#6e5410"/></linearGradient>
+    <linearGradient id="sscGun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f55"/><stop offset=".5" stop-color="#1b1d20"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+  </defs>
+  <!-- legs -->
+  <path d="M68,262 L98,262 L96,410 L72,410 Z" fill="url(#sscArmor)"/>
+  <path d="M102,262 L132,262 L128,410 L104,410 Z" fill="url(#sscArmor)"/>
+  <path d="M70,330 L96,330 M104,330 L130,330" stroke="#c9a227" stroke-width="3"/>
+  <path d="M84,280 L84,322 M116,280 L116,322" stroke="#2bb3a8" stroke-width="1.6" opacity=".8"/>
+  <!-- boots -->
+  <path d="M66,404 L98,404 L100,432 L58,432 C58,420 60,410 66,404Z" fill="#26292c" stroke="#2bb3a8" stroke-width="1"/>
+  <path d="M102,404 L134,404 C140,410 142,420 142,432 L100,432 Z" fill="#26292c" stroke="#2bb3a8" stroke-width="1"/>
+  <path d="M58,432 C58,424 62,420 70,420 L72,432Z M142,432 C142,424 138,420 130,420 L128,432Z" fill="url(#sscGold)"/>
+  <!-- back arm (viewer right) upper -->
+  <path d="M146,176 C160,180 170,200 172,240 L156,246 C152,214 146,196 140,186 Z" fill="url(#sscArmor)"/>
+  <!-- torso -->
+  <path d="M52,172 C62,160 80,156 100,156 C120,156 138,160 148,172 L154,252 C138,264 120,268 100,268 C80,268 62,264 46,252 Z" fill="url(#sscArmor)"/>
+  <path d="M100,160 L100,262" stroke="#c9a227" stroke-width="1.2" opacity=".5"/>
+  <path d="M60,196 C80,206 120,206 140,196" stroke="#c9a227" stroke-width="2" fill="none"/>
+  <!-- chest emblem -->
+  <circle cx="100" cy="222" r="11" fill="#0b0b0b" stroke="#c9a227" stroke-width="2"/>
+  <circle cx="100" cy="222" r="5" fill="#5ff0e2"/>
+  <!-- belt -->
+  <path d="M46,252 C62,264 80,268 100,268 C120,268 138,264 154,252 L154,264 C138,276 120,280 100,280 C80,280 62,276 46,264 Z" fill="url(#sscGold)"/>
+  <rect x="92" y="266" width="16" height="12" rx="2" fill="#0b0b0b" stroke="#5ff0e2" stroke-width="1.4"/>
+  <!-- shoulder pads -->
+  <ellipse cx="50" cy="178" rx="20" ry="13" fill="url(#sscGold)"/>
+  <ellipse cx="150" cy="178" rx="20" ry="13" fill="url(#sscGold)"/>
+  <!-- neck -->
+  <path d="M88,134 L112,134 L114,160 L86,160 Z" fill="#2c4340"/>
+  <path d="M82,152 L118,152 L122,162 L78,162 Z" fill="url(#sscGold)"/>
+  <!-- head -->
+  <path d="M100,18 C142,18 162,50 158,86 C154,116 126,142 100,144 C74,142 46,116 42,86 C38,50 58,18 100,18 Z" fill="url(#sscSkin)"/>
+  <path d="M100,18 C78,20 62,32 54,52" stroke="#9fd4cd" stroke-width="2" fill="none" opacity=".35"/>
+  <!-- eyes -->
+  <path d="M56,84 C64,70 86,70 94,92 C82,100 62,98 56,84 Z" fill="#030303"/>
+  <path d="M144,84 C136,70 114,70 106,92 C118,100 138,98 144,84 Z" fill="#030303"/>
+  <path d="M64,82 C70,77 78,77 82,81" stroke="#5ff0e2" stroke-width="2.2" fill="none" stroke-linecap="round" class="ssc-eye"/>
+  <path d="M136,82 C130,77 122,77 118,81" stroke="#5ff0e2" stroke-width="2.2" fill="none" stroke-linecap="round" class="ssc-eye"/>
+  <!-- brow gem, mouth -->
+  <circle cx="100" cy="56" r="3.5" fill="#c9a227"/>
+  <path d="M92,124 C97,127 103,127 108,124" stroke="#132220" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- blaster (held at port arms) -->
+  <g transform="translate(100,236) rotate(215)">
+    <path d="M-92,-8 L-56,-12 L-50,10 L-90,12 Z" fill="url(#sscGun)" stroke="#c9a227" stroke-width="1.4"/>
+    <path d="M-56,-12 L36,-12 L42,-6 L42,8 L-50,10 Z" fill="url(#sscGun)" stroke="#c9a227" stroke-width="1.4"/>
+    <path d="M-30,10 L-22,10 L-20,26 L-30,26 Z" fill="#141414"/>
+    <rect x="-36" y="-20" width="34" height="8" rx="2" fill="#141414" stroke="#2bb3a8" stroke-width="1"/>
+    <path d="M-44,0 L30,0" stroke="#5ff0e2" stroke-width="2" class="ssc-gunline"/>
+    <rect x="42" y="-5" width="44" height="10" fill="#1b1d20"/>
+    <g fill="#5ff0e2" class="ssc-coils"><rect x="48" y="-7" width="4" height="14" rx="1"/><rect x="58" y="-7" width="4" height="14" rx="1"/><rect x="68" y="-7" width="4" height="14" rx="1"/><rect x="78" y="-7" width="4" height="14" rx="1"/></g>
+    <circle cx="90" cy="0" r="6" fill="#5ff0e2" class="ssc-muzzle"/>
+  </g>
+  <!-- front arm (viewer left): upper arm + forearm to barrel hand -->
+  <path d="M34,180 C28,206 30,230 40,248 L56,244 C48,226 48,204 58,186 Z" fill="url(#sscArmor)"/>
+  <path d="M40,248 C46,236 56,222 64,212 L74,220 C66,232 58,244 52,252 Z" fill="url(#sscArmor)"/>
+  <circle cx="68" cy="213" r="9" fill="url(#sscSkin)"/>
+  <!-- back arm forearm to grip hand -->
+  <path d="M156,246 L172,240 C164,252 148,262 136,264 L132,254 C142,252 150,250 156,246 Z" fill="url(#sscArmor)"/>
+  <circle cx="129" cy="256" r="9" fill="url(#sscSkin)"/>
+  <!-- gauntlet rings -->
+  <path d="M58,224 L68,232 M150,248 L158,258" stroke="#c9a227" stroke-width="3"/>
+</svg>
+    </div>
     <div class="ssc-door" aria-hidden="true">
       <div class="ssc-frame"></div>
       <div class="ssc-opening">
         <div class="ssc-beyond"><span>Welcome, writer</span></div>
-        <div class="ssc-leaf ssc-leaf--l"><i class="ssc-emblem"></i></div>
-        <div class="ssc-leaf ssc-leaf--r"><i class="ssc-emblem"></i></div>
+        <div class="ssc-leaf ssc-leaf--l"><i class="ssc-emblem"></i><i class="ssc-handle"></i></div>
+        <div class="ssc-leaf ssc-leaf--r"><i class="ssc-emblem"></i><i class="ssc-handle"></i></div>
       </div>
       <div class="ssc-lintel"><b></b><b></b><b></b><b></b><b></b></div>
       <div class="ssc-floor"></div>
