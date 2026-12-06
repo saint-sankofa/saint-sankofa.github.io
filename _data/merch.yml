@@ -4,7 +4,11 @@
   photo: true
   gallery:
     - sankofa-journal.webp
-  blurb: "A black matte hardcover with the gold Sankofa heart. Inside: a personal letter, the story of Sankofa and the Adinkra symbols, then page after blank page for the poems that come at 3 a.m. 6 × 9 in, 200 pages."
+    - sankofa-journal-inside-letter.webp
+    - sankofa-journal-inside-sankofa.webp
+    - sankofa-journal-inside-symbols.webp
+    - sankofa-journal-inside-blank.webp
+  blurb: "A black matte hardcover with the gold Sankofa heart. Inside: a personal letter, the story of Sankofa and the Adinkra symbols, then page after blank page for the poems that come at 3 a.m. 6 × 9 in, 200 pages. (Preview images; photos of the printed journal coming soon.)"
   status: on-the-way
   price: "$30"
   url: ""
