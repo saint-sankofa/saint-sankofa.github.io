@@ -1148,3 +1148,9 @@ html, body { overflow-x: clip; }
 .academy-peek-stats b { display: block; font: 500 28px/1.1 var(--serif); color: var(--gold); }
 .academy-peek-stats span { font: 500 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
 .academy-peek-also { color: var(--muted); font-size: 14px; margin: 0 auto 26px; max-width: 600px; }
+
+.lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 90vw; }
+.lb-fig .lb-img { max-height: 76vh; }
+.lb-cap { max-width: 640px; text-align: center; color: #e6e2d8; font: 15px/1.6 var(--sans); }
+.lb-cap .lb-tag { color: var(--gold); }
+.lb-cap a { color: #7fe3d9; }

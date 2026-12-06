@@ -48,9 +48,9 @@ permalink: /social/
 <div class="sg-panel" data-panel="posts">
 <h2 class="sub-title sg-hidden" id="posts">Photos</h2>
 <div class="photo-grid sg-grid">
-  {% for p in site.data.social_photos %}
+  {% for item in site.data.social_photos %}{% assign p = item.id | default: item %}
   <figure class="sg-card">
-    <button class="photo" type="button" data-full="{{ '/assets/img/social/full/' | append: p | append: '.webp' | relative_url }}" aria-label="Open photo {{ forloop.index }}">
+    <button class="photo" type="button" data-full="{{ '/assets/img/social/full/' | append: p | append: '.webp' | relative_url }}" aria-label="Open photo {{ forloop.index }}"{% if item.caption %} data-caption="{{ item.caption | escape }}"{% endif %}>
       <img src="{{ '/assets/img/social/thumb/' | append: p | append: '.webp' | relative_url }}" alt="" loading="lazy" width="480" height="480">
     </button>
     <figcaption class="sg-bar">
@@ -92,7 +92,7 @@ permalink: /social/
 <div class="lightbox" hidden>
   <button class="lb-close" type="button" aria-label="Close">×</button>
   <button class="lb-prev" type="button" aria-label="Previous">‹</button>
-  <img class="lb-img" alt="">
+  <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap" hidden></figcaption></figure>
   <button class="lb-next" type="button" aria-label="Next">›</button>
 </div>
 <script>
@@ -106,7 +106,9 @@ permalink: /social/
 })();
 (function(){
   var items=[].slice.call(document.querySelectorAll('.photo')), lb=document.querySelector('.lightbox'), img=lb.querySelector('.lb-img'), i=0;
-  function show(n){ i=(n+items.length)%items.length; img.src=items[i].dataset.full; lb.hidden=false; document.body.style.overflow='hidden'; }
+  var cap=lb.querySelector('.lb-cap');
+  function fmt(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML.replace(/\n/g,'<br>').replace(/(#\w+)/g,'<span class="lb-tag">$1</span>').replace(/\bsimplysankofa\.com\b/g,'<a href="/">simplysankofa.com</a>'); }
+  function show(n){ i=(n+items.length)%items.length; img.src=items[i].dataset.full; var c=items[i].dataset.caption; if(c){ cap.innerHTML=fmt(c); cap.hidden=false; } else { cap.hidden=true; cap.innerHTML=''; } lb.hidden=false; document.body.style.overflow='hidden'; }
   function hide(){ lb.hidden=true; img.src=''; document.body.style.overflow=''; }
   items.forEach(function(b,n){ b.addEventListener('click',function(){ show(n); }); });
   lb.querySelector('.lb-close').onclick=hide;
