@@ -922,6 +922,7 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .academy-price-list ul { margin: 0; padding-left: 20px; }
 .academy-price-list li { margin: 0 0 9px; color: #ddd; }
 .academy-price-list li::marker { color: var(--gold); }
+.academy-tax { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .14em; color: #9a958b; }
 .academy-fine { margin: 14px 0 0; font-size: 14px; font-style: italic; color: #9a958b; }
 @media (max-width: 700px) { .academy-price { grid-template-columns: 1fr; } }
 .academy-section-title { text-align: center; color: var(--gold); margin: 0; }
