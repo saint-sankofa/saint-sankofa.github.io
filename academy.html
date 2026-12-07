@@ -154,13 +154,9 @@ og_image: /assets/img/og/academy.jpg
   <h3>Be First Through the Door</h3>
   <p>Join the Academy launch list and you'll get one email the moment enrollment opens on January 1, 2027.</p>
   <p class="cs-thanks" id="ll-thanks" hidden>You're on the list. I'll email you on January 1. ◆</p>
-  <form class="follow-form" id="ll-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" value="Academy launch list sign-up">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ site.url }}/academy/?listed=1#launch-list">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="follow-form" id="ll-form" action="https://app.kit.com/forms/{{ site.kit_academy_form }}/subscriptions" method="post">
     <label class="visually-hidden" for="academy-email">Email address</label>
-    <input id="academy-email" type="email" name="email" placeholder="Your email address" required>
+    <input id="academy-email" type="email" name="email_address" placeholder="Your email address" required>
     <button class="btn" type="submit">Notify Me</button>
   </form>
   <p class="merch-alt">Want to write with me live in the meantime? Join a <a href="{{ '/workshops/' | relative_url }}">Sankofa Virtual Workshop</a>.</p>

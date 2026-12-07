@@ -49,7 +49,14 @@ intro: true
   </div>
 </section>
 
-<p class="invite">Come write with us. Gather at the <a href="{{ '/cypher/' | relative_url }}">Sankofa Cypher</a>, sharpen a poem in a <a href="{{ '/workshops/' | relative_url }}">Workshop</a>, or go deeper in the <a href="{{ '/academy/' | relative_url }}">Creative Academy</a>.</p>
+<section class="doors" aria-label="Ways to write with us">
+  <p class="doors-lead">Come write with us.</p>
+  <div class="doors-row">
+    <a class="door-card" href="{{ '/cypher/' | relative_url }}"><span class="door-name">Sankofa Cypher</span><span class="door-line">A free open mic to gather, share and listen.</span></a>
+    <a class="door-card" href="{{ '/workshops/' | relative_url }}"><span class="door-name">Workshops</span><span class="door-line">Sharpen a poem in good company.</span></a>
+    <a class="door-card" href="{{ '/academy/' | relative_url }}"><span class="door-name">Creative Academy</span><span class="door-line">Go deeper into craft, sound and voice.</span></a>
+  </div>
+</section>
 
 {% if site.data.announcements and site.data.announcements.size > 0 %}
 <section class="announcements">
