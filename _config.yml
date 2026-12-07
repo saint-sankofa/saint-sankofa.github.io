@@ -38,8 +38,8 @@ exclude:
 kit_signup_form: "10294353"
 kit_academy_form: "10294367"
 # Kit forms for Cypher and Sun-Day alerts. Leave blank to keep the old FormSubmit (Gmail) forms.
-kit_cypher_form: ""
-kit_sunday_form: ""
+kit_cypher_form: "10294447"
+kit_sunday_form: "10294466"
 
 # GoatCounter site code for visitor stats (blank = off). Sign up free at goatcounter.com
 goatcounter: "simplysankofa"
