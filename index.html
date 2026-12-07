@@ -17,30 +17,7 @@ intro: true
   </div>
 </section>
 
-<section class="offers" aria-label="Ways to join">
-  <a class="offer offer--gold" href="{{ '/workshops/' | relative_url }}">
-    <span class="offer-kicker">Monthly &middot; Online &middot; 10 seats</span>
-    <h2>Sankofa Workshops</h2>
-    <p>Bring one poem. Leave with sharper tools, fresh pages, and a circle of writers.</p>
-    <span class="offer-price">$35 <small>plus tax</small></span>
-    <span class="offer-cta">Reserve a seat &rarr;</span>
-  </a>
-  <a class="offer offer--teal" href="{{ '/academy/' | relative_url }}">
-    <span class="offer-kicker">Self-paced &middot; College-level</span>
-    <h2>Creative Academy</h2>
-    <p>Poetry courses rooted in the Black poetic tradition, with the textbook included.</p>
-    <span class="offer-price">$150 <small>per module, plus tax</small></span>
-    <span class="offer-cta">{% if site.academy_enrollment_open %}Enroll now{% else %}Enrollment opens Jan 1{% endif %} &rarr;</span>
-  </a>
-  <a class="offer offer--live" href="{{ '/cypher/' | relative_url }}">
-    <span class="offer-kicker">Third Fridays &middot; 7&ndash;9 PM ET</span>
-    <h2>The Sankofa Cypher</h2>
-    <p>A live open mic for writers, poets, and truth-tellers. Read a piece or just listen.</p>
-    <span class="offer-price">Free <small>always</small></span>
-    <span class="offer-cta">RSVP &rarr;</span>
-  </a>
-</section>
-<p class="offers-shop"><a href="{{ '/merch/' | relative_url }}">Visit the Sankofa Shop: mugs, tumblers, and tees &rarr;</a></p>
+
 
 <section class="about-me">
   <div class="name-banner">
@@ -71,6 +48,8 @@ intro: true
     <img class="ringed-planet" src="{{ '/assets/img/ringed-planet.webp' | relative_url }}" alt="" aria-hidden="true" width="900" height="401" loading="lazy">
   </div>
 </section>
+
+<p class="invite">Come write with us. Gather at the <a href="{{ '/cypher/' | relative_url }}">Sankofa Cypher</a>, sharpen a poem in a <a href="{{ '/workshops/' | relative_url }}">Workshop</a>, or go deeper in the <a href="{{ '/academy/' | relative_url }}">Creative Academy</a>.</p>
 
 {% if site.data.announcements and site.data.announcements.size > 0 %}
 <section class="announcements">
