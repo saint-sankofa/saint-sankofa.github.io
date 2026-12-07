@@ -17,6 +17,31 @@ intro: true
   </div>
 </section>
 
+<section class="offers" aria-label="Ways to join">
+  <a class="offer offer--gold" href="{{ '/workshops/' | relative_url }}">
+    <span class="offer-kicker">Monthly &middot; Online &middot; 10 seats</span>
+    <h2>Sankofa Workshops</h2>
+    <p>Bring one poem. Leave with sharper tools, fresh pages, and a circle of writers.</p>
+    <span class="offer-price">$35 <small>plus tax</small></span>
+    <span class="offer-cta">Reserve a seat &rarr;</span>
+  </a>
+  <a class="offer offer--teal" href="{{ '/academy/' | relative_url }}">
+    <span class="offer-kicker">Self-paced &middot; College-level</span>
+    <h2>Creative Academy</h2>
+    <p>Poetry courses rooted in the Black poetic tradition, with the textbook included.</p>
+    <span class="offer-price">$150 <small>per module, plus tax</small></span>
+    <span class="offer-cta">{% if site.academy_enrollment_open %}Enroll now{% else %}Enrollment opens Jan 1{% endif %} &rarr;</span>
+  </a>
+  <a class="offer offer--live" href="{{ '/cypher/' | relative_url }}">
+    <span class="offer-kicker">Third Fridays &middot; 7&ndash;9 PM ET</span>
+    <h2>The Sankofa Cypher</h2>
+    <p>A live open mic for writers, poets, and truth-tellers. Read a piece or just listen.</p>
+    <span class="offer-price">Free <small>always</small></span>
+    <span class="offer-cta">RSVP &rarr;</span>
+  </a>
+</section>
+<p class="offers-shop"><a href="{{ '/merch/' | relative_url }}">Visit the Sankofa Shop: mugs, tumblers, and tees &rarr;</a></p>
+
 <section class="about-me">
   <div class="name-banner">
     <h2>Al-Tariq Toussaint Sankofa</h2>
@@ -99,7 +124,7 @@ intro: true
 
 {% endif %}<section class="follow">
   <h2 class="section-title">Follow</h2>
-  <p class="follow-text">Get an email whenever something new goes up.</p>
+  <p class="follow-text">Get an email whenever something new goes up, or <a href="{{ '/prompts/' | relative_url }}">download 10 free poetry prompts</a>.</p>
   <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
     <label class="visually-hidden" for="follow-email">Email address</label>
     <input id="follow-email" type="email" name="email" placeholder="Your email address" required>
@@ -118,6 +143,7 @@ intro: true
 </section>
 
 <section class="contact">
-  {% if site.email %}<p class="contact-line"><span class="contact-label">CONTACT</span> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+  {% assign contact = site.public_email | default: site.email %}{% if contact %}<p class="contact-line"><span class="contact-label">CONTACT</span> <a href="mailto:{{ contact }}">{{ contact }}</a></p>{% endif %}
+  {% if site.instagram %}<p class="contact-line"><span class="contact-label">INSTAGRAM</span> <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">@{{ site.instagram }}</a></p>{% endif %}
   <p class="contact-line"><span class="contact-label">SUPPORT</span> <a href="https://cash.app/$Tariq43" target="_blank" rel="noopener">$Tariq43</a> <span class="muted">on Cash App</span></p>
 </section>

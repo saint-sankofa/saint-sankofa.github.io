@@ -1,6 +1,11 @@
 title: SIMPLY SANKOFA
 tagline: "The Intergalactic Juke Joint"
-description: Journal, poetry, spoken word, and music by Tariq.
+description: "Simply Sankofa Creative Arts: online poetry workshops, a self-paced creative writing academy, a free monthly open mic, and the poetry, spoken word, and music of Dr. Al-Tariq Toussaint Sankofa."
+brand: "Simply Sankofa Creative Arts"
+home_title: "Simply Sankofa Creative Arts | Poetry Workshops, Academy & Open Mic"
+og_image: /assets/img/og/default.jpg
+# Public contact address shown on the site (forms still go to email above)
+public_email: hello@simplysankofa.com
 author: Tariq
 email: altariq1906@gmail.com
 # Lyket public key (meant to be public) for like buttons
@@ -28,6 +33,12 @@ plugins:
 
 exclude:
   - README.md
+
+# GoatCounter site code for visitor stats (blank = off). Sign up free at goatcounter.com
+goatcounter: "simplysankofa"
+
+# Instagram handle (no @)
+instagram: "saint_sankofa"
 
 # WhatsApp community invite
 whatsapp_community: "https://chat.whatsapp.com/E8Btbjzppxh2jgayYIaZdc"
