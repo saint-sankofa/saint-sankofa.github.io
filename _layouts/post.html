@@ -24,11 +24,16 @@ layout: default
     {% if vert == nil and page.categories contains 'social' %}{% assign vert = true %}{% endif %}
     {% include youtube.html id=page.youtube title=page.title vertical=vert %}
   {% endif %}
+  {% if page.video %}
+    <div class="video-frame video-frame--vertical video-frame--native">
+      <video src="{{ page.video | relative_url }}"{% if page.poster %} poster="{{ page.poster | relative_url }}"{% endif %} controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" title="{{ page.title | escape }}"></video>
+    </div>
+  {% endif %}
 
-  <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.youtube or page.audio %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
+  <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.youtube or page.audio or page.video %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
     {{ content }}
   </div>
-  {% if page.categories contains 'journal' %}{% unless page.youtube %}
+  {% if page.categories contains 'journal' %}{% unless page.youtube or page.video %}
   <img class="signature journal-signature" src="{{ '/assets/img/signature.png' | relative_url }}" alt="Signature of Tariq Toussaint Sankofa" width="1200" height="579" loading="lazy">
   {% endunless %}{% endif %}
   {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}{% include copyright-notice.html %}{% endif %}
