@@ -1167,3 +1167,8 @@ html, body { overflow-x: clip; }
 .offers-shop { text-align: center; margin: 0 0 48px; font-size: 14px; letter-spacing: .04em; }
 .offers-shop a { color: var(--gold); }
 @media (max-width: 820px) { .offers { grid-template-columns: 1fr; } }
+
+.fp-gift { margin: 10px 0 0; font-size: 13px; }
+.fp-gift a { color: var(--gold); }
+.prompts-page { margin-top: 40px; }
+.prompts-page .cs-thanks .btn { margin: 14px 0; }
