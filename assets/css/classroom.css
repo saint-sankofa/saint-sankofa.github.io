@@ -219,3 +219,4 @@
 .scr-gate { border-color: rgba(201,162,39,.6); text-align: center; }
 .scr-linkish { background: none; border: 0; color: var(--teal); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 .scr-req { scroll-margin-top: 100px; }
+.scr-badge[hidden] { display: none; }
