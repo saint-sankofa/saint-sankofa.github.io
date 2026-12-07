@@ -44,10 +44,10 @@ og_image: /assets/img/og/merch.jpg
 
 <section class="merch-notify">
   <h3>Be First in Line</h3>
-  <p>Follow the site and you'll get an email the moment the shop opens.</p>
-  <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
+  <p>New pieces are on the way. Leave your email and you'll hear when they drop.</p>
+  <form class="follow-form" action="https://app.kit.com/forms/{{ site.kit_signup_form }}/subscriptions" method="post">
     <label class="visually-hidden" for="merch-email">Email address</label>
-    <input id="merch-email" type="email" name="email" placeholder="Your email address" required>
+    <input id="merch-email" type="email" name="email_address" placeholder="Your email address" required>
     <button class="btn" type="submit">Notify Me</button>
   </form>
   <p class="merch-alt">Can't wait? You can support the work anytime at <a href="https://cash.app/$Tariq43" target="_blank" rel="noopener">$Tariq43</a> on Cash App.</p>
