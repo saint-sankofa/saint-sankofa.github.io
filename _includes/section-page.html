@@ -5,13 +5,13 @@
 {% if include.intro %}{{ include.intro }}{% endif %}
 {% assign items = site.categories[sec.key] %}
 {% if items and items.size > 0 %}
-  {% assign media_count = 0 %}{% for it in items %}{% if it.youtube or it.audio %}{% assign media_count = media_count | plus: 1 %}{% endif %}{% endfor %}
+  {% assign media_count = 0 %}{% for it in items %}{% if it.youtube or it.audio or it.video %}{% assign media_count = media_count | plus: 1 %}{% endif %}{% endfor %}
   {% if include.grid and media_count == items.size %}
   <div class="video-grid{% if sec.vertical %} video-grid--vertical{% endif %}">
     {% for v in items %}
     <a class="video-card" href="{{ v.url | relative_url }}">
       <div class="thumb{% if v.audio %} thumb--audio{% endif %}">
-        {% if v.youtube %}<img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy">{% else %}<img src="{{ sec.alien | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if v.poster %}<img src="{{ v.poster | relative_url }}" alt="" loading="lazy">{% elsif v.youtube %}<img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy">{% else %}<img src="{{ sec.alien | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="play" aria-hidden="true">{% if v.audio %}♫{% else %}▶{% endif %}</span>
       </div>
       <h3>{{ v.title }}</h3>
