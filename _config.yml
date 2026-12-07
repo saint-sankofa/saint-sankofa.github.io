@@ -34,6 +34,9 @@ plugins:
 exclude:
   - README.md
 
+# Kit (email list) form IDs
+kit_signup_form: "10294353"
+
 # GoatCounter site code for visitor stats (blank = off). Sign up free at goatcounter.com
 goatcounter: "simplysankofa"
 

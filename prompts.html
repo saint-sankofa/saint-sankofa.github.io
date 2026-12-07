@@ -12,13 +12,9 @@ og_image: /assets/img/og/academy.jpg
   <h2>10 Sankofa Poetry Prompts</h2>
   <p>Ten prompts from <em>The SSCA Guide to Creative Writing, Vol. 1: The Poet's Toolkit</em>, the course text of the Simply Sankofa Creative Academy. Pick one, set a timer for fifteen minutes, and write without stopping.</p>
   <p class="cs-thanks" id="pr-thanks" hidden>Here you go. ◆<br><a class="btn" href="{{ '/assets/downloads/10-sankofa-poetry-prompts.pdf' | relative_url }}" download>Download the prompts (PDF)</a><br><span class="muted">Bring what you write to the next <a href="{{ '/cypher/' | relative_url }}">Sankofa Cypher</a>.</span></p>
-  <form class="follow-form" id="pr-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" value="Free prompts download (email list)">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ site.url }}/prompts/?got=1#get">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="follow-form" id="pr-form" action="https://app.kit.com/forms/{{ site.kit_signup_form }}/subscriptions" method="post">
     <label class="visually-hidden" for="pr-email">Email address</label>
-    <input id="pr-email" type="email" name="email" placeholder="Your email address" required>
+    <input id="pr-email" type="email" name="email_address" placeholder="Your email address" required>
     <button class="btn" type="submit">Send Me the Prompts</button>
   </form>
   <p class="merch-alt">You'll also get occasional news about workshops, the Cypher, and the Academy. No spam, ever.</p>
