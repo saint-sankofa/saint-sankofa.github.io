@@ -1168,3 +1168,22 @@ html, body { overflow-x: clip; }
 .lb-cap { max-width: 640px; text-align: center; color: #e6e2d8; font: 15px/1.6 var(--sans); }
 .lb-cap .lb-tag { color: var(--gold); }
 .lb-cap a { color: #7fe3d9; }
+
+/* Grouped menu (Create / Gather) */
+.nav-group { position: relative; display: inline-flex; z-index: 300; }
+.nav-row:first-child { position: relative; z-index: 300; }
+.nav-row--community { position: relative; z-index: 1; }
+.nav-group-btn { background: none; border: 0; border-bottom: 1px solid transparent; padding: 0 0 3px; cursor: pointer; color: var(--white-dim); font: inherit; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.nav-group-btn:hover, .nav-group-btn.active, .nav-group.open .nav-group-btn { color: var(--white); border-bottom-color: var(--gold); }
+.nav-caret { font-size: .75em; color: var(--gold); margin-left: 2px; display: inline-block; transition: transform .2s; }
+.nav-group.open .nav-caret { transform: rotate(180deg); }
+.nav-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); min-width: 200px; padding: 10px 0; margin-top: 8px; background: #0c0c0c; border: 1px solid rgba(201,162,39,.35); border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.6); display: none; flex-direction: column; z-index: 200; }
+.nav-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+.nav-group.open .nav-menu { display: flex; }
+@media (hover: hover) { .nav-group:hover .nav-menu, .nav-group:focus-within .nav-menu { display: flex; } .nav-group:hover .nav-caret { transform: rotate(180deg); } }
+.nav .nav-menu a { display: block; padding: 8px 18px; border-bottom: 0; white-space: nowrap; text-align: left; }
+.nav .nav-menu a:hover, .nav .nav-menu a.active { background: rgba(201,162,39,.08); color: var(--gold-soft); }
+@media (min-width: 1000px) { .nav-group-btn { font-size: 12.5px; letter-spacing: .06em; } }
+.home-quote { margin: 26px auto 0; max-width: 620px; }
+.home-quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.55; color: var(--white-dim); }
+.home-quote figcaption { margin-top: 8px; font: 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

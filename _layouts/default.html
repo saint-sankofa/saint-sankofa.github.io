@@ -42,20 +42,35 @@
         {% assign path = page.url %}
         <div class="nav-row">
           <a href="{{ '/' | relative_url }}" {% if path == '/' %}class="active"{% endif %}>Home</a>
-          {% for s in site.data.sections %}
-          <a href="{{ s.url | relative_url }}" {% if path == s.url %}class="active"{% endif %}>{{ s.label }}</a>
-          {% endfor %}
+          {%- assign in_create = false -%}{%- for s in site.data.sections -%}{%- if path == s.url -%}{%- assign in_create = true -%}{%- endif -%}{%- endfor -%}
+          <div class="nav-group">
+            <button type="button" class="nav-group-btn{% if in_create %} active{% endif %}" aria-expanded="false" aria-haspopup="true">Create <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu">
+              {% for s in site.data.sections %}
+              <a href="{{ s.url | relative_url }}" {% if path == s.url %}class="active"{% endif %}>{{ s.label }}</a>
+              {% endfor %}
+            </div>
+          </div>
+          {%- assign in_gather = false -%}{%- if path contains '/interviews/' or path contains '/sun-day' or path contains '/discussions/' -%}{%- assign in_gather = true -%}{%- endif -%}
+          <div class="nav-group">
+            <button type="button" class="nav-group-btn{% if in_gather %} active{% endif %}" aria-expanded="false" aria-haspopup="true">Gather <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu">
+              <a href="{{ '/sun-day-sessions/' | relative_url }}" {% if path contains '/sun-day' %}class="active"{% endif %}>Sun-Day Sessions</a>
+              <a href="{{ '/interviews/' | relative_url }}" {% if path contains '/interviews/' %}class="active"{% endif %}>Alien-Nation Interviews</a>
+              <a href="{{ '/discussions/' | relative_url }}" {% if path contains '/discussions/' %}class="active"{% endif %}>Discuss</a>
+            </div>
+          </div>
+          <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
         </div>
         <div class="nav-row nav-row--community">
           <a href="{{ '/cypher/' | relative_url }}" class="nav-live{% if path contains '/cypher/' %} active{% endif %}">Cypher</a>
           <a href="{{ '/workshops/' | relative_url }}" class="nav-glow-gold{% if path == '/workshops/' %} active{% endif %}">Workshops</a>
           <a href="{{ '/academy/' | relative_url }}" class="nav-glow-teal{% if path == '/academy/' %} active{% endif %}">Academy</a>
-          <a href="{{ '/interviews/' | relative_url }}" {% if path contains '/interviews/' %}class="active"{% endif %}>Alien-Nation Interviews</a>
-          <a href="{{ '/sun-day-sessions/' | relative_url }}" {% if path contains '/sun-day' %}class="active"{% endif %}>Sun-Day Sessions</a>
-          <a href="{{ '/discussions/' | relative_url }}" {% if path contains '/discussions/' %}class="active"{% endif %}>Discuss</a>
           <a href="{{ '/merch/' | relative_url }}" {% if path == '/merch/' %}class="active"{% endif %}>Merch</a>
-          <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
         </div>
+        <script>(function(){var gs=document.querySelectorAll('.nav-group');function closeAll(x){gs.forEach(function(g){if(g!==x){g.classList.remove('open');g.querySelector('.nav-group-btn').setAttribute('aria-expanded','false');}});}
+gs.forEach(function(g){var b=g.querySelector('.nav-group-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!g.classList.contains('open');closeAll(g);g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});
+document.addEventListener('click',function(){closeAll(null);});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});})();</script>
       </nav>
     </div>
   </header>

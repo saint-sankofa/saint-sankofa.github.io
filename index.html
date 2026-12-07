@@ -56,6 +56,10 @@ intro: true
     <a class="door-card" href="{{ '/workshops/' | relative_url }}"><span class="door-name">Workshops</span><span class="door-line">Sharpen a poem in good company.</span></a>
     <a class="door-card" href="{{ '/academy/' | relative_url }}"><span class="door-name">Creative Academy</span><span class="door-line">Go deeper into craft, sound and voice.</span></a>
   </div>
+  {%- assign hq = site.data.reviews | where: "home", true | first -%}
+  {%- if hq %}
+  <figure class="home-quote"><blockquote>“{{ hq.text }}”</blockquote><figcaption>— {{ hq.name }}{% case hq.program %}{% when 'cypher' %}, Sankofa Cypher{% when 'workshops' %}, Workshop{% when 'academy' %}, Creative Academy{% endcase %}</figcaption></figure>
+  {%- endif %}
 </section>
 
 {% if site.data.announcements and site.data.announcements.size > 0 %}

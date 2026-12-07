@@ -7,18 +7,18 @@
   <div class="reviews-grid">
     {% for r in revs %}
     <figure class="review-card">
-      <div class="review-stars" aria-label="{{ r.rating }} out of 5 stars">{% for i in (1..5) %}{% if i <= r.rating %}★{% else %}<span class="dim">★</span>{% endif %}{% endfor %}</div>
+      {% if r.rating %}<div class="review-stars" aria-label="{{ r.rating }} out of 5 stars">{% for i in (1..5) %}{% if i <= r.rating %}★{% else %}<span class="dim">★</span>{% endif %}{% endfor %}</div>{% endif %}
       <blockquote>{{ r.text }}</blockquote>
       <figcaption>— {{ r.name }}{% if r.date %} · {{ r.date | date: "%B %Y" }}{% endif %}</figcaption>
     </figure>
     {% endfor %}
   </div>
   {% else %}
-  <p class="reviews-empty">No reviews yet. {% if prog == 'academy' %}Once the first students come through the doors in 2027, their words will live here.{% else %}Took a workshop? Be the first to share your experience.{% endif %}</p>
+  <p class="reviews-empty">No reviews yet. {% if prog == 'academy' %}Once the first students come through the doors in 2027, their words will live here.{% elsif prog == 'cypher' %}Came through the Cypher? Tell us what it gave you.{% else %}Took a workshop? Be the first to share your experience.{% endif %}</p>
   {% endif %}
 
   <details class="review-form-wrap" id="leave-review">
-    <summary class="btn btn-ghost">Leave a Review</summary>
+    <summary class="btn btn-ghost">{% if prog == 'cypher' %}Share Your Experience{% else %}Leave a Review{% endif %}</summary>
     <p class="cs-thanks" id="rv-thanks" hidden>Thank you for your review! It will appear here once it's approved. ◆</p>
     <form class="cs-form ws-form" id="rv-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
       <input type="hidden" name="_subject" value="New {{ prog | capitalize }} review">
@@ -28,13 +28,13 @@
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <label class="ws-field"><span>Name to display</span><input type="text" name="name" required placeholder="First name or initials"></label>
       <label class="ws-field"><span>Email (not shown)</span><input type="email" name="email" required autocomplete="email"></label>
-      <label class="ws-field full"><span>Rating</span>
+      {% unless prog == 'cypher' %}<label class="ws-field full"><span>Rating</span>
         <select name="rating" required><option value="" disabled selected>Choose a rating</option><option>5 stars</option><option>4 stars</option><option>3 stars</option><option>2 stars</option><option>1 star</option></select>
-      </label>
+      </label>{% endunless %}
       <label class="ws-field full"><span>Your review</span><textarea name="review" rows="4" required></textarea></label>
       <label class="cs-consent full"><input type="checkbox" name="permission" value="Yes" required>I give permission for my review and display name to be posted on this site.</label>
       <button class="btn full" type="submit">Submit Review</button>
     </form>
   </details>
 </section>
-<script>(function(){ if (/[?&]reviewed=1/.test(location.search)) { var w=document.getElementById('leave-review'); if(w) w.open=true; var f=document.getElementById('rv-form'), t=document.getElementById('rv-thanks'); if(f) f.hidden=true; if(t) t.hidden=false; } })();</script>
+<script>(function(){ if (location.hash==='#leave-review') { var d=document.getElementById('leave-review'); if(d){ d.open=true; setTimeout(function(){d.scrollIntoView({block:'start'});},300);} } if (/[?&]reviewed=1/.test(location.search)) { var w=document.getElementById('leave-review'); if(w) w.open=true; var f=document.getElementById('rv-form'), t=document.getElementById('rv-thanks'); if(f) f.hidden=true; if(t) t.hidden=false; } })();</script>

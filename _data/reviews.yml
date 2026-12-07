@@ -1,5 +1,6 @@
 # Real reviews only. Add one entry per approved review, using the reviewer's own words.
-# program: workshops or academy
+# program: workshops, academy or cypher (cypher reviews have no rating)
+# home: true  -> also shows this one as a quiet quote under the home page cards (first match only)
 # - program: workshops
 #   name: "First name or initials"
 #   rating: 5
