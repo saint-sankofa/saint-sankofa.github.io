@@ -4,6 +4,9 @@ page_intro: academy
 title: Simply Sankofa Creative Academy
 permalink: /academy/
 full_width: true
+seo_title: "Creative Writing Academy | Simply Sankofa Creative Arts"
+description: "Self-paced, college-level poetry courses rooted in the Black poetic tradition. Video lectures, slides, the SSCA Guide textbook, and a one-on-one consultation. $150 per module."
+og_image: /assets/img/og/academy.jpg
 ---
 <header class="page-header academy-head">
   <img class="academy-logo" src="{{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }}" alt="Simply Sankofa Creative Academy logo: the Adinkra Sankofa heart drawn as an alien head">
@@ -147,10 +150,15 @@ full_width: true
   </form>
 </section>
 
-<section class="merch-notify">
+<section class="merch-notify" id="launch-list">
   <h3>Be First Through the Door</h3>
-  <p>Follow the site and you'll get an email when enrollment opens on January 1, 2027.</p>
-  <form class="follow-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
+  <p>Join the Academy launch list and you'll get one email the moment enrollment opens on January 1, 2027.</p>
+  <p class="cs-thanks" id="ll-thanks" hidden>You're on the list. I'll email you on January 1. ◆</p>
+  <form class="follow-form" id="ll-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+    <input type="hidden" name="_subject" value="Academy launch list sign-up">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ site.url }}/academy/?listed=1#launch-list">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <label class="visually-hidden" for="academy-email">Email address</label>
     <input id="academy-email" type="email" name="email" placeholder="Your email address" required>
     <button class="btn" type="submit">Notify Me</button>
@@ -159,6 +167,7 @@ full_width: true
 </section>
 
 <script>
+(function(){ if (new URLSearchParams(location.search).has('listed')) { var lf=document.getElementById('ll-form'), lt=document.getElementById('ll-thanks'); if(lf) lf.hidden=true; if(lt) lt.hidden=false; } })();
 (function(){ if (new URLSearchParams(location.search).has('sent')) { var f=document.getElementById('ac-form'), t=document.getElementById('ac-thanks'); if(f) f.hidden=true; if(t) t.hidden=false; } })();
 </script>
 
