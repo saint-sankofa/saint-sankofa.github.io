@@ -78,7 +78,7 @@ description: "Sankofagram: reels and short videos from Simply Sankofa."
 <div class="video-grid video-grid--vertical">
   {% for v in vids %}
   <a class="video-card" href="{{ v.url | relative_url }}">
-    <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+    <div class="thumb"><img src="{% if v.poster %}{{ v.poster | relative_url }}{% else %}https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg{% endif %}" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
     <h3>{{ v.title }}</h3>
   </a>
   {% endfor %}
