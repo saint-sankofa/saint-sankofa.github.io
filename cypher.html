@@ -99,6 +99,13 @@ og_image: /assets/img/og/cypher.jpg
   <h3>Get the Call</h3>
   <p>Want to know when the Cypher goes live? Leave your email and you'll get a heads-up.</p>
   <p class="cs-thanks" id="cs-thanks" hidden>You're on the list. We'll call you when the mic is open. ◆</p>
+  {% if site.kit_cypher_form and site.kit_cypher_form != "" %}
+  <form class="cs-form" id="cs-form" action="https://app.kit.com/forms/{{ site.kit_cypher_form }}/subscriptions" method="post">
+    <input class="full" type="text" name="fields[first_name]" placeholder="Your name">
+    <input class="full" type="email" name="email_address" placeholder="Email address" required>
+    <button class="btn full" type="submit">Sign Me Up</button>
+  </form>
+  {% else %}
   <form class="cs-form" id="cs-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
     <input type="hidden" name="_subject" value="New Cypher sign-up">
     <input type="hidden" name="_template" value="table">
@@ -108,6 +115,7 @@ og_image: /assets/img/og/cypher.jpg
     <input class="full" type="email" name="email" id="cs-email" placeholder="Email address" required>
     <button class="btn full" type="submit">Sign Me Up</button>
   </form>
+  {% endif %}
 </section>
 
 {% include reviews.html program="cypher" %}
