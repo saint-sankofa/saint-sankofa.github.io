@@ -6,7 +6,7 @@ categories: [social]
 video: /assets/video/first-stick.mp4
 poster: /assets/img/social/reels/first-stick.webp
 ---
-Weekend three of phlebotomy class: off the practice arm and onto real people. 🩸
+Weekend three of phlebotomy class, and this weekend we started sticking real people. 🩸
 
 If you've been thinking about a career pivot, or you want to add a new skill to your portfolio, this is your sign. You can do this too. All it takes is commitment, dedication to studying, and a little fearlessness.
 
