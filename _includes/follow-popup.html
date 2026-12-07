@@ -1,10 +1,10 @@
 <aside class="follow-pop" id="follow-pop" role="dialog" aria-labelledby="follow-pop-title" hidden>
   <button class="fp-close" type="button" aria-label="Close">×</button>
   <p class="fp-kicker">Follow Me</p>
-  <p class="fp-title" id="follow-pop-title">Get an email whenever something new goes up.</p>
-  <form class="fp-form" action="{% if site.followit_form %}{{ site.followit_form }}{% else %}https://api.follow.it/subscribe{% endif %}" method="post" target="_blank" referrerpolicy="unsafe-url">
+  <p class="fp-title" id="follow-pop-title">Get an occasional letter when something new goes up.</p>
+  <form class="fp-form" action="https://app.kit.com/forms/{{ site.kit_signup_form }}/subscriptions" method="post">
     <label class="visually-hidden" for="fp-email">Email address</label>
-    <input id="fp-email" type="email" name="email" placeholder="Your email" required>
+    <input id="fp-email" type="email" name="email_address" placeholder="Your email" required>
     <button class="btn" type="submit">Follow</button>
   </form>
   <p class="fp-gift"><a href="{{ '/prompts/' | relative_url }}">Or get 10 free poetry prompts &rarr;</a></p>
@@ -12,15 +12,15 @@
 <script>
 (function(){
   var pop=document.getElementById('follow-pop'); if(!pop) return;
-  var KEY='ss-follow-pop', DAYS=7;
+  var KEY='ss-follow-pop';  // shows once per visitor: closing or following hides it for good
   function get(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
   var until=parseInt(get()||'0',10);
   if (until==-1 || Date.now()<until) return;           // followed already, or closed recently
   setTimeout(function(){ pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }, document.getElementById('ss-intro') ? 9000 : 3500);
-  function close(days){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },300); set(String(Date.now()+days*864e5)); }
-  pop.querySelector('.fp-close').addEventListener('click', function(){ close(DAYS); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) close(DAYS); });
+  function close(days){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },300); set(days<0 ? '-1' : String(Date.now()+days*864e5)); }
+  pop.querySelector('.fp-close').addEventListener('click', function(){ close(-1); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) close(-1); });
   pop.querySelector('form').addEventListener('submit', function(){ set('-1'); setTimeout(function(){ pop.classList.remove('show'); pop.hidden=true; },400); });
 })();
 </script>

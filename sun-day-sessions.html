@@ -75,6 +75,13 @@ description: "Sun-Day Sessions: a weekly spiritual deep-dive into healing, pract
   <h3>Get Sun-Day Alerts</h3>
   <p>Get an email each Sunday at 10 AM Eastern when a new session goes up.</p>
   <p class="cs-thanks" id="sun-thanks" hidden>You're on the list. See you in the light. ◆</p>
+  {% if site.kit_sunday_form and site.kit_sunday_form != "" %}
+  <form class="cs-form" id="sun-form" action="https://app.kit.com/forms/{{ site.kit_sunday_form }}/subscriptions" method="post">
+    <input class="full" type="text" name="fields[first_name]" placeholder="Your name">
+    <input class="full" type="email" name="email_address" placeholder="Email address" required>
+    <button class="btn full" type="submit">Sign Me Up</button>
+  </form>
+  {% else %}
   <form class="cs-form" id="sun-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
     <input type="hidden" name="_subject" value="New Sun-Day Sessions alert sign-up">
     <input type="hidden" name="_template" value="table">
@@ -84,6 +91,7 @@ description: "Sun-Day Sessions: a weekly spiritual deep-dive into healing, pract
     <input class="full" type="email" name="email" id="sun-email" placeholder="Email address" required>
     <button class="btn full" type="submit">Sign Me Up</button>
   </form>
+  {% endif %}
 </section>
 <script>
 (function(){
