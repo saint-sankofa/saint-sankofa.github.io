@@ -6,6 +6,10 @@ categories: [social]
 video: /assets/video/first-stick.mp4
 poster: /assets/img/social/reels/first-stick.webp
 ---
-Weekend one. My first time sticking an actual person. Real arm, real vein, real blood. 🩸
+Weekend three of phlebotomy class, and the first time I stuck an actual person. Real arm. Real vein. Real blood. 🩸
 
-#Phlebotomy #FirstStick #StillGrinding #SimplySankofa
+Steady hands, quiet mind, one breath at a time. Grateful to my classmate for trusting me with her arm.
+
+#Phlebotomy #FirstStick #StillGrinding #LotusHealthcareAcademy #SimplySankofa
+
+Visit: simplysankofa.com
