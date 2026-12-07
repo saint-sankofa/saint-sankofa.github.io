@@ -37,6 +37,15 @@ layout: default
   <img class="signature journal-signature" src="{{ '/assets/img/signature.png' | relative_url }}" alt="Signature of Tariq Toussaint Sankofa" width="1200" height="579" loading="lazy">
   {% endunless %}{% endif %}
   {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}{% include copyright-notice.html %}{% endif %}
+  {% if content contains 'nation-fig' %}
+  <div class="fig-zoom" hidden role="dialog" aria-label="Enlarged image"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+  <script>
+  (function(){var z=document.querySelector('.fig-zoom'),zi=z.querySelector('img');
+  document.querySelectorAll('.post-body .nation-fig img').forEach(function(im){im.addEventListener('click',function(){zi.src=im.currentSrc||im.src;zi.alt=im.alt;z.hidden=false;});});
+  z.addEventListener('click',function(){z.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')z.hidden=true;});})();
+  </script>
+  {% endif %}
 
   <div class="like-row">
     <div class="like-btn"
