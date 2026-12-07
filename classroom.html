@@ -17,7 +17,7 @@ sitemap: false
 
   <div id="scr-room" hidden>
     <div class="scr-top">
-      <div class="scr-brand"><img src="{{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }}" alt="">Sankofa Classroom</div>
+      <div class="scr-brand"><img src="{{ '/assets/img/academy/ssca-logo-mark.webp' | relative_url }}" alt="">Sankofa Classroom <span class="scr-badge is-done" id="scr-inst-badge" hidden>Instructor View</span></div>
       <div class="scr-pills" id="scr-pills"></div>
       <button class="scr-ghost" id="scr-lock" type="button">Lock Classroom</button>
     </div>
@@ -153,7 +153,7 @@ sitemap: false
   var REQ = ['enroll', 'agree'];
   function done(k) { try { return localStorage.getItem('ssc-req-' + k) === '1'; } catch (e) { return false; } }
   function mark(k) { try { localStorage.setItem('ssc-req-' + k, '1'); } catch (e) {} }
-  function reqOK() { return REQ.every(done); }
+  function reqOK() { return !!keys.instructor || REQ.every(done); }
   function badges() {
     document.querySelectorAll('[data-badge]').forEach(function (b) { var k = b.dataset.badge; if (done(k)) { b.textContent = 'Done ✓'; b.classList.add('is-done'); } });
     var ok = reqOK();
@@ -246,7 +246,7 @@ sitemap: false
   };
 
   function boot(pick) {
-    var ids = Object.keys(keys).sort();
+    var ids = Object.keys(keys).filter(function (id) { return id !== 'instructor'; }).sort();
     if (!ids.length) { $('scr-locked').hidden = false; return Promise.resolve(); }
     return Promise.all(ids.map(function (id) {
       return SSVault.manifest(id, keys[id]).then(function (m) { mans[id] = m; }, function () { delete keys[id]; });
@@ -256,6 +256,7 @@ sitemap: false
       $('scr-pills').innerHTML = ids.length > 1 ? ids.map(function (id) { return '<button class="scr-pill" type="button" data-mod="' + id + '">' + esc(mans[id].number) + '</button>'; }).join('') : '';
       document.querySelectorAll('.scr-pill').forEach(function (p) { p.onclick = function () { render(p.dataset.mod); }; });
       $('scr-room').hidden = false;
+      if (keys.instructor) $('scr-inst-badge').hidden = false;
       render(pick && mans[pick] ? pick : (mans[localStorage.getItem('ssc-last')] ? localStorage.getItem('ssc-last') : ids[0]));
     });
   }
