@@ -98,12 +98,13 @@
   price: "$20"
   url: "https://square.link/u/RqKAXWoj"
 - name: "Alien Nation Tee"
-  image: alien-nation-tee-front.webp
+  image: alien-nation-tee.webp
   photo: true
   gallery:
-    - alien-nation-tee-front.webp
-    - alien-nation-tee-side.webp
-    - alien-nation-tee-back.webp
+    - alien-nation-tee.webp
+    - alien-nation-tee-2.webp
+    - alien-nation-tee-3.webp
+    - alien-nation-tee-4.webp
   blurb: "For the outsiders and the otherworldly, the ones who were never meant to fit in. Soft black tee with \"ALIEN NATION\" in teal over the gold Sankofa heart. Sizes XS to 5XL ($28 for XS to XL; larger sizes $30 to $36)."
   status: available
   price: "$28"
