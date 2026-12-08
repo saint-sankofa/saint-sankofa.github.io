@@ -1209,3 +1209,49 @@ html, body { overflow-x: clip; }
 .fig-zoom img { max-width: 94vw; max-height: 90vh; object-fit: contain; }
 .fig-zoom button { position: absolute; top: 10px; right: 14px; background: none; border: 0; color: var(--gold); font-size: 44px; line-height: 1; cursor: pointer; }
 @media (max-width: 600px) { .nation-anthem, .nation-creed { padding: 14px 14px 14px 16px; font-size: 1.06rem; } .nation-swatch { width: 96px; } }
+
+/* Book product page (Outside of Honor) */
+.merch-card h2 a { color: inherit; text-decoration: none; }
+.merch-card h2 a:hover { color: var(--gold); }
+.book-back { margin: 0 0 22px; font-size: 13px; letter-spacing: .08em; }
+.book-back a { color: var(--white-dim); text-decoration: none; }
+.book-back a:hover { color: var(--gold); }
+.book-product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.book-main { display: block; position: relative; aspect-ratio: 4 / 5; background: #e9e4dc; overflow: hidden; }
+.book-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book-thumbs { display: flex; gap: 10px; margin-top: 12px; }
+.book-thumb { all: unset; cursor: pointer; width: 76px; height: 76px; border: 1px solid var(--line); opacity: .65; transition: opacity .2s, border-color .2s; }
+.book-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book-thumb.on, .book-thumb:hover { opacity: 1; border-color: var(--gold); }
+.book-thumb:focus-visible { outline: 2px solid var(--gold); }
+.book-info { position: relative; }
+.book-badge { position: static; display: inline-block; margin-bottom: 14px; }
+.book-title { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; margin: 0 0 10px; }
+.book-title span { display: block; font-size: .46em; letter-spacing: .04em; color: var(--white-dim); margin-top: 10px; font-style: italic; }
+.book-author { color: var(--gold); letter-spacing: .06em; margin: 0 0 22px; }
+.book-buy { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.book-buy .merch-price { font-size: 30px; }
+.book-ship { margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.book-form { display: grid; gap: 12px; }
+.book-variants { border: 0; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.book-variants legend { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 10px; padding: 0; }
+.book-variants label { cursor: pointer; }
+.book-variants input { position: absolute; opacity: 0; pointer-events: none; }
+.book-variants span { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); color: var(--white); font-size: 15px; transition: border-color .2s, background .2s; }
+.book-variants b { font-family: var(--serif); font-weight: 500; color: var(--gold); font-size: 19px; }
+.book-variants input:checked + span { border-color: var(--gold); background: rgba(201,162,39,.08); }
+.book-variants input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.book-form input[type=text], .book-form input[type=email] { width: 100%; box-sizing: border-box; padding: 12px 14px; background: var(--black-2); border: 1px solid var(--line); color: var(--white); font: 15px var(--sans); }
+.book-form input[type=text]:focus, .book-form input[type=email]:focus { outline: none; border-color: var(--gold); }
+.book-btn { width: 100%; text-align: center; cursor: pointer; font-family: var(--sans); padding-top: 14px; padding-bottom: 14px; }
+.book-btn[disabled] { opacity: .6; cursor: wait; }
+.book-fine { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+.book-thanks { padding: 18px; border: 1px solid rgba(201,162,39,.5); text-align: center; }
+.book-desc { margin-top: 28px; color: var(--white-dim); line-height: 1.7; }
+.book-desc strong { color: var(--white); font-weight: 600; }
+.book-specs { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.book-specs dt { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; padding-top: 3px; }
+.book-specs dd { margin: 0; color: var(--white-dim); }
+@media (max-width: 780px) { .book-product { grid-template-columns: 1fr; gap: 28px; } }
+.merch-wl-btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+.book-form[hidden] { display: none; }

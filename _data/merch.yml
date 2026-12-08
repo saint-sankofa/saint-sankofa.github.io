@@ -1,4 +1,16 @@
 # Merch items. When a product is ready, set status: available, add a price, and paste the store link into url.
+- name: "Outside of Honor"
+  image: outside-of-honor-cream-portrait.webp
+  photo: true
+  gallery:
+    - outside-of-honor-cream-portrait.webp
+    - outside-of-honor-dark-portrait.webp
+    - outside-of-honor-cream-square.webp
+  blurb: "Black Motherverse & Queer Black Boyspeak. A poetry memoir by Al-Tariq Toussaint Sankofa Roberson. Paperback, 6 × 9 in, 165 pages. Signed or unsigned. Estimated to ship in January 2027."
+  status: waitlist
+  price: "$19.99+"
+  page: /merch/outside-of-honor/
+  url: ""
 - name: "The Sankofa Journal"
   image: sankofa-journal.webp
   photo: true
