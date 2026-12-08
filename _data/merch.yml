@@ -108,6 +108,30 @@
   status: available
   price: "$28"
   url: "https://square.link/u/PCD3ge37"
+- name: "Alien Nation Sweatshirt"
+  image: alien-nation-sweatshirt.webp
+  photo: true
+  gallery:
+    - alien-nation-sweatshirt.webp
+    - alien-nation-sweatshirt-2.webp
+    - alien-nation-sweatshirt-3.webp
+    - alien-nation-sweatshirt-4.webp
+  blurb: "The Sankofa heart drawn as an alien face, gold and teal inside a gold ring, with SIMPLY Sankofa beneath it. Warm black crewneck, sizes S to 5XL ($38 for S to XL; larger sizes $40 to $46)."
+  status: available
+  price: "$38"
+  url: "SWEAT_URL"
+- name: "Simply Sankofa Hoodie"
+  image: simply-sankofa-hoodie.webp
+  photo: true
+  gallery:
+    - simply-sankofa-hoodie.webp
+    - simply-sankofa-hoodie-2.webp
+    - simply-sankofa-hoodie-3.webp
+    - simply-sankofa-hoodie-4.webp
+  blurb: "SIMPLY Sankofa in gold script across the chest, with teal accents. Cozy black pullover hoodie with a front pocket, sizes S to 5XL ($45 for S to XL; larger sizes $47 to $53)."
+  status: available
+  price: "$45"
+  url: "HOODIE_URL"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
