@@ -41,7 +41,6 @@ og_image: /assets/img/og/outside-of-honor.jpg
       <input id="wl-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
       <label class="visually-hidden" for="wl-email">Email address</label>
       <input id="wl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-      <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn book-btn" type="submit">Join the Waitlist</button>
       <p class="cs-err" id="wl-err" hidden></p>
       <p class="book-fine">No payment now. Shipping is charged separately at checkout.</p>
@@ -74,26 +73,38 @@ og_image: /assets/img/og/outside-of-honor.jpg
   var main = document.getElementById('book-main-img');
   document.querySelectorAll('.book-thumb').forEach(function(t){ t.addEventListener('click', function(){ main.src = t.dataset.src; document.querySelectorAll('.book-thumb').forEach(function(x){ x.classList.toggle('on', x===t); }); }); });
   function fail(m){ err.textContent = m; err.hidden = false; }
+  function post(url, opts, ms){
+    var c = window.AbortController ? new AbortController() : null;
+    if (c) { opts.signal = c.signal; setTimeout(function(){ c.abort(); }, ms || 12000); }
+    return fetch(url, opts);
+  }
+  function toKit(name, email, copy){
+    var d = new FormData();
+    d.append('email_address', email); d.append('fields[first_name]', name); d.append('fields[book_copy]', copy);
+    var url = 'https://app.kit.com/forms/' + KIT + '/subscriptions';
+    return post(url, { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
+      .then(function(r){ if (!r.ok) throw new Error('kit ' + r.status); })
+      .catch(function(x){
+        if (x && x.message && x.message.indexOf('kit 4') === 0) throw x;
+        var d2 = new FormData();
+        d2.append('email_address', email); d2.append('fields[first_name]', name); d2.append('fields[book_copy]', copy);
+        return post(url, { method: 'POST', body: d2, mode: 'no-cors' });
+      });
+  }
+  function toGmail(name, email, copy){
+    return post(FS, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: 'Outside of Honor waitlist: ' + copy, _template: 'table', _captcha: 'false', name: name, email: email, copy: copy }) })
+      .then(function(r){ if (!r.ok) throw new Error('fs ' + r.status); });
+  }
   f.addEventListener('submit', function(e){
     e.preventDefault(); err.hidden = true;
-    var name = f.name.value.trim(), email = f.email.value.trim(), copy = f.querySelector('input[name=copy]:checked').value;
-    if (f._honey.value) return;
+    var name = document.getElementById('wl-name').value.trim(), email = document.getElementById('wl-email').value.trim();
+    var picked = f.querySelector('input[name=copy]:checked'), copy = picked ? picked.value : 'Signed copy';
     if (!name) return fail('Please add your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please add a valid email address.');
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Joining…';
-    var req;
-    if (KIT) {
-      var d = new FormData();
-      d.append('email_address', email); d.append('fields[first_name]', name); d.append('fields[book_copy]', copy);
-      req = fetch('https://app.kit.com/forms/' + KIT + '/subscriptions', { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
-        .then(function(r){ if (!r.ok) throw new Error(r.status); })
-        .catch(function(x){ if (x instanceof TypeError) return fetch('https://app.kit.com/forms/' + KIT + '/subscriptions', { method: 'POST', body: d, mode: 'no-cors' }); throw x; });
-    } else {
-      req = fetch(FS, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Outside of Honor waitlist: ' + copy, _template: 'table', _captcha: 'false', name: name, email: email, copy: copy }) })
-        .then(function(r){ if (!r.ok) throw new Error(r.status); });
-    }
-    req.then(function(){ f.hidden = true; thanks.hidden = false; if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'book-waitlist-join', event: true }); })
+    var req = KIT ? toKit(name, email, copy).catch(function(){ return toGmail(name, email, copy); }) : toGmail(name, email, copy);
+    req.then(function(){ f.hidden = true; thanks.hidden = false; thanks.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'book-waitlist-join', event: true }); })
        .catch(function(){ btn.disabled = false; btn.textContent = 'Join the Waitlist'; fail('Something went wrong. Please try again, or email {{ site.public_email }}.'); });
   });
 })();
