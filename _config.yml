@@ -37,6 +37,8 @@ exclude:
 # Kit (email list) form IDs
 kit_signup_form: "10294353"
 kit_academy_form: "10294367"
+# Kit "Outside of Honor Waitlist" form (name, email, Book copy custom field). Blank = sign-ups go to Gmail via FormSubmit.
+kit_book_waitlist_form: "10299681"
 # Kit forms for Cypher and Sun-Day alerts. Leave blank to keep the old FormSubmit (Gmail) forms.
 kit_cypher_form: "10294447"
 kit_sunday_form: "10294466"

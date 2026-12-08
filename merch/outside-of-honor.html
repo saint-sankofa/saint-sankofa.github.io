@@ -1,0 +1,100 @@
+---
+layout: default
+title: "Outside of Honor"
+permalink: /merch/outside-of-honor/
+full_width: true
+seo_title: "Outside of Honor: Black Motherverse & Queer Black Boyspeak | Simply Sankofa"
+description: "Outside of Honor, a poetry memoir by Al-Tariq Toussaint Sankofa Roberson. Paperback, 6 × 9 in, 165 pages. Estimated to ship in January 2027. Join the waitlist."
+og_image: /assets/img/og/outside-of-honor.jpg
+---
+{%- assign photos = "outside-of-honor-cream-portrait.webp|outside-of-honor-dark-portrait.webp|outside-of-honor-cream-square.webp" | split: "|" -%}
+<p class="book-back"><a href="{{ '/merch/' | relative_url }}">&larr; Back to the shop</a></p>
+
+<article class="book-product">
+  <div class="book-gallery">
+    <button type="button" class="book-main merch-zoom" data-name="Outside of Honor" data-gallery="{% for g in photos %}{{ '/assets/img/merch/' | append: g | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}" aria-label="View larger photos of Outside of Honor">
+      <img id="book-main-img" src="{{ '/assets/img/merch/' | append: photos[0] | relative_url }}" alt="Outside of Honor paperback on a cream background" width="1080" height="1350">
+      <span class="merch-zoom-hint">Tap to enlarge · {{ photos.size }} photos</span>
+    </button>
+    <div class="book-thumbs">
+      {% for g in photos %}<button type="button" class="book-thumb{% if forloop.first %} on{% endif %}" data-i="{{ forloop.index0 }}" data-src="{{ '/assets/img/merch/' | append: g | relative_url }}" aria-label="Show photo {{ forloop.index }}"><img src="{{ '/assets/img/merch/' | append: g | relative_url }}" alt="" loading="lazy"></button>{% endfor %}
+    </div>
+  </div>
+
+  <div class="book-info">
+    <span class="merch-badge book-badge">Waitlist</span>
+    <h1 class="book-title">Outside of Honor<span>Black Motherverse &amp; Queer Black Boyspeak</span></h1>
+    <p class="book-author">Al-Tariq Toussaint Sankofa Roberson</p>
+
+    <div class="book-buy">
+      <span class="merch-price" id="book-price">$25.00</span>
+      <p class="book-ship">Estimated to ship in January 2027</p>
+    </div>
+
+    <form class="book-form" id="book-wl" novalidate>
+      <fieldset class="book-variants">
+        <legend>Choose your copy</legend>
+        <label><input type="radio" name="copy" value="Signed copy" data-price="$25.00" checked><span>Signed copy<b>$25.00</b></span></label>
+        <label><input type="radio" name="copy" value="Unsigned copy" data-price="$19.99"><span>Unsigned copy<b>$19.99</b></span></label>
+      </fieldset>
+      <label class="visually-hidden" for="wl-name">Your name</label>
+      <input id="wl-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+      <label class="visually-hidden" for="wl-email">Email address</label>
+      <input id="wl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn book-btn" type="submit">Join the Waitlist</button>
+      <p class="cs-err" id="wl-err" hidden></p>
+      <p class="book-fine">No payment now. Shipping is charged separately at checkout.</p>
+    </form>
+    <p class="cs-thanks book-thanks" id="wl-thanks" hidden>You're on the list! We'll email you the moment preorders open.</p>
+
+    <div class="book-desc">
+      <p><em>Outside of Honor</em> is a poetry memoir of grief, family secrets, faith, and the Black women who raised me, stitched like a quilt from memory, photographs, and verse.</p>
+      <p><strong>Estimated to ship in January 2027.</strong> Join the waitlist to be first in line. Waitlist members get first access when copies are ready, with signed copies personally inscribed by me.</p>
+      <p>Also coming soon to Amazon.</p>
+      <p>Paperback · 6 × 9 in · 165 pages</p>
+    </div>
+
+    <dl class="book-specs">
+      <dt>Author</dt><dd>Al-Tariq Toussaint Sankofa Roberson</dd>
+      <dt>Format</dt><dd>Paperback · 6 × 9 in · 165 pages</dd>
+      <dt>ISBN</dt><dd>979-8-234-32890-8</dd>
+    </dl>
+  </div>
+</article>
+
+{% include merch-lightbox.html %}
+
+<script>
+(function(){
+  var KIT = "{{ site.kit_book_waitlist_form }}";
+  var FS = "https://formsubmit.co/ajax/{{ site.email }}";
+  var f = document.getElementById('book-wl'), err = document.getElementById('wl-err'), thanks = document.getElementById('wl-thanks'), price = document.getElementById('book-price');
+  f.querySelectorAll('input[name=copy]').forEach(function(r){ r.addEventListener('change', function(){ price.textContent = r.dataset.price; }); });
+  var main = document.getElementById('book-main-img');
+  document.querySelectorAll('.book-thumb').forEach(function(t){ t.addEventListener('click', function(){ main.src = t.dataset.src; document.querySelectorAll('.book-thumb').forEach(function(x){ x.classList.toggle('on', x===t); }); }); });
+  function fail(m){ err.textContent = m; err.hidden = false; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); err.hidden = true;
+    var name = f.name.value.trim(), email = f.email.value.trim(), copy = f.querySelector('input[name=copy]:checked').value;
+    if (f._honey.value) return;
+    if (!name) return fail('Please add your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please add a valid email address.');
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Joining…';
+    var req;
+    if (KIT) {
+      var d = new FormData();
+      d.append('email_address', email); d.append('fields[first_name]', name); d.append('fields[book_copy]', copy);
+      req = fetch('https://app.kit.com/forms/' + KIT + '/subscriptions', { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); })
+        .catch(function(x){ if (x instanceof TypeError) return fetch('https://app.kit.com/forms/' + KIT + '/subscriptions', { method: 'POST', body: d, mode: 'no-cors' }); throw x; });
+    } else {
+      req = fetch(FS, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Outside of Honor waitlist: ' + copy, _template: 'table', _captcha: 'false', name: name, email: email, copy: copy }) })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); });
+    }
+    req.then(function(){ f.hidden = true; thanks.hidden = false; if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'book-waitlist-join', event: true }); })
+       .catch(function(){ btn.disabled = false; btn.textContent = 'Join the Waitlist'; fail('Something went wrong. Please try again, or email {{ site.public_email }}.'); });
+  });
+})();
+</script>
