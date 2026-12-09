@@ -132,7 +132,7 @@ when her only weapon
 fear god,
 	for vengeance is hers,
 		we say,
-our wine
+our communion wine
 	a sacred blood
 		of terror
 
