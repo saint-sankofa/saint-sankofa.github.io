@@ -78,6 +78,15 @@ where the high heat
 		burns the bitter blood
 			out of everything
 
+long after the plates are scraped
+	and the house goes quiet,
+one woman stays
+	in a lone chair
+under the single bulb
+	that hangs above the table,
+holding the whole family
+	in the cup of her hands
+
 
 in this house,
 	in our home,

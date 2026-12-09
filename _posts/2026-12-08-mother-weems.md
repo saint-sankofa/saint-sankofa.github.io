@@ -53,7 +53,10 @@ cornrowed confusion
 
 you show up for sunday dinner
 	when mother weems
-		says the table is set.
+		says the table is set
+and pulls the chain
+	on the one light
+		hanging over it.
 
 you lay your body prostrate
 	on greasy linoleum,
