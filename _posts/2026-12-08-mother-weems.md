@@ -59,7 +59,9 @@ and pulls the chain
 		hanging over it.
 
 you lay your body prostrate
-	on greasy linoleum,
+	on greasy linoleum
+the way the faithful fall
+	before an altar,
 pick up plastic plates
 	with the residue
 		of last night's fried food.
