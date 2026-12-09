@@ -33,6 +33,13 @@ layout: default
   <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.youtube or page.audio or page.video %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
     {{ content }}
   </div>
+  {% if page.book_sample %}
+  <aside class="book-sample-note">
+    <p class="book-sample-kicker">From the book</p>
+    <p>This poem appears in <em>Outside of Honor: Black Motherverse &amp; Queer Black Boyspeak</em>, coming January 2027.</p>
+    <a class="book-sample-link" href="{{ '/merch/outside-of-honor/' | relative_url }}">Join the waitlist &rarr;</a>
+  </aside>
+  {% endif %}
   {% if page.categories contains 'journal' %}{% unless page.youtube or page.video %}
   <img class="signature journal-signature" src="{{ '/assets/img/signature.png' | relative_url }}" alt="Signature of Tariq Toussaint Sankofa" width="1200" height="579" loading="lazy">
   {% endunless %}{% endif %}

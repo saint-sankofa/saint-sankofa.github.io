@@ -1255,3 +1255,9 @@ html, body { overflow-x: clip; }
 @media (max-width: 780px) { .book-product { grid-template-columns: 1fr; gap: 28px; } }
 .merch-wl-btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
 .book-form[hidden] { display: none; }
+
+/* Book sample note on poems that appear in Outside of Honor */
+.book-sample-note { max-width: 520px; margin: 48px auto 0; padding: 22px 26px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 16px/1.6 var(--serif); color: var(--white-dim); }
+.book-sample-note p { margin: 0 0 10px; }
+.book-sample-kicker { font: 400 11px/1 'Oswald', var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.book-sample-link { display: inline-block; margin-top: 4px; font: 400 12px/1 'Oswald', var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
