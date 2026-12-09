@@ -12,7 +12,7 @@ in Kabul
 	the meat of her breast will feed wild animals,
 little more than a meal,
 	but she is prepared
-		as a national meal —
+		as a national dish —
 a political feast
 	for lesser men than her,
 salivating mouths
