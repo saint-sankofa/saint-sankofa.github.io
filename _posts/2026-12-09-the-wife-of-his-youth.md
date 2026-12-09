@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "lavender"
+title: "the wife of his youth"
 date: 2026-12-09 03:20:00 -0500
 categories: [poetry]
 image: /assets/img/poems/lavender.webp
