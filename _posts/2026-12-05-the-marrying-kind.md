@@ -3,6 +3,7 @@ layout: post
 title: "the marrying kind"
 date: 2026-12-05 10:00:00 -0500
 categories: [poetry]
+book_sample: true
 image: /assets/img/poems/the-marrying-kind.webp
 image_alt: "An older Black woman with silver hair, half human and half glowing violet alien, against a black background"
 ---
