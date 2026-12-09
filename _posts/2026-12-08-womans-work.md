@@ -63,10 +63,9 @@ leave her in heat-seared streets,
 		carrion
 for razor-blade beaks
 	who fly in
-		on F-16 Falcons
-with heat,
-	seeking meat
-to keep their feasts flowing
+		on heat-seeking F-16 Falcons,
+hungry for flesh
+	to keep their feasts flowing
 	with dishes
 		of blackened crisps
 			of hope
