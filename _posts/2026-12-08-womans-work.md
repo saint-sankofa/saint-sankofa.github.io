@@ -84,7 +84,7 @@ once a judge,
 		a dreaming spirit
 teeming with an abundance
 	of progressive cells,
-she is made a sexton,
+she is made a scullery maid,
 	her books burned in high piles —
 		mountainous monuments
 			to her defeat,
