@@ -98,12 +98,10 @@ and with pride,
 		on a barely-there budget.
 
 you thank god for the table,
-	the condition and the kitchen,
-presence and absence,
-	gut-busting emotional nourishment,
+	for presence and absence,
 hard conversation,
 	repast and ritual,
-come-to-jesus meetings,
+come-to-jesus meetings
 	and card games that last
 		as long as love allows.
 
