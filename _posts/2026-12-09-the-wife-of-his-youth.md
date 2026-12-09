@@ -5,7 +5,7 @@ date: 2026-12-09 03:20:00 -0500
 categories: [poetry]
 image: /assets/img/poems/lavender.webp
 image_wide: true
-image_alt: "A sparse, drooping spruce drawn in gold and teal stands in a stand against a starry night, hung with a few hollow gold-rimmed ornaments under an unlit star; fallen needles, a cracked ornament and a sprig of lavender lie on the floor"
+image_alt: "Two cyborg alien newlyweds, both in wedding gowns and veils, stand at a gold altar arch wreathed in lavender; one wears a long beard that pours down the bodice of the gown; urns of lavender flank them and petals cover the aisle under a starry sky"
 ---
 <pre class="poem-spaced">
 make me a baby
