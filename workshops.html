@@ -200,7 +200,8 @@ og_image: /assets/img/og/workshops.jpg
 <script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
 (function(){
-  if(!document.getElementById('ws-form')) return;
+  /* old sign-up form only renders when there's no Square link */
+  if(document.getElementById('ws-form')){
   if(/[?&]registered=1/.test(location.search)){
     document.getElementById('ws-form').hidden=true; document.getElementById('ws-thanks').hidden=false;
     var picked=''; try{ picked=sessionStorage.getItem('ws-picked')||''; }catch(e){}
@@ -242,6 +243,7 @@ og_image: /assets/img/og/workshops.jpg
       form.dataset.ok='1'; form.submit();
     }).catch(function(){ form.dataset.ok='1'; form.submit(); });
   });
+  }
   var ROOM='https://simplysankofa.daily.co/Sankofa_Workshops';
   var HOST=(location.search.match(/[?&]host=([^&#]+)/)||[])[1]||'';
   if(HOST){
