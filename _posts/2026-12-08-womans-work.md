@@ -106,11 +106,7 @@ to give birth to a man
 	is a grievous moment
 		of mourning:
 it is the entrance of assault
-	into the world,
-and women weep
-	at the violence they give us
-		through the violence
-			of their maternity
+	into the world
 
 
 a woman's faith
@@ -136,12 +132,6 @@ when her only weapon
 fear god,
 	for vengeance is hers,
 		we say,
-then turn
-	and shred our gods
-		to micro-meals of halal —
-our bibs made of skin,
-	utensils forged
-		from old-world belief,
 our wine
 	a sacred blood
 		of terror
