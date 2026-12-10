@@ -157,12 +157,6 @@
   status: available
   price: "$45"
   url: "https://square.link/u/tjmeNl71"
-- name: "The Sankofa Survival Guide: 30 Days to Change"
-  image: ../aliens/poetry.webp
-  blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
-  status: coming-soon
-  price: ""
-  url: ""
 - name: "Sankofa Fisherman Beanie (Script)"
   image: sankofa-beanie-script.webp
   photo: true
@@ -183,3 +177,9 @@
   status: available
   price: "$30"
   url: "https://sankofa-services.square.site/product/sankofa-fisherman-beanie-block-/RSBBKR4APS4XAVV643M6BIG7"
+- name: "The Sankofa Survival Guide: 30 Days to Change"
+  image: ../aliens/poetry.webp
+  blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
+  status: coming-soon
+  price: ""
+  url: ""
