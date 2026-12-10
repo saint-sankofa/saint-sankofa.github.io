@@ -13,6 +13,7 @@ og_image: /assets/img/og/merch.jpg
 <p class="cypher-intro">Carry a little of the Juke Joint with you. Every purchase helps keep the poetry, the music, and the Cypher free. <strong>Mugs, tumblers (including the new Sankofa pattern collection), the Alien Nation tee, the Alien Nation sweatshirt and Simply Sankofa hoodie (each in black or gold) are here</strong>, and more is on the way.</p>
 <div class="merch-ship">
   <p><strong>Made just for you.</strong> Every piece is printed to order the moment you buy it, not pulled off a warehouse shelf. That means less waste, and it means a little patience: please allow <strong>about 1 to 2 weeks</strong> for your order to arrive (a bit longer around the holidays). Good things take time. That's the Sankofa way.</p>
+  <p><strong>One cart for everything.</strong> Tap <strong>Add to Cart</strong> on as many pieces as you like (pick your size there), then check out once. <a href="https://sankofa-services.square.site/s/cart" target="sankofa-shop" rel="noopener">View your cart</a></p>
   <p><strong>We ship worldwide.</strong> Shipping is $5 per order in the U.S. and $15 per order anywhere else. Just pick your country at checkout. International orders usually arrive in <strong>2 to 4 weeks</strong>, and your country may add import tax or customs fees on delivery.</p>
 </div>
 
@@ -31,7 +32,7 @@ og_image: /assets/img/og/merch.jpg
     <div class="merch-foot">
       {% if m.status == 'available' and m.url != '' %}
         <span class="merch-price">{{ m.price }}</span>
-        <a class="btn" href="{{ m.url }}" target="_blank" rel="noopener">Buy</a>
+        <a class="btn" href="{{ m.url }}" target="sankofa-shop" rel="noopener">Add to Cart</a>
       {% elsif m.status == 'waitlist' %}
         <span class="merch-price">{{ m.price }}</span>
         <a class="btn merch-wl-btn" href="{{ m.page | relative_url }}">Join Waitlist</a>
