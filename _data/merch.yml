@@ -158,6 +158,26 @@
   status: available
   price: "$45"
   url: "https://sankofa-services.square.site/product/simply-sankofa-hoodie-gold-/ZRHCK3ST5CSMA2H7K6DU2UV3"
+- name: "Sankofa Fisherman Beanie (Script)"
+  image: sankofa-beanie-script.webp
+  photo: true
+  gallery:
+    - sankofa-beanie-script.webp
+    - sankofa-beanie-script-design.webp
+  blurb: "Wear the return. Black ribbed-knit fisherman beanie with the gold Sankofa heart circle and \"Sankofa\" in gold script, embroidered across the cuff. One size fits most."
+  status: available
+  price: "$30"
+  url: "https://sankofa-services.square.site/product/sankofa-fisherman-beanie-script-/IKB3K6JXSPZDTQE6XDW26KNX"
+- name: "Sankofa Fisherman Beanie (Block)"
+  image: sankofa-beanie-block.webp
+  photo: true
+  gallery:
+    - sankofa-beanie-block.webp
+    - sankofa-beanie-block-design.webp
+  blurb: "The same black fisherman beanie with SANKOFA in clean gold capitals beside the Sankofa heart circle, embroidered across the cuff. One size fits most."
+  status: available
+  price: "$30"
+  url: "https://sankofa-services.square.site/product/sankofa-fisherman-beanie-block-/OQWC3APELYZSZ3OWD3I26QZ2"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
