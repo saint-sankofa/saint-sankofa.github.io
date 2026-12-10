@@ -1,4 +1,5 @@
 # Merch items. When a product is ready, set status: available, add a price, and paste the store link into url.
+# Store links point to the Square Online shop (one cart for all items): https://sankofa-services.square.site
 - name: "Outside of Honor"
   image: outside-of-honor-cream-portrait.webp
   photo: true
@@ -34,7 +35,7 @@
   blurb: "Your morning coffee, served with a side of soul. Glossy black 11 oz mug with the gold Sankofa heart on one side and \"Simply Sankofa\" on the other."
   status: available
   price: "$20"
-  url: "https://square.link/u/InribLaV"
+  url: "https://sankofa-services.square.site/product/simply-sankofa-black-mug-11-oz-/6QC4UTLAIKQQP4NA6ZUE4YPA"
 - name: "Simply Sankofa Travel Tumbler"
   image: simply-sankofa-tumbler-logo.webp
   photo: true
@@ -44,7 +45,7 @@
   blurb: "Take a little soul on the road. Black 20 oz stainless steel tumbler with lid and metal straw, gold Sankofa heart on one side and \"Simply Sankofa\" on the other."
   status: available
   price: "$32"
-  url: "https://square.link/u/YhdH9jb7"
+  url: "https://sankofa-services.square.site/product/simply-sankofa-travel-tumbler-20-oz-/QUYB6SFFBAYT3WKN3SE3ICI6"
 - name: "Sankofa Pattern Tumbler (Black)"
   image: sankofa-pattern-tumbler-black.webp
   gallery:
@@ -57,7 +58,7 @@
   blurb: "Black on black, all the way around. Matte black 20 oz stainless steel tumbler covered in glossy black Sankofa hearts, alternating right side up and upside down, with the Simply Sankofa logo in gold and teal at the base. Lid and metal straw included."
   status: available
   price: "$32"
-  url: "https://square.link/u/FwuTY1Jr"
+  url: "https://sankofa-services.square.site/product/sankofa-pattern-tumbler-black-20-oz-/HALDCCRHNUM7CEKOVSC5H64F"
 - name: "Sankofa Pattern Tumbler (Black & Gold)"
   image: sankofa-pattern-tumbler-gold.webp
   gallery:
@@ -70,7 +71,7 @@
   blurb: "The same all-over pattern in gold. Matte black 20 oz stainless steel tumbler covered in gold Sankofa hearts, with the Simply Sankofa logo in gold and teal. Lid and metal straw included."
   status: available
   price: "$32"
-  url: "https://square.link/u/HISqI8QX"
+  url: "https://sankofa-services.square.site/product/sankofa-pattern-tumbler-black-gold-20-oz-/ISIGBNZ7SHL2RFUPFFA2KN35"
 - name: "Sankofa Pattern Mug (Charcoal)"
   image: sankofa-pattern-mug-charcoal.webp
   gallery:
@@ -83,7 +84,7 @@
   blurb: "Your morning ritual, wrapped in Sankofa. Glossy black 11 oz mug covered in charcoal Sankofa hearts, alternating up and down, with the Simply Sankofa logo in gold and teal."
   status: available
   price: "$20"
-  url: "https://square.link/u/mntGyBfh"
+  url: "https://sankofa-services.square.site/product/sankofa-pattern-mug-charcoal-11-oz-/UWQFL7KCTDYMGDAODPAHNMWL"
 - name: "Sankofa Pattern Mug (Black & Gold)"
   image: sankofa-pattern-mug-gold.webp
   gallery:
@@ -96,7 +97,7 @@
   blurb: "Gold Sankofa hearts all the way around a glossy black 11 oz mug, alternating up and down, with the Simply Sankofa logo in gold and teal."
   status: available
   price: "$20"
-  url: "https://square.link/u/RqKAXWoj"
+  url: "https://sankofa-services.square.site/product/sankofa-pattern-mug-black-gold-11-oz-/LZCQOPFEIXAONPRFSVNVNB3O"
 - name: "Alien Nation Tee"
   image: alien-nation-tee.webp
   photo: true
@@ -108,7 +109,7 @@
   blurb: "For the outsiders and the otherworldly, the ones who were never meant to fit in. Soft black tee with \"ALIEN NATION\" in teal over the gold Sankofa heart. Sizes XS to 5XL ($28 for XS to XL; larger sizes $30 to $36)."
   status: available
   price: "$28"
-  url: "https://square.link/u/PCD3ge37"
+  url: "https://sankofa-services.square.site/product/alien-nation-tee/OKAHHXNUOTZHNFYIZMQ74A4V"
 - name: "Alien Nation Sweatshirt"
   image: alien-nation-sweatshirt.webp
   photo: true
@@ -120,7 +121,7 @@
   blurb: "The Sankofa heart drawn as an alien face, gold and teal inside a gold ring, with SIMPLY Sankofa beneath it. Warm black crewneck, sizes S to 5XL ($38 for S to XL; larger sizes $40 to $46)."
   status: available
   price: "$38"
-  url: "https://square.link/u/sVhzV5TD"
+  url: "https://sankofa-services.square.site/product/alien-nation-sweatshirt/4RBOVOFWD75O4VQ2CECRDLMQ"
 - name: "Simply Sankofa Hoodie"
   image: simply-sankofa-hoodie.webp
   photo: true
@@ -132,7 +133,7 @@
   blurb: "SIMPLY Sankofa in gold script across the chest, with teal accents. Cozy black pullover hoodie with a front pocket, sizes S to 5XL ($45 for S to XL; larger sizes $47 to $53)."
   status: available
   price: "$45"
-  url: "https://square.link/u/MG0HNNDv"
+  url: "https://sankofa-services.square.site/product/simply-sankofa-hoodie/HRHDGE32WVDKQ2QMGQOIQNGF"
 - name: "Alien Nation Sweatshirt (Gold)"
   image: alien-nation-sweatshirt-gold.webp
   photo: true
@@ -144,7 +145,7 @@
   blurb: "The Sankofa heart drawn as an alien face in black line with teal eyes, inside a thin ring, with SIMPLY Sankofa beneath it. Warm gold crewneck, sizes S to 3XL ($38 for S to XL; $40 for 2XL, $42 for 3XL)."
   status: available
   price: "$38"
-  url: "https://square.link/u/mO1OENkG"
+  url: "https://sankofa-services.square.site/product/alien-nation-sweatshirt-gold-/H5ALQXZN5S6U2DV6I6ORCDGO"
 - name: "Simply Sankofa Hoodie (Gold)"
   image: simply-sankofa-hoodie-gold.webp
   photo: true
@@ -156,7 +157,7 @@
   blurb: "SIMPLY Sankofa in black script across the chest, with teal accents. Cozy gold pullover hoodie with a front pocket, sizes S to 5XL ($45 for S to XL; larger sizes $47 to $53)."
   status: available
   price: "$45"
-  url: "https://square.link/u/tjmeNl71"
+  url: "https://sankofa-services.square.site/product/simply-sankofa-hoodie-gold-/ZRHCK3ST5CSMA2H7K6DU2UV3"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
