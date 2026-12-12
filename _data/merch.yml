@@ -146,6 +146,16 @@
   status: available
   price: "$38"
   url: "https://sankofa-services.square.site/product/alien-nation-sweatshirt-gold-/H5ALQXZN5S6U2DV6I6ORCDGO"
+- name: "Sankofa Pattern Sweatshirt"
+  image: sankofa-pattern-sweatshirt.webp
+  photo: true
+  gallery:
+    - sankofa-pattern-sweatshirt.webp
+    - sankofa-pattern-sweatshirt-2.webp
+  blurb: "A framed panel of gold Sankofa symbols, each one turned up, then down, with SIMPLY SANKOFA set beneath. Warm black crewneck, sizes S to 5XL ($38 for S to XL; larger sizes $40 to $46)."
+  status: available
+  price: "$38"
+  url: "https://sankofa-services.square.site/product/sankofa-pattern-sweatshirt/HKQS7M2ESD5NPM27LRULJC3U"
 - name: "Simply Sankofa Hoodie (Gold)"
   image: simply-sankofa-hoodie-gold.webp
   photo: true
