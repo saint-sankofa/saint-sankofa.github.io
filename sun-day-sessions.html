@@ -52,6 +52,12 @@ description: "Sun-Day Sessions: a weekly spiritual deep-dive into healing, pract
   <p class="ws-reg-intro">A new session every Sunday at 10:00 AM Eastern.</p>
   {% assign sessions = site.categories['sun-day'] %}
   {% if sessions and sessions.size > 0 %}
+  {% assign latest = sessions | first %}
+  <a class="sun-empty sun-latest" href="{{ latest.url | relative_url }}">
+    <p class="kicker">{% if sessions.size == 1 %}First light{% else %}New this Sunday{% endif %}</p>
+    <h2>{% if sessions.size == 1 %}The First Sun-Day Session Is Here{% else %}{{ latest.title }}{% endif %}</h2>
+    <p>{% if sessions.size == 1 %}{{ latest.title }} · {% endif %}{{ latest.date | date: '%A, %B %-d, %Y' }} · Watch now ▶</p>
+  </a>
   <div class="video-grid">
     {% for v in sessions %}
     <a class="video-card" href="{{ v.url | relative_url }}">
