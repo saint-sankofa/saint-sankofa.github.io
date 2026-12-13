@@ -1,4 +1,9 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-13
+  title: "The first Sun-Day Session is here"
+  text: "Don't Make the Memory, a weekly look into the light. New sessions every Sunday at 10 AM Eastern."
+  link: /sun-day-sessions/
+  link_text: "Watch now"
 - date: 2026-12-03
   title: "Open House Cypher — Friday, Dec. 18"
   text: "Our first Cypher: 7–9 PM Eastern. Theme: “Looking Back.” Everyone's welcome. Bring a poem or just come listen."
