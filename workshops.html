@@ -154,7 +154,7 @@ og_image: /assets/img/og/workshops.jpg
   <div class="ws-thanks" id="ws-thanks" hidden>
     <h3>You're registered. ◆</h3>
     <p>Last step: send your <strong>$35</strong> tuition via Cash App by the 15th of the month before your workshop. Put your name and "Workshop" in the note.</p>
-    <a class="btn" href="https://cash.app/$Tariq43/35" target="_blank" rel="noopener">Pay $35 · $Tariq43</a>
+    <a class="btn" href="https://cash.app/$simplysankofa/35" target="_blank" rel="noopener">Pay $35 · $simplysankofa</a>
     <div class="ws-thanks-cal" id="ws-thanks-cal" hidden>
       <p>Put your workshop on your calendar:</p>
       <a class="btn btn-ghost" id="ws-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
@@ -188,7 +188,7 @@ og_image: /assets/img/og/workshops.jpg
         {% for w in site.data.workshops %}{% assign wd = w.date | date: '%Y-%m-%d' %}{% if wd >= today %}<option value="{{ wd }}" data-label="{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET">{{ w.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET</option>{% endif %}{% endfor %}
       </select>
     </label>
-    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $35, paid via Cash App to $Tariq43 by the 15th of the month before my workshop, and that seats are limited to 10.</label>
+    <label class="cs-consent full"><input type="checkbox" name="tuition_agreement" value="Agreed" required>I understand tuition is $35, paid via Cash App to $simplysankofa by the 15th of the month before my workshop, and that seats are limited to 10.</label>
     <button class="btn full" type="submit">Register</button>
   </form>
 </section>
