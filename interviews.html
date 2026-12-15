@@ -53,6 +53,7 @@ description: "Alien-Nation Interviews: one-on-one conversations with poets about
     <p class="kicker"><span class="ani-dot"></span>Transmission {{ forloop.rindex | prepend: '0' | slice: -2, 2 }}{% if first.recorded %} · Recorded {{ first.recorded | date: '%B %-d, %Y' }}{% endif %}</p>
     <h3 class="iv-convo-guest">{{ first.guest }}</h3>
     {% if first.guest_note %}<p class="iv-convo-note">{{ first.guest_note }}{% if first.guest_url %} · <a href="{{ first.guest_url }}" target="_blank" rel="noopener">{{ first.guest_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}</p>{% endif %}
+    {% assign noted = parts | where_exp: "p", "p.tech_note" %}{% if noted.size > 0 %}<p class="iv-tech-note">A few early Wi-Fi hiccups in this one (the video freezes for a moment in Parts 1 and 2), but the conversation was too good not to share.</p>{% endif %}
     {% if parts.size > 1 %}<p class="iv-convo-count">The full conversation, in {{ parts.size }} parts</p>{% endif %}
     <div class="video-grid">
       {% for v in parts %}
