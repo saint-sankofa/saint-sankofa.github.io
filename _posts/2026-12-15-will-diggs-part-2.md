@@ -10,6 +10,7 @@ guest: Will Diggs
 guest_note: "Poet and co-editor-in-chief of Mouthful of Salt"
 guest_url: https://diggablepoetry.com
 recorded: 2026-12-14
+tech_note: "A few early Wi-Fi hiccups in this one (the video freezes for a moment here and there), but the conversation was too good not to share."
 part: 2
 parts: 4
 description: "Alien-Nation Interviews with Will Diggs, Part 2 of 4: One Star Review Night."

@@ -23,6 +23,7 @@ layout: default
     {% assign vert = page.vertical %}
     {% if vert == nil and page.categories contains 'social' %}{% assign vert = true %}{% endif %}
     {% include youtube.html id=page.youtube title=page.title vertical=vert %}
+    {% if page.tech_note %}<p class="iv-tech-note">{{ page.tech_note }}</p>{% endif %}
   {% endif %}
   {% if page.video %}
     <div class="video-frame video-frame--vertical video-frame--native">
