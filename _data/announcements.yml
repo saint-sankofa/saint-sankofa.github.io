@@ -1,4 +1,9 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-15
+  title: "The first Alien-Nation Interview is here"
+  text: "Poet and editor Will Diggs on rejection, taste, slam, and why poetry saved his life. The full conversation, in four parts."
+  link: /interviews/
+  link_text: "Watch now"
 - date: 2026-12-13
   title: "The first Sun-Day Session is here"
   text: "Don't Make the Memory, a weekly look into the light. New sessions every Sunday at 10 AM Eastern."

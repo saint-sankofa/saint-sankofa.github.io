@@ -33,6 +33,7 @@ layout: default
   <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.youtube or page.audio or page.video %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
     {{ content }}
   </div>
+  {% if page.interview %}{% include interview-parts.html %}{% endif %}
   {% if page.book_sample %}
   <aside class="book-sample-note">
     <p class="book-sample-kicker">From the book</p>
