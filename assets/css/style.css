@@ -1288,3 +1288,5 @@ html, body { overflow-x: clip; }
 .iv-parts li a:hover { color: var(--gold); }
 .iv-parts li.is-here a { color: var(--teal); }
 .iv-all { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+.iv-tech-note { font-style: italic; font-size: 14px; color: var(--white-dim); max-width: 620px; margin: 10px auto 0; text-align: center; line-height: 1.55; }
