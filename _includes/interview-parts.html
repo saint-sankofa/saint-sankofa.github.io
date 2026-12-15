@@ -1,0 +1,11 @@
+{%- assign ivparts = site.categories['interviews'] | where: "interview", page.interview | sort: "part" -%}
+<aside class="iv-series">
+  <p class="iv-series-kicker">Alien-Nation Interviews · Part {{ page.part }} of {{ page.parts }}</p>
+  <p class="iv-guest">Guest: <strong>{{ page.guest }}</strong>{% if page.guest_note %} · {{ page.guest_note }}{% endif %}{% if page.guest_url %} · <a href="{{ page.guest_url }}" target="_blank" rel="noopener">{{ page.guest_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}</p>
+  <ol class="iv-parts">
+    {%- for p in ivparts %}
+    <li{% if p.url == page.url %} class="is-here" aria-current="page"{% endif %}><a href="{{ p.url | relative_url }}"><span>Part {{ p.part }}</span>{{ p.title }}</a></li>
+    {%- endfor %}
+  </ol>
+  <a class="iv-all" href="{{ '/interviews/' | relative_url }}">All transmissions &rarr;</a>
+</aside>

@@ -1263,3 +1263,28 @@ html, body { overflow-x: clip; }
 .book-sample-note p { margin: 0 0 10px; }
 .book-sample-kicker { font: 400 11px/1 'Oswald', var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
 .book-sample-link { display: inline-block; margin-top: 4px; font: 400 12px/1 'Oswald', var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+
+/* Alien-Nation Interviews: conversations in parts */
+.iv-convo { text-align: center; margin-bottom: 54px; }
+.iv-convo .kicker { color: var(--white-dim); }
+.iv-convo .ani-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); margin-right: 8px; vertical-align: 1px; }
+.iv-convo-guest { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--gold); margin: 0 0 6px; }
+.iv-convo-note { color: var(--white-dim); margin: 0 0 4px; }
+.iv-convo-note a, .iv-guest a { color: var(--teal); }
+.iv-convo-count { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--teal); margin: 14px 0 26px; }
+.iv-convo .video-grid { text-align: left; }
+.iv-part { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--teal); margin: 12px 0 0; }
+.iv-part + h3 { margin-top: 4px; }
+.iv-chapters { list-style: none; padding: 0; margin: 22px 0 0; font-size: .92em; }
+.iv-chapters li { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--white-dim); }
+.iv-chapters span { display: inline-block; min-width: 3.6em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.iv-series { border: 1px solid rgba(43,179,168,.35); background: rgba(43,179,168,.04); padding: 22px 24px; margin: 34px 0 10px; }
+.iv-series-kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
+.iv-guest { color: var(--white-dim); margin: 0 0 14px; }
+.iv-guest strong { color: var(--gold); font-weight: 400; }
+.iv-parts { list-style: none; padding: 0; margin: 0 0 14px; }
+.iv-parts li a { display: block; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); color: var(--white); }
+.iv-parts li a span { display: inline-block; min-width: 5em; color: var(--gold); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.iv-parts li a:hover { color: var(--gold); }
+.iv-parts li.is-here a { color: var(--teal); }
+.iv-all { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
