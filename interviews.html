@@ -46,16 +46,26 @@ description: "Alien-Nation Interviews: one-on-one conversations with poets about
   <h2 class="ws-h">Transmissions</h2>
   {% assign eps = site.categories['interviews'] %}
   {% if eps and eps.size > 0 %}
-  <div class="video-grid">
-    {% for v in eps %}
-    <a class="video-card" href="{{ v.url | relative_url }}">
-      <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
-      <h3>{{ v.title }}</h3>
-      <p class="pl-date">{{ v.date | date: '%B %-d, %Y' }}</p>
-      {% assign cap = v.content | strip_html | strip %}{% if cap != '' %}<p class="vc-caption">{{ cap | truncatewords: 28 }}</p>{% endif %}
-    </a>
-    {% endfor %}
+  {% assign convos = eps | group_by: "interview" %}
+  {% for c in convos %}
+  {% assign parts = c.items | sort: "part" %}{% assign first = parts | first %}
+  <div class="iv-convo">
+    <p class="kicker"><span class="ani-dot"></span>Transmission {{ forloop.rindex | prepend: '0' | slice: -2, 2 }}{% if first.recorded %} · Recorded {{ first.recorded | date: '%B %-d, %Y' }}{% endif %}</p>
+    <h3 class="iv-convo-guest">{{ first.guest }}</h3>
+    {% if first.guest_note %}<p class="iv-convo-note">{{ first.guest_note }}{% if first.guest_url %} · <a href="{{ first.guest_url }}" target="_blank" rel="noopener">{{ first.guest_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}</p>{% endif %}
+    {% if parts.size > 1 %}<p class="iv-convo-count">The full conversation, in {{ parts.size }} parts</p>{% endif %}
+    <div class="video-grid">
+      {% for v in parts %}
+      <a class="video-card" href="{{ v.url | relative_url }}">
+        <div class="thumb"><img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+        {% if v.part %}<p class="iv-part">Part {{ v.part }}</p>{% endif %}
+        <h3>{{ v.title }}</h3>
+        {% assign cap = v.content | split: '<ul' | first | strip_html | strip %}{% if cap != '' %}<p class="vc-caption">{{ cap | truncatewords: 28 }}</p>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
   </div>
+  {% endfor %}
   {% else %}
   <div class="ani-empty">
     <p class="kicker"><span class="ani-dot"></span>Signal detected</p>
