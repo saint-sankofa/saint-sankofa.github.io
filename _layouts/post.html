@@ -13,7 +13,9 @@ layout: default
     {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
   </header>
 
-  {% if page.image %}
+  {% if page.loop_video %}
+    <figure class="post-image post-image--wide post-image--loop"><video src="{{ page.loop_video | relative_url }}"{% if page.poster %} poster="{{ page.poster | relative_url }}"{% endif %} autoplay muted loop playsinline disablepictureinpicture aria-label="{{ page.image_alt | default: '' | escape }}"></video></figure>
+  {% elsif page.image %}
     <figure class="post-image{% if page.image_wide %} post-image--wide{% endif %}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
   {% endif %}
   {% if page.audio %}
