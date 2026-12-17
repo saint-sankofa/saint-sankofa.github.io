@@ -136,5 +136,6 @@ intro: true
   {% assign contact = site.public_email | default: site.email %}{% if contact %}<p class="contact-line"><span class="contact-label">CONTACT</span> <a href="mailto:{{ contact }}">{{ contact }}</a></p>{% endif %}
   {% if site.instagram %}<p class="contact-line"><span class="contact-label">INSTAGRAM</span> <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">@{{ site.instagram }}</a></p>{% endif %}
   <p class="contact-line"><span class="contact-label">SUPPORT</span> <a href="https://cash.app/$simplysankofa" target="_blank" rel="noopener">$simplysankofa</a> <span class="muted">on Cash App</span></p>
+  <p class="contact-line"><span class="contact-label">VENMO</span> <a href="https://venmo.com/u/{{ site.venmo }}" target="_blank" rel="noopener">@{{ site.venmo }}</a></p>
   <p class="contact-line"><span class="contact-label">ZELLE</span> {% include zelle.html style="inline" %} <span class="muted">tap to copy</span></p>
 </section>
