@@ -1292,3 +1292,14 @@ html, body { overflow-x: clip; }
 .iv-all { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 
 .iv-tech-note { font-style: italic; font-size: 14px; color: var(--white-dim); max-width: 620px; margin: 10px auto 0; text-align: center; line-height: 1.55; }
+
+/* Zelle tap-to-copy (tips/donations) */
+.zelle-copy { position: relative; cursor: pointer; font-family: inherit; }
+.zelle-copy::after { content: "Copied. Send it in your bank's Zelle"; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; background: var(--black-2); color: var(--teal); border: 1px solid var(--teal); padding: 5px 10px; font: 500 12px var(--sans); letter-spacing: .03em; text-transform: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.zelle-copy.is-copied::after { opacity: 1; }
+.zelle-inline { background: none; border: 0; padding: 0; color: var(--gold); font-size: inherit; text-decoration: underline; text-decoration-color: rgba(201,162,39,.45); text-underline-offset: 3px; }
+.zelle-inline:hover { color: var(--teal); }
+.support-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.zelle-hint { display: block; margin-top: 10px; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.zelle-addr { text-transform: none; letter-spacing: .02em; }
+.zelle-inline::after { bottom: auto; top: calc(100% + 6px); left: 0; transform: none; }
