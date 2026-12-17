@@ -1,6 +1,6 @@
 ---
 layout: post
-title: '"Deliver Me"'
+title: "DELIVER ME"
 subtitle: "Written & Performed by Tariq Saint-Sankofa"
 date: 2026-12-04 16:16:00 -0500
 categories: [music]
