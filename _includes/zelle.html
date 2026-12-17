@@ -1,0 +1,14 @@
+{%- comment -%} Zelle tip option. Zelle has no pay link, so this copies the address. include.style: "button" (default) or "inline". Tips/donations only. {%- endcomment -%}
+{%- if include.style == "inline" -%}
+<button type="button" class="zelle-copy zelle-inline" data-copy="{{ site.zelle }}" aria-label="Copy Zelle address {{ site.zelle }}">{{ site.zelle }}</button>
+{%- else -%}
+<button type="button" class="btn btn-ghost zelle-copy" data-copy="{{ site.zelle }}" aria-label="Copy Zelle address {{ site.zelle }}">Give via Zelle · <span class="zelle-addr">{{ site.zelle }}</span></button>
+{%- endif -%}
+<script>
+if(!window.__zelleCopy){window.__zelleCopy=1;document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.zelle-copy'); if(!b) return;
+  var t=b.getAttribute('data-copy'), done=function(){ b.classList.add('is-copied'); clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('is-copied');},1800); };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(done,fb); } else fb();
+  function fb(){ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(a); done(); }
+});}
+</script>
