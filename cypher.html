@@ -32,6 +32,12 @@ og_image: /assets/img/og/cypher.jpg
     <label class="cy-music"><input type="checkbox" id="cypher-music"> Music mode <span>(full stereo sound for music or instruments; turns off speech filters, so wear headphones)</span></label>
   </div>
   <div class="cypher-frame" id="cypher-frame"></div>
+  <div class="cy-fx" id="cy-fx" aria-hidden="true"></div>
+  <div class="cy-fxbar" id="cy-fxbar" hidden>
+    <button type="button" data-fx="boom" title="Explosion (everyone sees it)" aria-label="Send an explosion">💥</button>
+    <button type="button" data-fx="ship" title="Spaceship fly-by (everyone sees it)" aria-label="Send a spaceship fly-by">🛸</button>
+    <button type="button" data-fx="alien" title="Alien drop-in (everyone sees it)" aria-label="Send an alien">👽</button>
+  </div>
 </div>
 <div class="cypher-tools">
   <button type="button" id="cypher-theater">Expand</button>
@@ -166,6 +172,37 @@ og_image: /assets/img/og/cypher.jpg
   var musicBox=document.getElementById('cypher-music'), mPref=null;
   try{ mPref=localStorage.getItem('cy-music'); }catch(e){}
   musicBox.checked = mPref ? mPref==='1' : !!HOST;
+  /* Reactions: explosion + spaceship, shown over the stage for everyone (Daily app messages) */
+  var fxLayer=document.getElementById('cy-fx'), fxbar=document.getElementById('cy-fxbar'), lastFx=0;
+  var SHIP='<svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="cyd" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#d9fffb"/><stop offset="1" stop-color="#2bb3a8" stop-opacity=".85"/></radialGradient><linearGradient id="cyh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dd8a"/><stop offset=".55" stop-color="#c9a227"/><stop offset="1" stop-color="#5e4a0e"/></linearGradient></defs><path d="M70 44 Q100 4 130 44 Z" fill="url(#cyd)"/><ellipse cx="100" cy="50" rx="92" ry="17" fill="url(#cyh)"/><ellipse cx="100" cy="45" rx="62" ry="6" fill="#0b0b0b" opacity=".35"/><g fill="#9ff5ec"><circle cx="38" cy="54" r="4"/><circle cx="68" cy="58" r="4"/><circle cx="100" cy="60" r="4"/><circle cx="132" cy="58" r="4"/><circle cx="162" cy="54" r="4"/></g><path d="M80 66 L66 88 L134 88 L120 66 Z" fill="#9ff5ec" opacity=".18"/></svg>';
+  var ALIEN='<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="cya" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#bff7ef"/><stop offset=".6" stop-color="#2bb3a8"/><stop offset="1" stop-color="#11564f"/></radialGradient></defs><path d="M44 22 Q36 6 28 4" stroke="#c9a227" stroke-width="3" fill="none"/><circle cx="27" cy="4" r="4" fill="#e2c56b"/><path d="M76 22 Q84 6 92 4" stroke="#c9a227" stroke-width="3" fill="none"/><circle cx="93" cy="4" r="4" fill="#e2c56b"/><path d="M60 16 C100 16 112 48 104 74 C96 102 74 124 60 124 C46 124 24 102 16 74 C8 48 20 16 60 16 Z" fill="url(#cya)"/><path d="M26 62 C30 48 46 50 54 66 C50 80 32 80 26 62 Z" fill="#050505"/><path d="M94 62 C90 48 74 50 66 66 C70 80 88 80 94 62 Z" fill="#050505"/><ellipse cx="38" cy="61" rx="4" ry="3" fill="#fff" opacity=".85"/><ellipse cx="78" cy="61" rx="4" ry="3" fill="#fff" opacity=".85"/><path d="M50 98 Q60 106 70 98" stroke="#0b3b36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 124 L36 150 L84 150 L80 124 Z" fill="#c9a227" opacity=".9"/></svg>';
+  function playFx(kind){
+    if(!fxLayer || fxLayer.childElementCount>=5) return;
+    var el=document.createElement('div'), life;
+    if(kind==='boom'){
+      el.className='cy-boom';
+      el.style.left=(22+Math.random()*56)+'%'; el.style.top=(22+Math.random()*46)+'%';
+      var h='<i class="b-flash"></i><i class="b-ring"></i><i class="b-ring b-ring2"></i>';
+      for(var i=0;i<16;i++){ h+='<i class="b-spark" style="--a:'+(i*22.5+Math.random()*12)+'deg;--d:'+(70+Math.random()*50)+'%"></i>'; }
+      el.innerHTML=h+'<b class="b-emoji">💥</b>'; life=1500;
+    } else if(kind==='alien'){
+      el.className='cy-alien';
+      el.style.left=(18+Math.random()*64)+'%';
+      el.innerHTML='<span class="a-beam"></span><span class="a-body">'+ALIEN+'</span>'; life=3000;
+    } else {
+      el.className='cy-ship'+(Math.random()<.5?' rev':'');
+      el.style.top=(10+Math.random()*50)+'%';
+      el.innerHTML='<span class="s-trail"></span><span class="s-body">'+SHIP+'</span>'; life=3000;
+    }
+    fxLayer.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, life);
+  }
+  fxbar.addEventListener('click', function(e){
+    var b=e.target.closest('[data-fx]'); if(!b) return;
+    var now=Date.now(); if(now-lastFx<1200) return; lastFx=now;
+    playFx(b.dataset.fx);
+    try{ if(call) call.sendAppMessage({ ssfx:b.dataset.fx }, '*'); }catch(err){}
+  });
   document.getElementById('cypher-join').addEventListener('click', function(){
     if(call) return;
     var music=musicBox.checked;
@@ -190,7 +227,9 @@ og_image: /assets/img/og/cypher.jpg
     }
     call.join(HOST ? { url: ROOM, token: decodeURIComponent(HOST) } : { url: ROOM });
     door.style.display='none';
-    call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
+    call.on('joined-meeting', function(){ fxbar.hidden=false; });
+    call.on('app-message', function(e){ try{ var k=e&&e.data&&e.data.ssfx; if(k==='boom'||k==='ship'||k==='alien') playFx(k); }catch(err){} });
+    call.on('left-meeting', function(){ fxbar.hidden=true; call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
   });
   var th=document.getElementById('cypher-theater');
   th.addEventListener('click', function(){
