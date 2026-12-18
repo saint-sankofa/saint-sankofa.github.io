@@ -365,6 +365,38 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cypher-door .cy-music { font-size: 13px; color: var(--white-dim); max-width: 420px; cursor: pointer; line-height: 1.4; }
 .cypher-door .cy-music input { accent-color: var(--gold, #c9a227); vertical-align: -2px; margin-right: 4px; }
 .cypher-door .cy-music span { opacity: .75; }
+/* Cypher reactions (explosion / spaceship) */
+.cy-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.cy-fxbar { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 8px; }
+.cy-fxbar[hidden] { display: none; }
+.cy-fxbar button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(201,162,39,.6); background: rgba(5,5,5,.72); font-size: 20px; line-height: 1; cursor: pointer; padding: 0; transition: transform .15s, border-color .15s; }
+.cy-fxbar button:hover { transform: scale(1.12); border-color: var(--gold); }
+.cy-boom { position: absolute; width: min(34%, 44vh); aspect-ratio: 1; transform: translate(-50%,-50%); }
+.cy-boom i, .cy-boom b { position: absolute; left: 50%; top: 50%; }
+.cy-boom .b-flash { width: 100%; height: 100%; margin: -50% 0 0 -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0, #ffe9a8 18%, #f0a020 38%, rgba(201,62,20,.55) 56%, transparent 70%); animation: cyFlash 1.1s ease-out forwards; }
+.cy-boom .b-ring { width: 100%; height: 100%; margin: -50% 0 0 -50%; border-radius: 50%; border: 4px solid #e2c56b; box-shadow: 0 0 24px #c9a227, inset 0 0 18px #2bb3a8; animation: cyRing 1s ease-out forwards; }
+.cy-boom .b-ring2 { border-color: #2bb3a8; animation-delay: .12s; opacity: 0; }
+.cy-boom .b-spark { width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 10px #f0a020, 0 0 4px #fff; animation: cySpark 1.2s cubic-bezier(.15,.7,.3,1) forwards; }
+.cy-boom .b-emoji { font-size: min(9vw, 13vh); line-height: 1; font-weight: 400; transform: translate(-50%,-50%); animation: cyPop 1.3s ease-out forwards; }
+@keyframes cyFlash { 0% { transform: scale(.1); opacity: 1; } 35% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes cyRing { 0% { transform: scale(.15); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes cySpark { 0% { transform: rotate(var(--a)) translateX(0); opacity: 1; } 100% { transform: rotate(var(--a)) translateX(calc(var(--d) * 2.2)); opacity: 0; } }
+@keyframes cyPop { 0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; } 18% { transform: translate(-50%,-50%) scale(1.25); opacity: 1; } 70% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.1); opacity: 0; } }
+.cy-ship { position: absolute; left: 0; width: min(20%, 30vh); animation: cyFly 2.9s cubic-bezier(.45,.05,.55,.95) forwards; }
+.cy-ship .s-body { display: block; animation: cyBob .6s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px rgba(43,179,168,.8)); }
+.cy-ship .s-body svg { display: block; width: 100%; height: auto; }
+.cy-ship .s-trail { position: absolute; right: 70%; top: 48%; width: 160%; height: 10%; border-radius: 6px; background: linear-gradient(90deg, transparent, rgba(43,179,168,.15) 40%, rgba(226,197,107,.75)); filter: blur(2px); }
+.cy-ship.rev { animation-name: cyFlyRev; }
+.cy-ship.rev .s-trail { right: auto; left: 70%; background: linear-gradient(270deg, transparent, rgba(43,179,168,.15) 40%, rgba(226,197,107,.75)); }
+@keyframes cyFly { 0% { transform: translate(-130%, 30%) rotate(8deg); } 50% { transform: translate(calc(50vw - 50%), -20%) rotate(-4deg); } 100% { transform: translate(calc(100vw + 30%), 10%) rotate(6deg); } }
+@keyframes cyFlyRev { 0% { transform: translate(calc(100vw + 30%), 30%) rotate(-8deg); } 50% { transform: translate(calc(50vw - 50%), -20%) rotate(4deg); } 100% { transform: translate(-130%, 10%) rotate(-6deg); } }
+.cy-alien { position: absolute; bottom: 0; width: min(13%, 24vh); transform: translateX(-50%); }
+.cy-alien .a-beam { position: absolute; left: -60%; right: -60%; bottom: 0; height: 120vh; max-height: 260%; background: linear-gradient(0deg, rgba(226,197,107,.5), rgba(43,179,168,.18) 60%, transparent); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); animation: cyBeam 2.9s ease-in-out forwards; opacity: 0; }
+.cy-alien .a-body { display: block; position: relative; animation: cyRise 2.9s cubic-bezier(.3,.1,.3,1) forwards; filter: drop-shadow(0 0 14px rgba(43,179,168,.9)); }
+.cy-alien .a-body svg { display: block; width: 100%; height: auto; }
+@keyframes cyBeam { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes cyRise { 0% { transform: translateY(110%) scale(.7); opacity: 0; } 25% { transform: translateY(-40%) scale(1); opacity: 1; } 35% { transform: translateY(-35%) rotate(-6deg); } 45% { transform: translateY(-40%) rotate(6deg); } 55% { transform: translateY(-38%) rotate(-4deg); } 70% { transform: translateY(-42%) rotate(0); opacity: 1; } 100% { transform: translateY(-260%) scale(.4); opacity: 0; } }
+@keyframes cyBob { from { margin-top: -4px; } to { margin-top: 4px; } }
 .cypher-tools { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
 .cypher-tools button { background: transparent; border: 1px solid var(--line); color: var(--white-dim); font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
   padding: 9px 14px; cursor: pointer; }
