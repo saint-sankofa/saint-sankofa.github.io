@@ -29,6 +29,7 @@ og_image: /assets/img/og/cypher.jpg
     <h2>Enter the Cypher</h2>
     <p>Your browser will ask to use your camera and microphone.</p>
     <button class="btn" id="cypher-join" type="button">Step Inside</button>
+    <label class="cy-music"><input type="checkbox" id="cypher-music"> Music mode <span>(full stereo sound for music or instruments; turns off speech filters, so wear headphones)</span></label>
   </div>
   <div class="cypher-frame" id="cypher-frame"></div>
 </div>
@@ -160,16 +161,33 @@ og_image: /assets/img/og/cypher.jpg
   if(HOST){ document.querySelector('#cypher-door h2').textContent='Host Entrance'; document.getElementById('cypher-join').textContent='Open the Room'; }
   var stage=document.getElementById('cypher-stage'), door=document.getElementById('cypher-door'),
       holder=document.getElementById('cypher-frame'), call=null;
+  /* Music mode: no echo cancel / noise suppression / auto gain, 256 kbps stereo (like Zoom's original sound) */
+  var MUSIC_AUDIO={ echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:{ ideal:2 } };
+  var musicBox=document.getElementById('cypher-music'), mPref=null;
+  try{ mPref=localStorage.getItem('cy-music'); }catch(e){}
+  musicBox.checked = mPref ? mPref==='1' : !!HOST;
   document.getElementById('cypher-join').addEventListener('click', function(){
     if(call) return;
-    call = window.DailyIframe.createFrame(holder, {
+    var music=musicBox.checked;
+    try{ localStorage.setItem('cy-music', music?'1':'0'); }catch(e){}
+    var opts={
       showLeaveButton: true, showFullscreenButton: true,
       iframeStyle: { width:'100%', height:'100%', border:'0' },
       theme: { colors: {
         accent:'#c9a227', accentText:'#0b0b0b', background:'#0b0b0b', backgroundAccent:'#161616',
         baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
         mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
-    });
+    };
+    if(music){
+      opts.dailyConfig={ micAudioMode:'music' };
+      opts.inputSettings={ audio:{ processor:{ type:'none' }, settings:MUSIC_AUDIO } };
+    }
+    call = window.DailyIframe.createFrame(holder, opts);
+    if(music){
+      call.on('joined-meeting', function(){
+        try{ call.updateInputSettings({ audio:{ processor:{ type:'none' }, settings:MUSIC_AUDIO } }).catch(function(){}); }catch(e){}
+      });
+    }
     call.join(HOST ? { url: ROOM, token: decodeURIComponent(HOST) } : { url: ROOM });
     door.style.display='none';
     call.on('left-meeting', function(){ call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
