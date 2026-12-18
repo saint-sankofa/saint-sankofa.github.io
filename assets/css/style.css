@@ -365,6 +365,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cypher-door .cy-music { font-size: 13px; color: var(--white-dim); max-width: 420px; cursor: pointer; line-height: 1.4; }
 .cypher-door .cy-music input { accent-color: var(--gold, #c9a227); vertical-align: -2px; margin-right: 4px; }
 .cypher-door .cy-music span { opacity: .75; }
+.cy-brand { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: url(/assets/img/cypher-overlay-logo.png) center 10px / auto clamp(60px, 11%, 110px) no-repeat, url(/assets/img/cypher-overlay-corners.png) center / 100% 100% no-repeat; opacity: .9; }
 /* Cypher reactions (explosion / spaceship) */
 .cy-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
 .cy-fxbar { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 8px; }
