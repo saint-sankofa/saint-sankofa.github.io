@@ -362,6 +362,9 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cypher-door h2 { font-family: 'Oswald', var(--sans); font-weight: 200; letter-spacing: .3em; text-transform: uppercase; font-size: 26px; margin: 0; }
 .cypher-door p { margin: 0; color: var(--white-dim); font-size: 14px; max-width: 420px; }
 .cypher-door .btn { cursor: pointer; font-family: var(--sans); }
+.cypher-door .cy-music { font-size: 13px; color: var(--white-dim); max-width: 420px; cursor: pointer; line-height: 1.4; }
+.cypher-door .cy-music input { accent-color: var(--gold, #c9a227); vertical-align: -2px; margin-right: 4px; }
+.cypher-door .cy-music span { opacity: .75; }
 .cypher-tools { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
 .cypher-tools button { background: transparent; border: 1px solid var(--line); color: var(--white-dim); font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
   padding: 9px 14px; cursor: pointer; }
