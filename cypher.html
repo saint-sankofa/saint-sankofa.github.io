@@ -62,11 +62,16 @@ og_image: /assets/img/og/cypher.jpg
     <button type="button" class="cy-sndtoggle" id="cy-sndtoggle" title="Host sound board (everyone hears these)" aria-expanded="false">🔊</button>
     <div class="cy-sndpanel" id="cy-sndpanel" hidden>
       <button type="button" data-snd="applause">👏 Applause</button>
-      <button type="button" data-snd="laser">⚡ Laser</button>
-      <button type="button" data-snd="boom">💥 Explosion</button>
-      <button type="button" data-snd="gong">🔔 Gong</button>
-      <button type="button" data-snd="horn">📯 Air Horn</button>
-      <button type="button" data-snd="whoosh">🛸 Whoosh</button>
+      <button type="button" data-snd="air-horn">📯 Air Horn</button>
+      <button type="button" data-snd="reggae-horn">🎺 Reggae Horn</button>
+      <button type="button" data-snd="explosion">💥 Explosion</button>
+      <button type="button" data-snd="bomb-horn">💣 Bomb + Horn</button>
+      <button type="button" data-snd="gunshot">🔫 Gunshot</button>
+      <button type="button" data-snd="machine-gun">🔫 Machine Gun</button>
+      <button type="button" data-snd="police-siren">🚨 Police Siren</button>
+      <button type="button" data-snd="siren">🚨 Siren</button>
+      <button type="button" data-snd="fahhh">😩 Fahhh</button>
+      <button type="button" data-snd="voice">🎙 Voice</button>
       <button type="button" class="cy-rec" id="cy-rec">⏺ Record 1080p</button>
     </div>
   </div>
@@ -227,51 +232,14 @@ og_image: /assets/img/og/cypher.jpg
   });
   /* Host sound board: sounds made in the browser (no audio files), host-only, everyone hears them */
   var SFX=(function(){
-    var ctx=null, master=null;
-    function init(){ try{ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC(); master=ctx.createGain(); master.gain.value=.55; master.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); if(!applauseReq) loadApplause(); }catch(e){ return null; } return ctx; }
-    var applauseBuf=null, applauseReq=false;
-    function loadApplause(){ applauseReq=true; try{ fetch('/assets/audio/sfx/applause.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res,rej){ var pr=ctx.decodeAudioData(ab,res,rej); if(pr&&pr.then) pr.then(res,rej); }); }).then(function(b){ applauseBuf=b; }).catch(function(){ applauseReq=false; }); }catch(e){ applauseReq=false; } }
-    function noise(sec){ var n=Math.floor(ctx.sampleRate*sec), b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1; return b; }
-    function env(g,t,a,peak,dec){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec); }
-    var S={
-      applause:function(t){ if(!applauseBuf) return; var src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=applauseBuf; g.gain.value=1.3;
-          src.connect(g); g.connect(master); src.start(t); },
-      laser:function(t){ for(var k=0;k<3;k++){ var st=t+k*.17, o=ctx.createOscillator(), g=ctx.createGain(); o.type='sawtooth';
-          o.frequency.setValueAtTime(2400,st); o.frequency.exponentialRampToValueAtTime(180,st+.22); env(g,st,.005,.35,.22);
-          o.connect(g); g.connect(master); o.start(st); o.stop(st+.3); } },
-      boom:function(t){ var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=noise(2.6);
-          f.type='lowpass'; f.frequency.setValueAtTime(2200,t); f.frequency.exponentialRampToValueAtTime(60,t+2.2); env(g,t,.01,1,2.4);
-          src.connect(f); f.connect(g); g.connect(master); src.start(t);
-          var o=ctx.createOscillator(), g2=ctx.createGain(); o.frequency.setValueAtTime(90,t); o.frequency.exponentialRampToValueAtTime(30,t+1.2); env(g2,t,.01,.9,1.3);
-          o.connect(g2); g2.connect(master); o.start(t); o.stop(t+1.5); },
-      gong:function(t){ [[110,1],[220.5,.5],[331.7,.35],[467,.25],[612,.15]].forEach(function(p){ var o=ctx.createOscillator(), g=ctx.createGain();
-          o.frequency.value=p[0]; env(g,t,.015,.35*p[1],4.5); o.connect(g); g.connect(master); o.start(t); o.stop(t+5); }); },
-      horn:function(t){ /* DJ air horn: brassy clipped saws, rapid stutter blasts then a long one, with dub echo */
-          var curve=new Float32Array(1024); for(var i=0;i<1024;i++){ var x=i/511.5-1; curve[i]=Math.tanh(x*9); }
-          var sh=ctx.createWaveShaper(); sh.curve=curve; sh.oversample='4x';
-          var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=350;
-          var f1=ctx.createBiquadFilter(); f1.type='peaking'; f1.frequency.value=1150; f1.Q.value=2; f1.gain.value=8;
-          var f2=ctx.createBiquadFilter(); f2.type='peaking'; f2.frequency.value=2700; f2.Q.value=2.5; f2.gain.value=6;
-          var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7000;
-          var out=ctx.createGain(); out.gain.value=.26;
-          var dl=ctx.createDelay(1); dl.delayTime.value=.19; var fb=ctx.createGain(); fb.gain.value=.38; var wet=ctx.createGain(); wet.gain.value=.5;
-          sh.connect(hp); hp.connect(f1); f1.connect(f2); f2.connect(lp); lp.connect(out); out.connect(master);
-          out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
-          var blasts=[[0,.11],[.14,.11],[.28,.11],[.42,.11],[.56,.75]];
-          blasts.forEach(function(b){ var st=t+b[0], en=st+b[1];
-            [[440,0,.6],[443,0,.6],[880,-6,.3],[660,-12,.2]].forEach(function(v){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sawtooth';
-              o.frequency.setValueAtTime(v[0]*1.06,st); o.frequency.exponentialRampToValueAtTime(v[0],st+.03);
-              o.frequency.setValueAtTime(v[0],Math.max(st+.03,en-.09)); o.frequency.exponentialRampToValueAtTime(v[0]*.86,en);
-              o.detune.value=v[1];
-              g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(v[2],st+.008); g.gain.setValueAtTime(v[2],en-.025); g.gain.exponentialRampToValueAtTime(.0001,en);
-              o.connect(g); g.connect(sh); o.start(st); o.stop(en+.02); }); });
-          setTimeout(function(){ try{ out.disconnect(); wet.disconnect(); fb.disconnect(); }catch(e){} }, 4000); },
-      whoosh:function(t){ var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=noise(1.8);
-          f.type='bandpass'; f.Q.value=3; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3000,t+.8); f.frequency.exponentialRampToValueAtTime(400,t+1.6);
-          g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.9,t+.8); g.gain.exponentialRampToValueAtTime(.0001,t+1.7);
-          src.connect(f); f.connect(g); g.connect(master); src.start(t); }
-    };
-    return { init:init, play:function(k){ if(!S[k] || !init()) return; try{ S[k](ctx.currentTime+.03); }catch(e){} } };
+    var FILES={ applause:1, 'air-horn':1, 'reggae-horn':1, explosion:1, 'bomb-horn':1, gunshot:1, 'machine-gun':1, 'police-siren':1, siren:1, fahhh:1, voice:1 };
+    var ctx=null, master=null, bufs={}, loading={};
+    function load(k){ if(loading[k]) return; loading[k]=1;
+      try{ fetch('/assets/audio/sfx/'+k+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res,rej){ var pr=ctx.decodeAudioData(ab,res,rej); if(pr&&pr.then) pr.then(res,rej); }); }).then(function(b){ bufs[k]=b; if(loading[k]===2) play(k); loading[k]=3; }).catch(function(){ loading[k]=0; }); }catch(e){ loading[k]=0; } }
+    function init(){ try{ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC(); master=ctx.createGain(); master.gain.value=.8; var lim=ctx.createDynamicsCompressor(); lim.threshold.value=-6; lim.knee.value=3; lim.ratio.value=12; lim.attack.value=.003; lim.release.value=.25; master.connect(lim); lim.connect(ctx.destination); for(var k in FILES) load(k); } if(ctx.state==='suspended') ctx.resume(); }catch(e){ return null; } return ctx; }
+    function play(k){ if(!FILES[k] || !init()) return; var b=bufs[k]; if(!b){ if(loading[k]===1) loading[k]=2; else load(k); return; }
+      try{ var src=ctx.createBufferSource(); src.buffer=b; src.connect(master); src.start(ctx.currentTime+.02); }catch(e){} }
+    return { init:init, play:play };
   })();
   var sndbar=document.getElementById('cy-sndbar'), sndpanel=document.getElementById('cy-sndpanel'), sndtoggle=document.getElementById('cy-sndtoggle'), lastSnd=0;
   sndtoggle.addEventListener('click', function(){ var open=sndpanel.hidden; sndpanel.hidden=!open; sndtoggle.setAttribute('aria-expanded', open?'true':'false'); });
