@@ -149,7 +149,15 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .post-body.caption { font-family: var(--typewriter); font-size: 16px; line-height: 1.75; max-width: 38em; margin: 0 auto; }
 .post-body.poem p { margin: 0 0 1.4em; }
 .post-body blockquote { border-left: 2px solid var(--teal); margin: 1.5em 0; padding: .2em 0 .2em 1.2em; font-style: italic; }
-.like-row { display: flex; justify-content: center; margin-top: 48px; }
+.like-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 48px; }
+.share-box { position: relative; }
+.share-btn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 15px; color: #d9d6cf; background: #151515; border: 1px solid #c9a227; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.share-btn svg { width: 17px; height: 17px; color: #c9a227; }
+.share-btn:hover, .share-btn:focus-visible { color: #e2c56b; border-color: #e2c56b; }
+.share-menu { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 20; display: flex; flex-direction: column; min-width: 160px; background: #151515; border: 1px solid var(--line); }
+.share-menu[hidden] { display: none; }
+.share-menu a, .share-menu button { font: inherit; font-size: 15px; text-align: left; color: #d9d6cf; background: none; border: 0; padding: 10px 14px; cursor: pointer; word-break: break-all; }
+.share-menu a:hover, .share-menu button:hover { color: #c9a227; background: #1d1d1d; }
 .like-btn { font-size: 18px; }
 .post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 
