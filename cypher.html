@@ -18,7 +18,8 @@ og_image: /assets/img/og/cypher.jpg
 <section class="cy-feature">
   <p class="kicker">Next Cypher · Friday, January 15, 2027 · 7–9 PM Eastern</p>
   <h2>The Sankofa Cypher</h2>
-  <p class="cy-feature-cta"><a class="btn" href="#rsvp" data-rsvp="2027-01-15">RSVP for January</a></p>
+  <p class="cy-open-note">Free and open to everyone. No sign-up needed. Just show up.</p>
+  <p class="cy-feature-cta"><a class="btn" href="#wall">See who's pulling up</a></p>
   <p>Thank you to everyone who came through for our first night, the Open House Cypher. Missed it? <a href="{{ '/cypher/archive/open-house-cypher/' | relative_url }}">Watch the recording</a> in the Cypher Archive. Then pull up a chair for the next one. Bring a poem, a song, a piece of where you come from, or just come listen.</p>
 </section>
 
@@ -66,41 +67,32 @@ og_image: /assets/img/og/cypher.jpg
       <span class="ws-due">7–9 PM ET</span>
       {% if c.title %}<span class="cy-title">{{ c.title }}</span>{% endif %}
       {% if c.theme %}<span class="cy-theme">Theme: “{{ c.theme }}”</span>{% endif %}
-      {% unless dd < today %}<a class="rsvp-btn" href="#rsvp" data-rsvp="{{ dd }}">RSVP</a><div class="cal-wrap"><button type="button" class="cal-btn" data-kind="cypher" data-date="{{ dd }}" data-title="{% if c.title %}{{ c.title }} — {% endif %}Sankofa Cypher" data-desc="{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add to calendar</button></div>{% endunless %}
+      {% unless dd < today %}<div class="cal-wrap"><button type="button" class="cal-btn" data-kind="cypher" data-date="{{ dd }}" data-title="{% if c.title %}{{ c.title }} — {% endif %}Sankofa Cypher" data-desc="{% if c.theme %}Theme: {{ c.theme }}. {% endif %}Live poetry reading, 7–9 PM Eastern." data-url="{{ site.url }}/cypher/">＋ Add to calendar</button></div>{% endunless %}
     </div>
     {% endfor %}
   </div>
 </section>
 
-<section class="cypher-signup rsvp-box" id="rsvp">
-  <h3>RSVP</h3>
-  <p>Let us know you're coming so we can save you a seat at the mic.</p>
-  <div id="rsvp-thanks" hidden>
-    <p class="cs-thanks">You're on the list. See you in the Cypher. ◆</p>
-    <div class="ws-thanks-cal" id="rsvp-cal" hidden>
-      <p>Add it to your calendar:</p>
-      <a class="btn btn-ghost" id="rsvp-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
-      <button class="btn btn-ghost" id="rsvp-ical" type="button">Apple / Outlook</button>
-    </div>
+{% assign wall_next = nil %}{% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}{% unless wall_next %}{% assign wall_next = c %}{% endunless %}{% endunless %}{% endfor %}
+<section class="cy-wall" id="wall"{% if wall_next %} data-date="{{ wall_next.date | date: '%Y-%m-%d' }}"{% endif %} data-api="{{ site.cypher_wall_url }}">
+  <span id="rsvp" class="cy-wall-anchor"></span>
+  <p class="kicker">{% if wall_next %}{{ wall_next.date | date: '%A, %B %-d' }} · 7–9 PM Eastern{% endif %}</p>
+  <h3>Who's Pulling Up</h3>
+  <p class="cy-wall-lede"><strong>Open to all. No sign-up needed.</strong> Coming through? Leave your name on the wall.</p>
+  <div class="cy-wall-board" id="wall-board" aria-live="polite">
+    <p class="cy-wall-empty" id="wall-empty">The wall is waiting for its first name. Could be yours.</p>
   </div>
-  <form class="cs-form" id="rsvp-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" id="rsvp-subject" value="New Cypher RSVP">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ site.url }}/cypher/?rsvp=1#rsvp">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <input class="full" type="text" name="name" placeholder="Your name" required>
-    <input class="full" type="email" name="email" placeholder="Email (for a reminder — optional)">
-    <select class="full rsvp-select" name="cypher_date" id="rsvp-date" required>
-      <option value="" disabled selected>Which Cypher?</option>
-      {% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}<option value="{{ dd }}">{{ c.date | date: '%A, %B %-d, %Y' }} · 7–9 PM ET{% if c.title %} · {{ c.title }}{% endif %}</option>{% endunless %}{% endfor %}
-    </select>
-    <div class="cs-pref full" role="radiogroup" aria-label="Will you read?">
-      <label><input type="radio" name="plan" value="Reading" checked>I'll read a piece</label>
-      <label><input type="radio" name="plan" value="Listening">Just listening</label>
-      <label><input type="radio" name="plan" value="Not sure yet">Not sure yet</label>
-    </div>
-    <button class="btn full" type="submit">RSVP</button>
+  <p class="cy-wall-count" id="wall-count" hidden></p>
+  {% if site.cypher_wall_url and site.cypher_wall_url != "" %}
+  <form class="cy-wall-form" id="wall-form" autocomplete="off">
+    <input type="text" name="website" class="cy-wall-trap" tabindex="-1" aria-hidden="true">
+    <input type="text" name="name" id="wall-name" maxlength="30" placeholder="First name or alias" aria-label="First name or alias" required>
+    <label class="cy-wall-mic"><input type="checkbox" id="wall-mic"> I might bring a poem 🎤</label>
+    <button class="btn" type="submit" id="wall-go">Put me on the wall</button>
   </form>
+  <p class="cy-wall-msg" id="wall-msg" hidden></p>
+  {% endif %}
+  <p class="cy-wall-fine">First names or aliases only. The wall starts fresh after every Cypher. Want a reminder? <a href="#notify">Get the Call</a>.</p>
 </section>
 
 <section class="cypher-signup" id="notify">
@@ -144,23 +136,44 @@ og_image: /assets/img/og/cypher.jpg
 <script>
 (function(){
   if(/[?&]joined=1/.test(location.search)){ document.getElementById('cs-form').hidden=true; document.getElementById('cs-thanks').hidden=false; }
-  /* RSVP */
-  var rsel=document.getElementById('rsvp-date');
-  document.addEventListener('click',function(e){ var a=e.target.closest('[data-rsvp]'); if(a){ rsel.value=a.dataset.rsvp; } });
-  document.getElementById('rsvp-form').addEventListener('submit',function(){
-    var o=rsel.options[rsel.selectedIndex]; document.getElementById('rsvp-subject').value='Cypher RSVP — '+(o?o.text:'');
-    try{ sessionStorage.setItem('cy-rsvp', rsel.value); }catch(e){}
-  });
-  if(/[?&]rsvp=1/.test(location.search)){
-    document.getElementById('rsvp-form').hidden=true; document.getElementById('rsvp-thanks').hidden=false;
-    var rd=''; try{ rd=sessionStorage.getItem('cy-rsvp')||''; }catch(e){}
-    if(/^\d{4}-\d{2}-\d{2}$/.test(rd)){
-      var ev={kind:'cypher',date:rd,title:'Sankofa Cypher',desc:'Live poetry reading, 7–9 PM Eastern.',url:'{{ site.url }}/cypher/'};
-      document.getElementById('rsvp-gcal').href=SSCal.google(ev);
-      document.getElementById('rsvp-ical').onclick=function(){ SSCal.ics(ev); };
-      document.getElementById('rsvp-cal').hidden=false;
+  /* Who's Pulling Up wall */
+  (function(){
+    var wall=document.getElementById('wall'); if(!wall) return;
+    var API=wall.dataset.api, DATE=wall.dataset.date, board=document.getElementById('wall-board'),
+        empty=document.getElementById('wall-empty'), count=document.getElementById('wall-count'),
+        form=document.getElementById('wall-form'), msg=document.getElementById('wall-msg'), shown={};
+    if(!API||!DATE) return;
+    function key(n){ return n.toLowerCase(); }
+    function card(p,isNew){
+      var d=document.createElement('span'); d.className='cy-wall-card'+(isNew?' is-new':'');
+      d.style.setProperty('--tilt',((Math.random()*6)-3).toFixed(1)+'deg');
+      d.textContent=p.n; if(p.m){ var m=document.createElement('span'); m.className='cy-wall-micon'; m.textContent=' 🎤'; m.title='Might bring a poem'; d.appendChild(m); }
+      return d;
     }
-  }
+    function render(list,fresh){
+      list.forEach(function(p){ if(shown[key(p.n)]) return; shown[key(p.n)]=1; board.appendChild(card(p, fresh && key(p.n)===fresh)); });
+      var n=Object.keys(shown).length; empty.hidden=n>0;
+      if(n){ count.hidden=false; count.textContent=n===1?'1 name on the wall so far':n+' names on the wall so far'; }
+    }
+    function say(t){ msg.textContent=t; msg.hidden=false; }
+    fetch(API+'?date='+DATE).then(function(r){return r.json();}).then(function(d){ if(d&&d.ok) render(d.names||[]); }).catch(function(){});
+    var mine=''; try{ mine=localStorage.getItem('cy-wall-'+DATE)||''; }catch(e){}
+    if(mine&&form){ form.hidden=true; say("You're on the wall, "+mine+". See you there. ◆"); }
+    if(!form) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=document.getElementById('wall-name').value.replace(/\s+/g,' ').trim(), btn=document.getElementById('wall-go');
+      if(name.length<2){ say('Add at least two letters.'); return; }
+      btn.disabled=true; btn.textContent='Pinning…';
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({date:DATE,name:name,mic:document.getElementById('wall-mic').checked,website:form.website.value})})
+        .then(function(r){return r.json();}).then(function(d){
+          btn.disabled=false; btn.textContent='Put me on the wall';
+          if(d&&d.ok){ render(d.names||[],key(name)); form.hidden=true; try{ localStorage.setItem('cy-wall-'+DATE,name); }catch(e){} say("You're on the wall, "+name+". See you there. ◆"); }
+          else if(d&&d.error==='blocked'){ say("That name can't go on the wall. Try your first name or another alias."); }
+          else { say('Something slipped. Try again in a moment.'); }
+        }).catch(function(){ btn.disabled=false; btn.textContent='Put me on the wall'; say('Something slipped. Try again in a moment.'); });
+    });
+  })();
   var ROOM='https://simplysankofa.daily.co/Sankofa_Cypher';
   var HOST=(location.search.match(/[?&]host=([^&#]+)/)||[])[1]||'';
   if(HOST){ try{ sessionStorage.setItem('cy-host',HOST); }catch(e){} history.replaceState(null,'',location.pathname); }
