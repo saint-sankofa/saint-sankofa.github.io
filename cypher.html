@@ -15,21 +15,16 @@ og_image: /assets/img/og/cypher.jpg
 <p class="cypher-intro">A monthly gathering of writers, poets, and truth-tellers. Pull up a chair, <strong>bring a piece</strong>, and pass the mic. No downloads, no accounts — just your name, your camera, and your voice.</p>
 
 
-<section class="cy-feature">
-  <p class="kicker">Next Cypher · Friday, January 15, 2027 · 7–9 PM Eastern</p>
-  <h2>The Sankofa Cypher</h2>
-  <p class="cy-open-note">Free and open to everyone. No sign-up needed. Just show up.</p>
-  <p class="cy-feature-cta"><a class="btn" href="#wall">See who's pulling up</a></p>
-  <p>Thank you to everyone who came through for our first night, the Open House Cypher. Missed it? <a href="{{ '/cypher/archive/open-house-cypher/' | relative_url }}">Watch the recording</a> in the Cypher Archive. Then pull up a chair for the next one. Bring a poem, a song, a piece of where you come from, or just come listen.</p>
-</section>
-
 {% assign today = site.time | date: '%Y-%m-%d' %}
 {% assign wall_next = nil %}{% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}{% unless wall_next %}{% assign wall_next = c %}{% endunless %}{% endunless %}{% endfor %}
 <section class="cy-wall" id="wall"{% if wall_next %} data-date="{{ wall_next.date | date: '%Y-%m-%d' }}"{% endif %} data-api="{{ site.cypher_wall_url }}">
   <span id="rsvp" class="cy-wall-anchor"></span>
-  <p class="kicker">{% if wall_next %}{{ wall_next.date | date: '%A, %B %-d' }} · 7–9 PM Eastern{% endif %}</p>
+  {% if wall_next %}<p class="kicker">Next Cypher · {{ wall_next.date | date: '%A, %B %-d, %Y' }} · 7–9 PM Eastern</p>{% endif %}
+  <h2 class="cy-wall-title">The Sankofa Cypher</h2>
+  <p class="cy-open-note">Free and open to everyone. No sign-up needed. Just show up.</p>
+  <p class="cy-wall-thanks">Thank you to everyone who came through for our first night, the Open House Cypher. Missed it? <a href="{{ '/cypher/archive/open-house-cypher/' | relative_url }}">Watch the recording</a>. Then pull up a chair for the next one. Bring a poem, a song, a piece of where you come from, or just come listen.</p>
   <h3>Who's Pulling Up</h3>
-  <p class="cy-wall-lede"><strong>Open to all. No sign-up needed.</strong> Coming through? Leave your name on the wall.</p>
+  <p class="cy-wall-lede">Coming through? Leave your name on the wall.</p>
   <div class="cy-wall-board" id="wall-board" aria-live="polite">
     <p class="cy-wall-empty" id="wall-empty">The wall is waiting for its first name. Could be yours.</p>
   </div>
