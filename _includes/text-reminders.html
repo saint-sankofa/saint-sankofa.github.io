@@ -13,7 +13,7 @@ Shows only when site.text_reminders_url is set (Apps Script web app; script live
       <label><input type="checkbox" name="workshops"{% if tr_list == "workshops" %} checked{% endif %}>Workshops</label>
       <label><input type="checkbox" name="news"{% if tr_list == "news" %} checked{% endif %}>News &amp; announcements</label>
     </div>
-    <label class="cs-consent full"><input type="checkbox" name="consent" required>Yes, text me Simply Sankofa reminders and announcements at this number. Msg frequency varies, usually 2 to 6 a month. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. Consent is not a condition of any purchase. <a href="{{ '/sms/' | relative_url }}">Text terms &amp; privacy</a>.</label>
+    <label class="cs-consent full"><input type="checkbox" name="consent" required>Yes, text me Simply Sankofa reminders and announcements at this number. Msg frequency varies, usually 2 to 6 a month. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. Consent is not a condition of any purchase. <a href="{{ '/terms/' | relative_url }}">Terms</a> &amp; <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>.</label>
     <button class="btn full" type="submit">Text Me Reminders</button>
   </form>
   <p class="tr-msg" aria-live="polite" hidden></p>
