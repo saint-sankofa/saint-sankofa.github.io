@@ -33,6 +33,7 @@ og_image: /assets/img/og/cypher.jpg
   </div>
   <div class="cypher-frame" id="cypher-frame"></div>
   <div class="cy-brand" aria-hidden="true"></div>
+  <button type="button" class="cy-exitfs" id="cypher-exitfs">✕ Exit Full Screen</button>
   <div class="cy-fx" id="cy-fx" aria-hidden="true"></div>
   <div class="cy-fxbar" id="cy-fxbar" hidden>
     <button type="button" data-fx="boom" title="Explosion (everyone sees it)" aria-label="Send an explosion">💥</button>
@@ -209,7 +210,7 @@ og_image: /assets/img/og/cypher.jpg
     var music=musicBox.checked;
     try{ localStorage.setItem('cy-music', music?'1':'0'); }catch(e){}
     var opts={
-      showLeaveButton: true, showFullscreenButton: true,
+      showLeaveButton: true, showFullscreenButton: false,
       iframeStyle: { width:'100%', height:'100%', border:'0' },
       theme: { colors: {
         accent:'#c9a227', accentText:'#0b0b0b', background:'#0b0b0b', backgroundAccent:'#161616',
@@ -237,10 +238,16 @@ og_image: /assets/img/og/cypher.jpg
     var on=stage.classList.toggle('theater'); stage.style.height=''; th.textContent = on ? 'Shrink' : 'Expand';
     if(on) stage.scrollIntoView({behavior:'smooth', block:'start'});
   });
-  document.getElementById('cypher-full').addEventListener('click', function(){
-    if(document.fullscreenElement) document.exitFullscreen();
+  function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function exitFs(){ try{ if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){} }
+  var fullBtn=document.getElementById('cypher-full');
+  fullBtn.addEventListener('click', function(){
+    if(fsEl()) exitFs();
     else if(stage.requestFullscreen) stage.requestFullscreen();
     else if(stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
   });
+  document.getElementById('cypher-exitfs').addEventListener('click', exitFs);
+  function onFs(){ var on=!!fsEl(); stage.classList.toggle('is-fs', on); fullBtn.textContent = on ? 'Exit Full Screen' : 'Full Screen'; }
+  document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
 })();
 </script>
