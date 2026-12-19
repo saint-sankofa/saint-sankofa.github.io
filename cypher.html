@@ -246,22 +246,26 @@ og_image: /assets/img/og/cypher.jpg
           o.connect(g2); g2.connect(master); o.start(t); o.stop(t+1.5); },
       gong:function(t){ [[110,1],[220.5,.5],[331.7,.35],[467,.25],[612,.15]].forEach(function(p){ var o=ctx.createOscillator(), g=ctx.createGain();
           o.frequency.value=p[0]; env(g,t,.015,.35*p[1],4.5); o.connect(g); g.connect(master); o.start(t); o.stop(t+5); }); },
-      horn:function(t){ /* DJ air horn: detuned brassy saws, hard-clipped, short-short-long */
-          var curve=new Float32Array(1024); for(var i=0;i<1024;i++){ var x=i/511.5-1; curve[i]=Math.tanh(x*6); }
+      horn:function(t){ /* DJ air horn: brassy clipped saws, rapid stutter blasts then a long one, with dub echo */
+          var curve=new Float32Array(1024); for(var i=0;i<1024;i++){ var x=i/511.5-1; curve[i]=Math.tanh(x*9); }
           var sh=ctx.createWaveShaper(); sh.curve=curve; sh.oversample='4x';
-          var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=280;
-          var pk=ctx.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=2400; pk.Q.value=1.2; pk.gain.value=7;
-          var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6500;
-          var out=ctx.createGain(); out.gain.value=.32;
-          sh.connect(hp); hp.connect(pk); pk.connect(lp); lp.connect(out); out.connect(master);
-          var blasts=[[0,.16],[.22,.16],[.44,.95]];
+          var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=350;
+          var f1=ctx.createBiquadFilter(); f1.type='peaking'; f1.frequency.value=1150; f1.Q.value=2; f1.gain.value=8;
+          var f2=ctx.createBiquadFilter(); f2.type='peaking'; f2.frequency.value=2700; f2.Q.value=2.5; f2.gain.value=6;
+          var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7000;
+          var out=ctx.createGain(); out.gain.value=.26;
+          var dl=ctx.createDelay(1); dl.delayTime.value=.19; var fb=ctx.createGain(); fb.gain.value=.38; var wet=ctx.createGain(); wet.gain.value=.5;
+          sh.connect(hp); hp.connect(f1); f1.connect(f2); f2.connect(lp); lp.connect(out); out.connect(master);
+          out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
+          var blasts=[[0,.11],[.14,.11],[.28,.11],[.42,.11],[.56,.75]];
           blasts.forEach(function(b){ var st=t+b[0], en=st+b[1];
-            [[466,0],[469.5,0],[932,-4],[700,-10]].forEach(function(v){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sawtooth';
-              o.frequency.setValueAtTime(v[0]*.9,st); o.frequency.exponentialRampToValueAtTime(v[0],st+.035); o.frequency.setValueAtTime(v[0],en-.06); o.frequency.exponentialRampToValueAtTime(v[0]*.94,en);
-              o.detune.value=v[1]; var lv=v[0]>900?.35:(v[0]<800&&v[0]>600?.25:.6);
-              g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(lv,st+.012); g.gain.setValueAtTime(lv,en-.03); g.gain.exponentialRampToValueAtTime(.0001,en);
+            [[440,0,.6],[443,0,.6],[880,-6,.3],[660,-12,.2]].forEach(function(v){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sawtooth';
+              o.frequency.setValueAtTime(v[0]*1.06,st); o.frequency.exponentialRampToValueAtTime(v[0],st+.03);
+              o.frequency.setValueAtTime(v[0],Math.max(st+.03,en-.09)); o.frequency.exponentialRampToValueAtTime(v[0]*.86,en);
+              o.detune.value=v[1];
+              g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(v[2],st+.008); g.gain.setValueAtTime(v[2],en-.025); g.gain.exponentialRampToValueAtTime(.0001,en);
               o.connect(g); g.connect(sh); o.start(st); o.stop(en+.02); }); });
-          setTimeout(function(){ try{ out.disconnect(); }catch(e){} }, 2500); },
+          setTimeout(function(){ try{ out.disconnect(); wet.disconnect(); fb.disconnect(); }catch(e){} }, 4000); },
       whoosh:function(t){ var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=noise(1.8);
           f.type='bandpass'; f.Q.value=3; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3000,t+.8); f.frequency.exponentialRampToValueAtTime(400,t+1.6);
           g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.9,t+.8); g.gain.exponentialRampToValueAtTime(.0001,t+1.7);
