@@ -1,5 +1,5 @@
 <div class="share-box" data-url="{{ site.url }}{{ page.url }}" data-title="{{ page.title | escape }}{% if page.subtitle %} ({{ page.subtitle | escape }}){% endif %}">
-  <button type="button" class="share-btn" aria-label="Share this entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+  <button type="button" class="share-btn" aria-label="Share this post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
   <div class="share-menu" hidden>
     <a class="sh-email" href="#">✉ Email</a>
     <a class="sh-sms" href="#">💬 Text</a>
@@ -11,7 +11,7 @@
   var box = document.currentScript.previousElementSibling;
   var url = box.dataset.url, title = box.dataset.title;
   var btn = box.querySelector('.share-btn'), menu = box.querySelector('.share-menu');
-  var msg = title + ' from the Simply Sankofa journal: ' + url;
+  var msg = title + ' from Simply Sankofa: ' + url;
   box.querySelector('.sh-email').href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(msg);
   box.querySelector('.sh-sms').href = 'sms:?&body=' + encodeURIComponent(msg);
   box.querySelector('.sh-copy').addEventListener('click', function(){
