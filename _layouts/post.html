@@ -72,7 +72,7 @@ layout: default
       data-lyket-color-text="#d9d6cf"
       data-lyket-color-icon="#c9a227"
       data-lyket-color-highlight="#e2c56b"></div>
-    {% if page.categories contains 'journal' %}{% include share-button.html %}{% endif %}
+    {% if page.categories contains 'journal' or page.categories contains 'spoken-word' %}{% include share-button.html %}{% endif %}
   </div>
   <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
 
