@@ -5,7 +5,7 @@
 {% if include.intro %}{{ include.intro }}{% endif %}
 {% assign items = site.categories[sec.key] %}
 {% if items and items.size > 0 %}
-  {% assign media_count = 0 %}{% for it in items %}{% if it.youtube or it.audio or it.video %}{% assign media_count = media_count | plus: 1 %}{% endif %}{% endfor %}
+  {% assign media_count = 0 %}{% for it in items %}{% if it.youtube or it.bunny or it.audio or it.video %}{% assign media_count = media_count | plus: 1 %}{% endif %}{% endfor %}
   {% if include.grid and media_count == items.size %}
   <div class="video-grid{% if sec.vertical %} video-grid--vertical{% endif %}">
     {% for v in items %}

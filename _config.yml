@@ -17,6 +17,8 @@ workshop_seats: 10
 fastcomments_tenant: "hVoBIrBR8Cl"
 lyket_key: pt_27efb55ee006bcb63ed93e9b698018
 url: "https://simplysankofa.com"
+# Bunny Stream video library (video journal). Videos only play on simplysankofa.com.
+bunny_library: 847490
 baseurl: ""
 
 # Keep poem line breaks exactly as typed
