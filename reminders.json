@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /reminders.json
+---
+{% comment %}Read by the text-reminder script (Google Apps Script) to know when to send. Times are Eastern.{% endcomment %}
+{"events":[{% for c in site.data.cypher %}{"list":"cypher","date":"{{ c.date | date: '%Y-%m-%d' }}","start":"19:00","title":{{ c.title | default: "Sankofa Cypher" | jsonify }},"url":"simplysankofa.com/cypher"},{% endfor %}{% for w in site.data.workshops %}{"list":"workshops","date":"{{ w.date | date: '%Y-%m-%d' }}","start":"19:00","title":"Sankofa Workshop","url":"simplysankofa.com/workshops"}{% unless forloop.last %},{% endunless %}{% endfor %}]}
