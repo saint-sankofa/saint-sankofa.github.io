@@ -23,6 +23,29 @@ og_image: /assets/img/og/cypher.jpg
   <p>Thank you to everyone who came through for our first night, the Open House Cypher. Missed it? <a href="{{ '/cypher/archive/open-house-cypher/' | relative_url }}">Watch the recording</a> in the Cypher Archive. Then pull up a chair for the next one. Bring a poem, a song, a piece of where you come from, or just come listen.</p>
 </section>
 
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign wall_next = nil %}{% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}{% unless wall_next %}{% assign wall_next = c %}{% endunless %}{% endunless %}{% endfor %}
+<section class="cy-wall" id="wall"{% if wall_next %} data-date="{{ wall_next.date | date: '%Y-%m-%d' }}"{% endif %} data-api="{{ site.cypher_wall_url }}">
+  <span id="rsvp" class="cy-wall-anchor"></span>
+  <p class="kicker">{% if wall_next %}{{ wall_next.date | date: '%A, %B %-d' }} · 7–9 PM Eastern{% endif %}</p>
+  <h3>Who's Pulling Up</h3>
+  <p class="cy-wall-lede"><strong>Open to all. No sign-up needed.</strong> Coming through? Leave your name on the wall.</p>
+  <div class="cy-wall-board" id="wall-board" aria-live="polite">
+    <p class="cy-wall-empty" id="wall-empty">The wall is waiting for its first name. Could be yours.</p>
+  </div>
+  <p class="cy-wall-count" id="wall-count" hidden></p>
+  {% if site.cypher_wall_url and site.cypher_wall_url != "" %}
+  <form class="cy-wall-form" id="wall-form" autocomplete="off">
+    <input type="text" name="website" class="cy-wall-trap" tabindex="-1" aria-hidden="true">
+    <input type="text" name="name" id="wall-name" maxlength="30" placeholder="First name or alias" aria-label="First name or alias" required>
+    <label class="cy-wall-mic"><input type="checkbox" id="wall-mic"> I might bring a poem 🎤</label>
+    <button class="btn" type="submit" id="wall-go">Put me on the wall</button>
+  </form>
+  <p class="cy-wall-msg" id="wall-msg" hidden></p>
+  {% endif %}
+  <p class="cy-wall-fine">First names or aliases only. The wall starts fresh after every Cypher. Want a reminder? <a href="#notify">Get the Call</a>.</p>
+</section>
+
 <div class="cypher-stage" id="cypher-stage">
   <div class="cypher-door" id="cypher-door">
     <span class="door-mark">{% include sankofa-heart.svg %}</span>
@@ -71,28 +94,6 @@ og_image: /assets/img/og/cypher.jpg
     </div>
     {% endfor %}
   </div>
-</section>
-
-{% assign wall_next = nil %}{% for c in site.data.cypher %}{% assign dd = c.date | date: '%Y-%m-%d' %}{% unless dd < today %}{% unless wall_next %}{% assign wall_next = c %}{% endunless %}{% endunless %}{% endfor %}
-<section class="cy-wall" id="wall"{% if wall_next %} data-date="{{ wall_next.date | date: '%Y-%m-%d' }}"{% endif %} data-api="{{ site.cypher_wall_url }}">
-  <span id="rsvp" class="cy-wall-anchor"></span>
-  <p class="kicker">{% if wall_next %}{{ wall_next.date | date: '%A, %B %-d' }} · 7–9 PM Eastern{% endif %}</p>
-  <h3>Who's Pulling Up</h3>
-  <p class="cy-wall-lede"><strong>Open to all. No sign-up needed.</strong> Coming through? Leave your name on the wall.</p>
-  <div class="cy-wall-board" id="wall-board" aria-live="polite">
-    <p class="cy-wall-empty" id="wall-empty">The wall is waiting for its first name. Could be yours.</p>
-  </div>
-  <p class="cy-wall-count" id="wall-count" hidden></p>
-  {% if site.cypher_wall_url and site.cypher_wall_url != "" %}
-  <form class="cy-wall-form" id="wall-form" autocomplete="off">
-    <input type="text" name="website" class="cy-wall-trap" tabindex="-1" aria-hidden="true">
-    <input type="text" name="name" id="wall-name" maxlength="30" placeholder="First name or alias" aria-label="First name or alias" required>
-    <label class="cy-wall-mic"><input type="checkbox" id="wall-mic"> I might bring a poem 🎤</label>
-    <button class="btn" type="submit" id="wall-go">Put me on the wall</button>
-  </form>
-  <p class="cy-wall-msg" id="wall-msg" hidden></p>
-  {% endif %}
-  <p class="cy-wall-fine">First names or aliases only. The wall starts fresh after every Cypher. Want a reminder? <a href="#notify">Get the Call</a>.</p>
 </section>
 
 <section class="cypher-signup" id="notify">
