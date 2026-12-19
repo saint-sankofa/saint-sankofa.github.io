@@ -38,7 +38,7 @@ og_image: /assets/img/og/cypher.jpg
   </form>
   <p class="cy-wall-msg" id="wall-msg" hidden></p>
   {% endif %}
-  <p class="cy-wall-fine">First names or aliases only. The wall starts fresh after every Cypher. Want a reminder? <a href="#notify">Get the Call</a>.</p>
+  <p class="cy-wall-fine">First names or aliases only. The wall starts fresh after every Cypher. Want a reminder? <a href="#notify">Get the Call</a> by email or text.</p>
 </section>
 
 <div class="cypher-stage" id="cypher-stage">
@@ -129,6 +129,7 @@ og_image: /assets/img/og/cypher.jpg
     <button class="btn full" type="submit">Sign Me Up</button>
   </form>
   {% endif %}
+  {% include text-reminders.html list="cypher" %}
 </section>
 
 {% include reviews.html program="cypher" %}
