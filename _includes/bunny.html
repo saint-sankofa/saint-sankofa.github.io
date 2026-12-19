@@ -1,0 +1,9 @@
+{% comment %}Bunny Stream player. Usage: {% include bunny.html id=VIDEO_ID title="..." vertical=true %}{% endcomment %}
+<div class="video-frame{% if include.vertical %} video-frame--vertical{% endif %}">
+  <iframe
+    src="https://iframe.mediadelivery.net/embed/{{ site.bunny_library }}/{{ include.id }}?autoplay=false&amp;preload=true&amp;responsive=true"
+    title="{{ include.title | escape }}"
+    loading="lazy"
+    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen></iframe>
+</div>
