@@ -39,6 +39,18 @@ og_image: /assets/img/og/cypher.jpg
     <button type="button" data-fx="ship" title="Spaceship fly-by (everyone sees it)" aria-label="Send a spaceship fly-by">🛸</button>
     <button type="button" data-fx="alien" title="Alien drop-in (everyone sees it)" aria-label="Send an alien">👽</button>
   </div>
+  <div class="cy-sndbar" id="cy-sndbar" hidden>
+    <button type="button" class="cy-sndtoggle" id="cy-sndtoggle" title="Host sound board (everyone hears these)" aria-expanded="false">🔊</button>
+    <div class="cy-sndpanel" id="cy-sndpanel" hidden>
+      <button type="button" data-snd="applause">👏 Applause</button>
+      <button type="button" data-snd="laser">⚡ Laser</button>
+      <button type="button" data-snd="boom">💥 Explosion</button>
+      <button type="button" data-snd="gong">🔔 Gong</button>
+      <button type="button" data-snd="horn">📯 Horn</button>
+      <button type="button" data-snd="whoosh">🛸 Whoosh</button>
+      <button type="button" class="cy-rec" id="cy-rec">⏺ Record 1080p</button>
+    </div>
+  </div>
 </div>
 <div class="cypher-tools">
   <button type="button" id="cypher-theater">Expand</button>
@@ -204,8 +216,58 @@ og_image: /assets/img/og/cypher.jpg
     playFx(b.dataset.fx);
     try{ if(call) call.sendAppMessage({ ssfx:b.dataset.fx }, '*'); }catch(err){}
   });
+  /* Host sound board: sounds made in the browser (no audio files), host-only, everyone hears them */
+  var SFX=(function(){
+    var ctx=null, master=null;
+    function init(){ try{ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC(); master=ctx.createGain(); master.gain.value=.55; master.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); }catch(e){ return null; } return ctx; }
+    function noise(sec){ var n=Math.floor(ctx.sampleRate*sec), b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1; return b; }
+    function env(g,t,a,peak,dec){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec); }
+    var S={
+      applause:function(t){ var buf=noise(.08);
+        for(var i=0;i<170;i++){ var st=t+Math.pow(Math.random(),.8)*3.4, src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+          src.buffer=buf; f.type='bandpass'; f.frequency.value=900+Math.random()*1800; f.Q.value=.9;
+          var fade=st>t+2.6?.4:1; env(g,st,.002,(.25+Math.random()*.35)*fade,.05+Math.random()*.04);
+          src.connect(f); f.connect(g); g.connect(master); src.start(st); src.stop(st+.1); } },
+      laser:function(t){ for(var k=0;k<3;k++){ var st=t+k*.17, o=ctx.createOscillator(), g=ctx.createGain(); o.type='sawtooth';
+          o.frequency.setValueAtTime(2400,st); o.frequency.exponentialRampToValueAtTime(180,st+.22); env(g,st,.005,.35,.22);
+          o.connect(g); g.connect(master); o.start(st); o.stop(st+.3); } },
+      boom:function(t){ var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=noise(2.6);
+          f.type='lowpass'; f.frequency.setValueAtTime(2200,t); f.frequency.exponentialRampToValueAtTime(60,t+2.2); env(g,t,.01,1,2.4);
+          src.connect(f); f.connect(g); g.connect(master); src.start(t);
+          var o=ctx.createOscillator(), g2=ctx.createGain(); o.frequency.setValueAtTime(90,t); o.frequency.exponentialRampToValueAtTime(30,t+1.2); env(g2,t,.01,.9,1.3);
+          o.connect(g2); g2.connect(master); o.start(t); o.stop(t+1.5); },
+      gong:function(t){ [[110,1],[220.5,.5],[331.7,.35],[467,.25],[612,.15]].forEach(function(p){ var o=ctx.createOscillator(), g=ctx.createGain();
+          o.frequency.value=p[0]; env(g,t,.015,.35*p[1],4.5); o.connect(g); g.connect(master); o.start(t); o.stop(t+5); }); },
+      horn:function(t){ [440,554,659].forEach(function(fq){ var o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter(); o.type='sawtooth'; o.frequency.value=fq;
+          f.type='lowpass'; f.frequency.value=2600; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.04);
+          g.gain.setValueAtTime(.16,t+.32); g.gain.exponentialRampToValueAtTime(.0001,t+.42); g.gain.setValueAtTime(.0001,t+.5);
+          g.gain.exponentialRampToValueAtTime(.16,t+.54); g.gain.setValueAtTime(.16,t+1.2); g.gain.exponentialRampToValueAtTime(.0001,t+1.45);
+          o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+1.5); }); },
+      whoosh:function(t){ var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=noise(1.8);
+          f.type='bandpass'; f.Q.value=3; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3000,t+.8); f.frequency.exponentialRampToValueAtTime(400,t+1.6);
+          g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.9,t+.8); g.gain.exponentialRampToValueAtTime(.0001,t+1.7);
+          src.connect(f); f.connect(g); g.connect(master); src.start(t); }
+    };
+    return { init:init, play:function(k){ if(!S[k] || !init()) return; try{ S[k](ctx.currentTime+.03); }catch(e){} } };
+  })();
+  var sndbar=document.getElementById('cy-sndbar'), sndpanel=document.getElementById('cy-sndpanel'), sndtoggle=document.getElementById('cy-sndtoggle'), lastSnd=0;
+  sndtoggle.addEventListener('click', function(){ var open=sndpanel.hidden; sndpanel.hidden=!open; sndtoggle.setAttribute('aria-expanded', open?'true':'false'); });
+  sndpanel.addEventListener('click', function(e){
+    var b=e.target.closest('[data-snd]'); if(!b || !HOST) return;
+    var now=Date.now(); if(now-lastSnd<700) return; lastSnd=now;
+    SFX.play(b.dataset.snd);
+    try{ if(call) call.sendAppMessage({ sssnd:b.dataset.snd }, '*'); }catch(err){}
+  });
+  var recBtn=document.getElementById('cy-rec'), recOn=false;
+  function setRec(on){ recOn=on; recBtn.classList.toggle('on', on); recBtn.textContent = on ? '⏹ Stop Recording' : '⏺ Record 1080p'; }
+  recBtn.addEventListener('click', function(e){
+    e.stopPropagation(); if(!call || !HOST) return;
+    try{ if(recOn) call.stopRecording(); else call.startRecording({ width:1920, height:1080 }); }catch(err){}
+  });
+  function fromHost(e){ try{ var p=call.participants(), x=null; for(var id in p){ if(p[id].session_id===e.fromId) x=p[id]; } return !!(x && x.owner); }catch(err){ return false; } }
   document.getElementById('cypher-join').addEventListener('click', function(){
     if(call) return;
+    SFX.init();
     var music=musicBox.checked;
     try{ localStorage.setItem('cy-music', music?'1':'0'); }catch(e){}
     var opts={
@@ -216,9 +278,16 @@ og_image: /assets/img/og/cypher.jpg
         baseText:'#f5f1e6', border:'#2b2b2b', mainAreaBg:'#050505', mainAreaBgAccent:'#141414',
         mainAreaText:'#f5f1e6', supportiveText:'#9fd8d2' } }
     };
+    if(HOST){ /* host camera at 1080p; guests stay at Daily's default 720p */
+      opts.inputSettings={ video:{ settings:{ width:{ ideal:1920 }, height:{ ideal:1080 }, frameRate:{ ideal:30 } } } };
+      opts.sendSettings={ video:{ maxQuality:'high', encodings:{
+        low:{ maxBitrate:150000, scaleResolutionDownBy:4, maxFramerate:15 },
+        medium:{ maxBitrate:700000, scaleResolutionDownBy:2, maxFramerate:30 },
+        high:{ maxBitrate:2500000, scaleResolutionDownBy:1, maxFramerate:30 } } } };
+    }
     if(music){
       opts.dailyConfig={ micAudioMode:'music' };
-      opts.inputSettings={ audio:{ processor:{ type:'none' }, settings:MUSIC_AUDIO } };
+      opts.inputSettings=Object.assign(opts.inputSettings||{}, { audio:{ processor:{ type:'none' }, settings:MUSIC_AUDIO } });
     }
     call = window.DailyIframe.createFrame(holder, opts);
     if(music){
@@ -228,9 +297,12 @@ og_image: /assets/img/og/cypher.jpg
     }
     call.join(HOST ? { url: ROOM, token: decodeURIComponent(HOST) } : { url: ROOM });
     door.style.display='none';
-    call.on('joined-meeting', function(){ fxbar.hidden=false; });
-    call.on('app-message', function(e){ try{ var k=e&&e.data&&e.data.ssfx; if(k==='boom'||k==='ship'||k==='alien') playFx(k); }catch(err){} });
-    call.on('left-meeting', function(){ fxbar.hidden=true; call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
+    call.on('joined-meeting', function(){ fxbar.hidden=false; if(HOST) sndbar.hidden=false; });
+    call.on('app-message', function(e){ try{ var k=e&&e.data&&e.data.ssfx; if(k==='boom'||k==='ship'||k==='alien') playFx(k);
+      var sn=e&&e.data&&e.data.sssnd; if(typeof sn==='string' && fromHost(e)) SFX.play(sn); }catch(err){} });
+    call.on('recording-started', function(){ setRec(true); });
+    call.on('recording-stopped', function(){ setRec(false); });
+    call.on('left-meeting', function(){ setRec(false); fxbar.hidden=true; sndbar.hidden=true; sndpanel.hidden=true; call.destroy(); call=null; holder.innerHTML=''; door.style.display=''; });
   });
   var th=document.getElementById('cypher-theater');
   th.addEventListener('click', function(){
