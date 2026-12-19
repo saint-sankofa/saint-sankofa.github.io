@@ -47,6 +47,9 @@ kit_sunday_form: "10294466"
 # Cypher "Who's Pulling Up" wall: the Google Apps Script web app URL (script in project files website/cypher-wall/). Blank = the wall shows without the name form.
 cypher_wall_url: "https://script.google.com/macros/s/AKfycbzZpaDnk5suK_2vC5iLaX9o-WxOnonda3ytFw-qfEdJZotirb6ZjyzUI_t2e8mlb6g3Ow/exec"
 
+# Text reminders (Twilio via Google Apps Script web app; script in project files website/text-reminders/). Blank = no text sign-up boxes.
+text_reminders_url: "https://script.google.com/macros/s/AKfycbzDcxLvpkOK64_RXpfMuQ_DGZb3JmgPS01UhVeMDxOxTTsi3jfgXnQYZPmpcyu6dpfprQ/exec"
+
 # GoatCounter site code for visitor stats (blank = off). Sign up free at goatcounter.com
 goatcounter: "simplysankofa"
 

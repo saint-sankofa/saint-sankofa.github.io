@@ -93,6 +93,7 @@ document.addEventListener('click',function(){closeAll(null);});document.addEvent
       {% if site.fastcomments_tenant %}<p class="footer-guestbook"><a href="{{ '/' | relative_url }}#guestbook">Leave a Word in the Guestbook →</a></p>{% endif %}
       <p><span class="gold">◆</span> SIMPLY SANKOFA &middot; &copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
       <p class="muted">Se wo were fi na wosankofa a yenkyi — it is not wrong to go back for what you forgot.</p>
+      <p class="muted" style="font-size:12px"><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> &middot; <a href="{{ '/terms/' | relative_url }}">Terms &amp; Conditions</a></p>
     </div>
   </footer>
   {% unless page.full_width %}{% include follow-popup.html %}{% endunless %}

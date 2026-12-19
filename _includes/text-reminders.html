@@ -1,0 +1,45 @@
+{% comment %}Text-reminder sign-up. Use: {% include text-reminders.html list="cypher" %} (or "workshops" / "news").
+Shows only when site.text_reminders_url is set (Apps Script web app; script lives in project files, not here).{% endcomment %}
+{% if site.text_reminders_url and site.text_reminders_url != "" %}{% assign tr_list = include.list | default: "cypher" %}
+<div class="tr-box" id="text-me" data-api="{{ site.text_reminders_url }}">
+  <h4 class="tr-h">Or get a text</h4>
+  <p class="tr-lede">{% if tr_list == "news" %}Get Simply Sankofa news by text: new work, events, and the occasional announcement. Pick what you want.{% else %}A quick text the day before and an hour before{% if tr_list == "workshops" %} each workshop{% else %} each Cypher{% endif %}.{% endif %}</p>
+  <form class="cs-form tr-form" autocomplete="on">
+    <input type="text" name="website" class="cy-wall-trap" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="text" name="name" maxlength="40" placeholder="First name" aria-label="First name" autocomplete="given-name">
+    <input type="tel" name="phone" maxlength="20" placeholder="Mobile number (US)" aria-label="Mobile number" autocomplete="tel" required>
+    <div class="cs-pref full" role="group" aria-label="Which reminders?">
+      <label><input type="checkbox" name="cypher"{% if tr_list == "cypher" %} checked{% endif %}>Cypher (3rd Fridays)</label>
+      <label><input type="checkbox" name="workshops"{% if tr_list == "workshops" %} checked{% endif %}>Workshops</label>
+      <label><input type="checkbox" name="news"{% if tr_list == "news" %} checked{% endif %}>News &amp; announcements</label>
+    </div>
+    <label class="cs-consent full"><input type="checkbox" name="consent" required>Yes, text me Simply Sankofa reminders and announcements at this number. Msg frequency varies, usually 2 to 6 a month. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. Consent is not a condition of any purchase. <a href="{{ '/terms/' | relative_url }}">Terms</a> &amp; <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>.</label>
+    <button class="btn full" type="submit">Text Me Reminders</button>
+  </form>
+  <p class="tr-msg" aria-live="polite" hidden></p>
+</div>
+<script>
+(function(){
+  var box=document.currentScript.previousElementSibling, f=box.querySelector('form'), msg=box.querySelector('.tr-msg'), btn=f.querySelector('button');
+  function say(t){ msg.hidden=false; msg.textContent=t; }
+  try{ if(localStorage.getItem('ss-text-on')){ f.hidden=true; say("You're on the text list. ◆"); } }catch(e){}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var digits=f.phone.value.replace(/\D/g,''); if(digits.length===11&&digits[0]==='1') digits=digits.slice(1);
+    if(digits.length!==10){ say('Please enter a 10-digit US mobile number.'); return; }
+    if(!f.cypher.checked&&!f.workshops.checked&&!f.news.checked){ say('Pick at least one: Cypher, Workshops, or News.'); return; }
+    if(!f.consent.checked){ say('Please check the box to say yes to texts.'); return; }
+    btn.disabled=true; btn.textContent='Signing you up…';
+    fetch(box.dataset.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+      name:f.name.value, phone:digits, cypher:f.cypher.checked, workshops:f.workshops.checked, news:f.news.checked, consent:true,
+      page:location.pathname, website:f.website.value })})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        btn.disabled=false; btn.textContent='Text Me Reminders';
+        if(d&&d.ok){ f.hidden=true; try{ localStorage.setItem('ss-text-on','1'); }catch(e){} say("You're on the text list. Watch for a welcome text. Reply STOP anytime to cancel. ◆"); }
+        else say(d&&d.error==='phone'?'Please enter a 10-digit US mobile number.':'Something slipped. Try again in a moment.');
+      }).catch(function(){ btn.disabled=false; btn.textContent='Text Me Reminders'; say('Something slipped. Try again in a moment.'); });
+  });
+})();
+</script>
+{% endif %}
