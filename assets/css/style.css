@@ -1399,3 +1399,11 @@ html, body { overflow-x: clip; }
 .cy-wall-msg { color: var(--gold-soft); font-family: var(--serif); font-size: 20px; margin: 16px 0 0; }
 .cy-wall-fine { color: var(--muted); font-size: 13px; margin: 18px 0 0; }
 @media (max-width: 600px) { .cy-wall { padding: 28px 16px 24px; } .cy-wall-form { flex-direction: column; } .cy-wall-form input[type=text] { width: 100%; flex: none; } }
+
+/* Text-reminder sign-up (_includes/text-reminders.html) */
+.tr-box { margin: 30px auto 0; padding-top: 26px; border-top: 1px solid rgba(201,162,39,.25); max-width: 560px; text-align: center; scroll-margin-top: 100px; }
+.tr-h { font-family: 'Oswald', var(--sans); font-weight: 200; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-size: 16px; margin: 0 0 8px; }
+.tr-lede { color: var(--white-dim); font-size: 14px; margin: 0 0 16px; }
+.tr-form .cs-consent a { color: var(--teal); }
+.tr-msg { color: var(--gold); font-family: var(--serif); font-size: 18px; margin: 14px 0 0; }
+.ws-section .tr-box { border-top: 0; padding-top: 0; }
