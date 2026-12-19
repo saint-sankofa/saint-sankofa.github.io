@@ -386,6 +386,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .cy-sndpanel button:hover { border-color: var(--gold); color: var(--gold); }
 .cy-sndpanel .cy-rec { grid-column: 1 / -1; border-color: rgba(220,60,60,.6); color: #ff8a80; }
 .cy-sndpanel .cy-rec.on { background: rgba(200,40,40,.35); color: #fff; animation: heartglow 2s ease-in-out infinite; }
+.cy-sndpanel .cy-logbtn { grid-column: 1 / -1; color: var(--teal); border-color: rgba(43,179,168,.5); }
 .cy-sndpanel button:active { background: rgba(201,162,39,.25); }
 /* Cypher reactions (explosion / spaceship) */
 .cy-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
