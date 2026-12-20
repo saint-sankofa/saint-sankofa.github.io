@@ -3,7 +3,7 @@ layout: post
 title: "Open House Cypher"
 date: 2026-12-18 21:00:00 -0500
 categories: [cypher-archive]
-youtube: "--4nzVYezWo"
+youtube: "1Dp3KRWyaV8"
 theme: "Looking Back"
 permalink: /cypher/archive/open-house-cypher/
 description: "The Open House Cypher, December 18, 2026: the first Sankofa Cypher, a free online open mic. Theme: Looking Back."
