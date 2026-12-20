@@ -1,4 +1,9 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-20
+  title: "New Sun-Day Session: Close the Door"
+  text: "On closure and letting go. Closure was never theirs to give. Grab your tea, your journal, and a quiet corner."
+  link: /sun-day-sessions/close-the-door/
+  link_text: "Watch now"
 - date: 2026-12-19
   title: "Get Simply Sankofa text alerts"
   text: "Want a heads-up by text? Sign up for reminders the day before and an hour before each Cypher and workshop, plus occasional news. Pick what you want. Reply STOP anytime."
