@@ -199,6 +199,104 @@
   status: available
   price: "$120"
   url: "https://sankofa-services.square.site/product/sankofa-sherpa-jacket/IHBXQSFJWSEKIC46S4FZXSWM"
+- name: "Sankofa Circle Tee"
+  image: sankofa-circle-tee.webp
+  photo: true
+  gallery:
+    - sankofa-circle-tee.webp
+    - sankofa-circle-tee-2.webp
+  blurb: "The circle Sankofa, big and bold. Soft black Bella+Canvas tee with the gold Sankofa heart circle, teal eyes and all, centered on the chest. Unisex fit, sizes XS to 5XL ($28 for XS to XL; $30 2XL, $32 3XL, $34 4XL, $36 5XL)."
+  status: available
+  price: "$28"
+  url: "https://sankofa-services.square.site/product/sankofa-circle-tee/J4AXZHXBQYJ6SVSR5WNWBBOC"
+- name: "Sankofa Crossbody Bag (Black)"
+  image: sankofa-crossbody-black.webp
+  photo: true
+  blurb: "Hands free, heart forward. Black recycled crossbody bag with the gold Sankofa heart circle and \"Sankofa\" in script. Zip pockets inside and out, adjustable strap. 9 × 6.3 × 2.6 in."
+  status: available
+  price: "$45"
+  url: "https://sankofa-services.square.site/product/sankofa-crossbody-bag-black-/SX3D3GI47GZHJKJ37FQPBCFD"
+- name: "Sankofa Crossbody Bag (Beige)"
+  image: sankofa-crossbody-beige.webp
+  photo: true
+  blurb: "The same everyday crossbody in soft stone beige, with the Sankofa heart circle and script in black and teal. Zip pockets inside and out, adjustable strap. 9 × 6.3 × 2.6 in."
+  status: available
+  price: "$45"
+  url: "https://sankofa-services.square.site/product/sankofa-crossbody-bag-beige-/SIX6OR5DN7S5R76MJ3MBWROA"
+- name: "Sankofa Clear Tote"
+  image: sankofa-clear-tote.webp
+  photo: true
+  gallery:
+    - sankofa-clear-tote.webp
+    - sankofa-clear-tote-2.webp
+    - sankofa-clear-tote-3.webp
+  blurb: "See-through and stadium ready. Clear tote with black straps and the gold Sankofa heart circle."
+  status: available
+  price: "$30"
+  url: "https://sankofa-services.square.site/product/sankofa-clear-tote/43BPRT4LI6B56INMGVWWGLLZ"
+- name: "Sankofa Eco Tote (Black)"
+  image: sankofa-eco-tote-black.webp
+  photo: true
+  blurb: "Carry the work. Black organic cotton tote with a large gold Sankofa heart circle. Roomy enough for groceries, books and a journal. 16 × 14.5 × 5 in."
+  status: available
+  price: "$26"
+  url: "https://sankofa-services.square.site/product/sankofa-eco-tote-black-/N4YJQ3BXL627UTFLMBZKT2VW"
+- name: "Sankofa Eco Tote (Natural)"
+  image: sankofa-eco-tote-natural.webp
+  photo: true
+  blurb: "The same roomy organic cotton tote in natural, with the Sankofa heart circle in black and teal. 16 × 14.5 × 5 in."
+  status: available
+  price: "$26"
+  url: "https://sankofa-services.square.site/product/sankofa-eco-tote-natural-/CNYF647DANGBEP3JWCE4WANC"
+- name: "Go Back to Go Forward Print"
+  image: go-back-to-go-forward-print.webp
+  photo: true
+  gallery:
+    - go-back-to-go-forward-print.webp
+    - go-back-to-go-forward-print-2.webp
+  blurb: "A daily reminder for your wall. The gold Sankofa heart glowing over a starry teal night, with \"Go back to go forward\" in script. Museum-quality matte paper, 11 × 14 in (unframed)."
+  status: available
+  price: "$20"
+  url: "https://sankofa-services.square.site/product/go-back-to-go-forward-print/QEQ2QJ3JNB5AZB7OUM2XW5IR"
+- name: "Sankofa Phone Case (iPhone)"
+  image: sankofa-phone-case-iphone.webp
+  photo: true
+  blurb: "Keep the light close. Slim snap case with the gold Sankofa heart circle on a starry teal night. Pick your model at checkout: iPhone 11 through iPhone 18."
+  status: available
+  price: "$25"
+  url: "https://sankofa-services.square.site/product/sankofa-phone-case-iphone-/Y2IAOKHATKXVUTLCN6QWK55I"
+- name: "Sankofa Phone Case (Samsung)"
+  image: sankofa-phone-case-samsung.webp
+  photo: true
+  blurb: "The same starry Sankofa snap case for Samsung. Pick your model at checkout: Galaxy S10 through S25."
+  status: available
+  price: "$25"
+  url: "https://sankofa-services.square.site/product/sankofa-phone-case-samsung-/QLPOUTLZFEZ3572XDEEU6KAF"
+- name: "Sankofa Pin Set (5 Buttons)"
+  image: sankofa-pin-set.webp
+  photo: true
+  gallery:
+    - sankofa-pin-set.webp
+    - sankofa-pin-set-2.webp
+    - sankofa-pin-set-3.webp
+  blurb: "Five pin-back buttons with the gold Sankofa heart on black. For your jacket, bag or lanyard. Choose 1.25 in ($15) or 2.25 in ($18)."
+  status: available
+  price: "$15"
+  url: "https://sankofa-services.square.site/product/sankofa-pin-set-5-buttons-/IMZBGSFWO6LCPJ3CP2NHKOAX"
+- name: "Sankofa Magnet"
+  image: sankofa-magnet.webp
+  photo: true
+  blurb: "A little Sankofa for the fridge or the file cabinet. Matte die-cut magnet with the gold Sankofa heart circle on black. 3 in ($7) or 4 in ($8)."
+  status: available
+  price: "$7"
+  url: "https://sankofa-services.square.site/product/sankofa-magnet/EAVN74WMEKSRV32QCCTIQ46W"
+- name: "Sankofa Sticker"
+  image: sankofa-sticker.webp
+  photo: true
+  blurb: "Put it on the laptop, the water bottle, the notebook. Kiss-cut vinyl sticker with the gold Sankofa heart circle on black. 3 in ($5) or 4 in ($6)."
+  status: available
+  price: "$5"
+  url: "https://sankofa-services.square.site/product/sankofa-sticker/HNW4UUB6Q3CAWTKMQ4OOIKPZ"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
