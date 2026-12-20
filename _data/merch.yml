@@ -188,6 +188,17 @@
   status: available
   price: "$30"
   url: "https://sankofa-services.square.site/product/sankofa-fisherman-beanie-block-/OQWC3APELYZSZ3OWD3I26QZ2"
+- name: "Sankofa Sherpa Jacket"
+  image: sankofa-sherpa-jacket.webp
+  photo: true
+  gallery:
+    - sankofa-sherpa-jacket.webp
+    - sankofa-sherpa-jacket-3.webp
+    - sankofa-sherpa-jacket-2.webp
+  blurb: "Warmth that remembers. Heavyweight black sherpa jacket with a soft fleece lining, the gold Sankofa heart circle embroidered on the chest and SIMPLY Sankofa stitched at the left cuff. Relaxed unisex fit, sizes 2XS to 3XL ($120 for 2XS to XL; $124 2XL, $128 3XL)."
+  status: available
+  price: "$120"
+  url: "https://sankofa-services.square.site/product/sankofa-sherpa-jacket/IHBXQSFJWSEKIC46S4FZXSWM"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
