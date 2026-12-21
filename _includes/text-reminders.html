@@ -36,7 +36,7 @@ Shows only when site.text_reminders_url is set (Apps Script web app; script live
       .then(function(r){ return r.json(); })
       .then(function(d){
         btn.disabled=false; btn.textContent='Text Me Reminders';
-        if(d&&d.ok){ f.hidden=true; try{ localStorage.setItem('ss-text-on','1'); }catch(e){} say("You're on the text list. Watch for a welcome text. Reply STOP anytime to cancel. ◆"); }
+        if(d&&d.ok){ f.hidden=true; try{ localStorage.setItem('ss-text-on','1'); }catch(e){} say("You're on the text list. We'll text you before the next Cypher. Reply STOP anytime to cancel. ◆"); }
         else say(d&&d.error==='phone'?'Please enter a 10-digit US mobile number.':'Something slipped. Try again in a moment.');
       }).catch(function(){ btn.disabled=false; btn.textContent='Text Me Reminders'; say('Something slipped. Try again in a moment.'); });
   });
