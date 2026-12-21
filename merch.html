@@ -19,7 +19,7 @@ og_image: /assets/img/og/merch.jpg
 
 <div class="merch-grid">
   {% for m in site.data.merch %}
-  <article class="merch-card">
+  <article class="merch-card{% if m.series %} merch-card--series{% endif %}">
     <div class="merch-img{% if m.photo %} merch-photo{% endif %}">
       {% if m.image %}<button type="button" class="merch-zoom" data-name="{{ m.name | escape }}" data-gallery="{% if m.gallery %}{% for g in m.gallery %}{{ '/assets/img/merch/' | append: g | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% else %}{{ '/assets/img/merch/' | append: m.image | relative_url }}{% endif %}" aria-label="View larger photos of the {{ m.name | escape }}">
         <img src="{{ '/assets/img/merch/' | append: m.image | relative_url }}" alt="{{ m.name | escape }}" loading="lazy">
@@ -29,8 +29,29 @@ og_image: /assets/img/og/merch.jpg
     </div>
     <h2>{% if m.page %}<a href="{{ m.page | relative_url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h2>
     <p>{{ m.blurb }}</p>
+    {% if m.series %}
+    <div class="merch-series">
+      <h3>Choose your symbol</h3>
+      <ul>
+        {% for s in m.series %}
+        <li>
+          <img src="{{ '/assets/img/merch/' | append: s.photo | relative_url }}" alt="{{ s.name | escape }} tee" loading="lazy">
+          <div class="merch-series-txt">
+            <strong>{{ s.name }}</strong>
+            <span class="merch-series-slogan">{{ s.slogan }}</span>
+            <span class="merch-series-meaning">{{ s.meaning }}</span>
+          </div>
+          <a class="btn" href="{{ s.url }}" target="sankofa-shop" rel="noopener" aria-label="Add the {{ s.name | escape }} tee to cart">Add to Cart</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
     <div class="merch-foot">
-      {% if m.status == 'available' and m.url != '' %}
+      {% if m.series %}
+        <span class="merch-price">{{ m.price }}</span>
+        <span class="merch-soon">{{ m.series.size }} symbols</span>
+      {% elsif m.status == 'available' and m.url != '' %}
         <span class="merch-price">{{ m.price }}</span>
         <a class="btn" href="{{ m.url }}" target="sankofa-shop" rel="noopener">Add to Cart</a>
       {% elsif m.status == 'waitlist' %}
