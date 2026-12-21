@@ -1418,3 +1418,26 @@ html, body { overflow-x: clip; }
 .cy-archive-kick { color: var(--teal); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
 .cy-archive-big { font-family: 'Oswald', var(--sans); font-weight: 300; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: clamp(30px, 4vw, 44px); line-height: 1.1; white-space: nowrap; }
 @media (max-width: 720px) { .cy-top { flex-direction: column; align-items: stretch; gap: 18px; } .cy-archive-link { align-items: center; text-align: center; } }
+
+/* Sankofa Series: one wide card, pick a symbol */
+.merch-card--series { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(240px, 300px) 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 8px; }
+.merch-card--series:hover { transform: none; }
+.merch-card--series .merch-img { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+.merch-card--series > h2, .merch-card--series > p, .merch-card--series > .merch-series, .merch-card--series > .merch-foot { grid-column: 2; }
+.merch-card--series > p { flex: none; }
+.merch-series { margin: 0 20px 18px; }
+.merch-series h3 { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--gold); margin: 0 0 12px; }
+.merch-series ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.merch-series li { display: flex; flex-direction: column; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.merch-series li img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; background: #fff; }
+.merch-series-txt { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; flex: 1; }
+.merch-series-txt strong { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--white); }
+.merch-series-slogan { font-size: 11px; letter-spacing: .1em; color: var(--gold); }
+.merch-series-meaning { font-size: 12.5px; line-height: 1.45; color: var(--white-dim); }
+.merch-series li .btn { margin: 0 12px 12px; padding: 9px 12px; font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+  .merch-card--series { display: flex; }
+  .merch-series ul { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .merch-series-meaning { display: none; }
+  .merch-series li .btn { margin: 0 8px 10px; padding: 8px 6px; font-size: 11px; }
+}
