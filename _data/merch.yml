@@ -297,6 +297,26 @@
   status: available
   price: "$5"
   url: "https://sankofa-services.square.site/product/sankofa-sticker/HNW4UUB6Q3CAWTKMQ4OOIKPZ"
+- name: "Sankofa Greeting Card"
+  image: sankofa-greeting-card.webp
+  photo: true
+  gallery:
+    - sankofa-greeting-card.webp
+    - sankofa-greeting-card-2.webp
+  blurb: "For birthdays, thank-yous and every in-between. The gold Sankofa heart circle on a starry night with \"Go back to go forward\" in script, blank inside for your own words. Folded 4 × 6 in, envelope included."
+  status: available
+  price: "$7"
+  url: "https://sankofa-services.square.site/product/sankofa-greeting-card/J645F73OG5WQDHBM6WI6FZ4B"
+- name: "Sankofa Postcard"
+  image: sankofa-postcard.webp
+  photo: true
+  gallery:
+    - sankofa-postcard.webp
+    - sankofa-postcard-2.webp
+  blurb: "Send a little light through the mail. The gold Sankofa heart circle glowing on a starry night. Thick matte 4 × 6 in card, ready for a stamp and a note."
+  status: available
+  price: "$5"
+  url: "https://sankofa-services.square.site/product/sankofa-postcard/L7G652HGGVPYEZEE5GM5UQPR"
 - name: "The Sankofa Survival Guide: 30 Days to Change"
   image: ../aliens/poetry.webp
   blurb: "A book by Tariq Toussaint Sankofa, now in the works. Stay tuned."
