@@ -199,6 +199,75 @@
   status: available
   price: "$120"
   url: "https://sankofa-services.square.site/product/sankofa-sherpa-jacket/IHBXQSFJWSEKIC46S4FZXSWM"
+- name: "The Sankofa Series"
+  image: sankofa-series-gye-nyame.webp
+  photo: true
+  gallery:
+    - sankofa-series-gye-nyame.webp
+    - sankofa-series-aya.webp
+    - sankofa-series-nea-onnim.webp
+    - sankofa-series-sesa-wo-suban.webp
+    - sankofa-series-odo-nnyew-fie-kwan.webp
+    - sankofa-series-nsoromma.webp
+    - sankofa-series-nyame-biribi-wo-soro.webp
+    - sankofa-series-mframadan.webp
+    - sankofa-series-wawa-aba.webp
+    - sankofa-series-nkyinkyim.webp
+  blurb: "Ten Adinkra symbols of the Akan people of Ghana, ten words to live by. Each soft black Bella+Canvas tee carries one symbol in a gold ring with its message curved around it, and SIMPLY Sankofa in gold script on the left sleeve. Unisex fit, sizes XS to 5XL ($30 for XS to XL; $32 2XL, $34 3XL, $36 4XL, $38 5XL). Pick your symbol below."
+  status: available
+  price: "$30"
+  url: ""
+  series:
+    - name: "Gye Nyame"
+      slogan: "FEAR NONE BUT GOD"
+      meaning: "\"Except God.\" Fear nothing and no one but God."
+      photo: sankofa-series-gye-nyame-thumb.webp
+      url: "https://sankofa-services.square.site/product/gye-nyame-tee-the-sankofa-series/S4KRAAKJIMVRSP7RDMRNOLGL"
+    - name: "Aya"
+      slogan: "I AM NOT AFRAID"
+      meaning: "The fern that grows in hard places: endurance and defiance."
+      photo: sankofa-series-aya-thumb.webp
+      url: "https://sankofa-services.square.site/product/aya-tee-the-sankofa-series/PXQVXQ4SLWQGFAHE2YYDAM6I"
+    - name: "Nea Onnim"
+      slogan: "NEVER STOP LEARNING"
+      meaning: "The one who does not know can know through learning."
+      photo: sankofa-series-nea-onnim-thumb.webp
+      url: "https://sankofa-services.square.site/product/nea-onnim-tee-the-sankofa-series/BLHND5AJ5NZV4HCQFCSNOLVA"
+    - name: "Sesa Wo Suban"
+      slogan: "BECOME WHO YOU ARE"
+      meaning: "\"Change your character.\" Transformation into who you were meant to be."
+      photo: sankofa-series-sesa-wo-suban-thumb.webp
+      url: "https://sankofa-services.square.site/product/sesa-wo-suban-tee-the-sankofa-series/7TD3T66FVKY6PNTBCSGXLFQO"
+    - name: "Odo Nnyew Fie Kwan"
+      slogan: "LOVE FINDS ITS WAY HOME"
+      meaning: "\"Love never loses its way home.\" The faithfulness of love."
+      photo: sankofa-series-odo-nnyew-fie-kwan-thumb.webp
+      url: "https://sankofa-services.square.site/product/odo-nnyew-fie-kwan-tee-the-sankofa-series/Q5XHRWIUFFIRKOCWFJIHSSRV"
+    - name: "Nsoromma"
+      slogan: "CHILD OF THE STARS"
+      meaning: "\"Child of the heavens.\" Guardianship and faith."
+      photo: sankofa-series-nsoromma-thumb.webp
+      url: "https://sankofa-services.square.site/product/nsoromma-tee-the-sankofa-series/TWM4BY43GSOCVT35V3GZQFDB"
+    - name: "Nyame Biribi Wo Soro"
+      slogan: "HOPE LIVES ABOVE"
+      meaning: "\"God, there is something in the heavens.\" Hope and inspiration."
+      photo: sankofa-series-nyame-biribi-wo-soro-thumb.webp
+      url: "https://sankofa-services.square.site/product/nyame-biribi-wo-soro-tee-the-sankofa-series/6IXETGAR3DIDNXR27M6VRL65"
+    - name: "Mframadan"
+      slogan: "BUILT FOR THE STORM"
+      meaning: "The wind-resistant house: fortitude and readiness for life's storms."
+      photo: sankofa-series-mframadan-thumb.webp
+      url: "https://sankofa-services.square.site/product/mframadan-tee-the-sankofa-series/MJEJQCB7IXZ2IPLEFJTMYILB"
+    - name: "Wawa Aba"
+      slogan: "HARD TO BREAK"
+      meaning: "The hard seed of the wawa tree: toughness and perseverance."
+      photo: sankofa-series-wawa-aba-thumb.webp
+      url: "https://sankofa-services.square.site/product/wawa-aba-tee-the-sankofa-series/EGVDVPDYIPFJC6QXOLDUF3OH"
+    - name: "Nkyinkyim"
+      slogan: "THE ROAD BENDS. KEEP WALKING."
+      meaning: "\"Twisting.\" Life's winding road and the will to keep walking it."
+      photo: sankofa-series-nkyinkyim-thumb.webp
+      url: "https://sankofa-services.square.site/product/nkyinkyim-tee-the-sankofa-series/SCCA2JVBKV4PAG35FEFDWFWI"
 - name: "Sankofa Circle Tee"
   image: sankofa-circle-tee.webp
   photo: true
