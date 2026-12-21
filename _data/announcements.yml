@@ -1,4 +1,9 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-21
+  title: "Coming January 5: the Alien Nation podcast"
+  text: "Sun-Day Sessions, Alien-Nation Interviews, and spoken word, now in your ears. Take us to work, on your commute, or while you do the chores. New episodes every Tuesday and Friday on Spotify, Apple Podcasts, and wherever you listen."
+  link: /#text-me
+  link_text: "Get a text when it drops"
 - date: 2026-12-20
   title: "New Sun-Day Session: Close the Door"
   text: "On closure and letting go. Closure was never theirs to give. Grab your tea, your journal, and a quiet corner."
