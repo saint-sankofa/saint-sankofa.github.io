@@ -54,7 +54,7 @@ og_image: /assets/img/og/merch.jpg
         <span class="merch-soon">{{ m.series.size }} symbols</span>
       {% elsif m.status == 'available' and m.url != '' %}
         <span class="merch-price">{{ m.price }}</span>
-        {% if m.seller %}<a class="btn" href="{{ m.url }}" target="_blank" rel="noopener" aria-label="Buy {{ m.name | escape }} on {{ m.seller }}">Buy on {{ m.seller }}</a>
+        {% if m.seller %}<a class="btn" href="{{ m.url }}" target="_blank" rel="noopener" aria-label="Buy {{ m.name | escape }} (sold by {{ m.seller }})">Buy</a>
         {% else %}<a class="btn" href="{{ m.url }}" target="sankofa-shop" rel="noopener">Add to Cart</a>{% endif %}
       {% elsif m.status == 'waitlist' %}
         <span class="merch-price">{{ m.price }}</span>
