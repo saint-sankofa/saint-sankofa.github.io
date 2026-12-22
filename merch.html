@@ -30,7 +30,11 @@ og_image: /assets/img/og/merch.jpg
     <h2>{% if m.page %}<a href="{{ m.page | relative_url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h2>
     <p>{{ m.blurb }}</p>
     {% if m.series %}
-    <div class="merch-series">
+    <div class="merch-series-toggle">
+      <button type="button" class="btn merch-series-btn" aria-expanded="false" aria-controls="series-{{ forloop.index }}">See all {{ m.series.size }} shirts <span aria-hidden="true">&#9662;</span></button>
+      <div class="merch-series-peek" aria-hidden="true">{% for s in m.series %}<img src="{{ '/assets/img/merch/' | append: s.photo | relative_url }}" alt="">{% endfor %}</div>
+    </div>
+    <div class="merch-series" id="series-{{ forloop.index }}" hidden>
       <h3>Choose your symbol</h3>
       <ul>
         {% for s in m.series %}
@@ -82,3 +86,15 @@ og_image: /assets/img/og/merch.jpg
 <p class="merch-note">More product photos coming as each piece goes live.</p>
 
 {% include merch-lightbox.html %}
+<script>
+document.querySelectorAll('.merch-series-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var list = document.getElementById(b.getAttribute('aria-controls'));
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    b.firstChild.nodeValue = open ? 'See all ' + list.querySelectorAll('li').length + ' shirts ' : 'Hide the shirts ';
+    list.hidden = open;
+    if (!open) list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+</script>
