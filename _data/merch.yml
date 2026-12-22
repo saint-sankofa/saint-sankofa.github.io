@@ -22,9 +22,10 @@
     - sankofa-journal-inside-symbols.webp
     - sankofa-journal-inside-blank.webp
   blurb: "A black matte hardcover with the gold Sankofa heart. Inside: a personal letter, the story of Sankofa and the Adinkra symbols, then page after blank page for the poems that come at 3 a.m. 6 × 9 in, 200 pages. (Preview images; photos of the printed journal coming soon.)"
-  status: on-the-way
+  status: available
   price: "$30"
-  url: ""
+  seller: Lulu
+  url: "https://www.lulu.com/shop/al-tariq-roberson/the-sankofa-journal/hardcover/product-95rmgkp.html"
 - name: "Simply Sankofa Mug"
   image: simply-sankofa-mug-logo.webp
   photo: true
