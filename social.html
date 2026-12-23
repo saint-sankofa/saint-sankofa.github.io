@@ -55,21 +55,12 @@ description: "Sankofagram: reels and short videos from Simply Sankofa."
       <img src="{{ '/assets/img/social/thumb/' | append: p | append: '.webp' | relative_url }}" alt="" loading="lazy" width="480" height="480">
     </button>
     <figcaption class="sg-bar">
-      <div class="sg-like"
-        data-lyket-type="like"
-        data-lyket-namespace="simply-sankofa"
-        data-lyket-id="sankofagram-photo-{{ p }}"
-        data-lyket-template="twitter"
-        data-lyket-color-primary="#c9a227"
-        data-lyket-color-background="#151515"
-        data-lyket-color-text="#d9d6cf"
-        data-lyket-color-icon="#c9a227"
-        data-lyket-color-highlight="#e2c56b"></div>
+      {% assign like_id = "sankofagram-photo-" | append: p %}{% include like-button.html id=like_id %}
     </figcaption>
   </figure>
   {% endfor %}
 </div>
-<script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
+<script src="{{ '/assets/js/likes.js' | relative_url }}" data-api="{{ site.like_url }}" defer></script>
 </div>
 
 <div class="sg-panel" data-panel="reels" hidden>

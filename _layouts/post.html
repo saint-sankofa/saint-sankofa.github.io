@@ -62,19 +62,10 @@ layout: default
   {% endif %}
 
   <div class="like-row">
-    <div class="like-btn"
-      data-lyket-type="like"
-      data-lyket-namespace="simply-sankofa"
-      data-lyket-id="{{ page.id | slugify }}"
-      data-lyket-template="twitter"
-      data-lyket-color-primary="#c9a227"
-      data-lyket-color-background="#151515"
-      data-lyket-color-text="#d9d6cf"
-      data-lyket-color-icon="#c9a227"
-      data-lyket-color-highlight="#e2c56b"></div>
+    {% assign like_id = page.id | slugify %}{% include like-button.html id=like_id %}
     {% if page.categories contains 'journal' or page.categories contains 'spoken-word' %}{% include share-button.html %}{% endif %}
   </div>
-  <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey={{ site.lyket_key }}&disableSessionId" defer></script>
+  <script src="{{ '/assets/js/likes.js' | relative_url }}" data-api="{{ site.like_url }}" defer></script>
 
   <nav class="post-nav">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {% if page.previous.categories contains 'poetry' %}{{ page.previous.title | downcase }}{% else %}{{ page.previous.title }}{% endif %}</a>{% else %}<span></span>{% endif %}
