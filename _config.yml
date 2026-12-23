@@ -8,14 +8,14 @@ og_image: /assets/img/og/default.jpg
 public_email: hello@simplysankofa.com
 author: Tariq
 email: altariq1906@gmail.com
-# Lyket public key (meant to be public) for like buttons
 # follow.it form action URL from the follow.it dashboard (blank = generic follow.it subscribe)
 # followit_form: ""
 # FastComments tenant ID for the home-page guestbook (unset = guestbook hidden)
 # workshop_api: ""   # Google Apps Script web app URL for live workshop seat counts
 workshop_seats: 10
 fastcomments_tenant: "hVoBIrBR8Cl"
-lyket_key: pt_27efb55ee006bcb63ed93e9b698018
+# Like buttons: Google Apps Script web app URL (script in project files website/like-buttons/). Blank = like buttons hidden.
+like_url: ""
 url: "https://simplysankofa.com"
 # Bunny Stream video library (video journal). Videos only play on simplysankofa.com.
 bunny_library: 847490
