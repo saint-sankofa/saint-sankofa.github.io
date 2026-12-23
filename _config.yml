@@ -15,7 +15,7 @@ email: altariq1906@gmail.com
 workshop_seats: 10
 fastcomments_tenant: "hVoBIrBR8Cl"
 # Like buttons: Google Apps Script web app URL (script in project files website/like-buttons/). Blank = like buttons hidden.
-like_url: ""
+like_url: "https://script.google.com/macros/s/AKfycbxEmRLR846Qe91pzgy9xJZmvYco3RrulcmzeSQJi-lvRWSOBqtiyV54chDbyvrpyof-OA/exec"
 url: "https://simplysankofa.com"
 # Bunny Stream video library (video journal). Videos only play on simplysankofa.com.
 bunny_library: 847490
