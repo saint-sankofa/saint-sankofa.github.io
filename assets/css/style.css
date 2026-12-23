@@ -901,6 +901,7 @@ html.ss-intro-on, html.ss-intro-on body { overflow: hidden; }
 .sg-bar { display: flex; align-items: center; justify-content: flex-start; padding: 2px 8px; min-height: 0; max-height: 52px; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06); }
 
 /* Bio: extended statement */
+.bio-lead { text-align: inherit; hyphens: none; -webkit-hyphens: none; text-wrap: balance; }
 .bio-more { margin-top: 26px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.55; color: #ebe8e1; }
 .bio-more p { margin: 0 0 18px; }
 .bio-names { list-style: none; margin: 4px 0 22px; padding: 0 0 0 18px; border-left: 2px solid rgba(201,162,39,.5); }
