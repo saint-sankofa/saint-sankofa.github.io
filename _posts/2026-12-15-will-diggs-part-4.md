@@ -8,7 +8,7 @@ permalink: /interviews/will-diggs/black-queer-poets-to-the-front/
 interview: will-diggs
 guest: Will Diggs
 guest_note: "Poet and co-editor-in-chief of Mouthful of Salt"
-guest_url: https://diggablepoetry.com
+guest_url: https://digablepoetry.com
 recorded: 2026-12-14
 part: 4
 parts: 4

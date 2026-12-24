@@ -8,7 +8,7 @@ permalink: /interviews/will-diggs/one-star-review-night/
 interview: will-diggs
 guest: Will Diggs
 guest_note: "Poet and co-editor-in-chief of Mouthful of Salt"
-guest_url: https://diggablepoetry.com
+guest_url: https://digablepoetry.com
 recorded: 2026-12-14
 tech_note: "A few early Wi-Fi hiccups in this one (the video freezes for a moment here and there), but the conversation was too good not to share."
 part: 2
