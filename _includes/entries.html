@@ -5,6 +5,8 @@
   {%- assign sec = site.data.sections | where: "key", skey | first -%}
 {%- else -%}
   {%- assign entry_posts = site.posts -%}
+  {%- comment -%} Home page shows only the 15 newest entries; other pages keep the full list. {%- endcomment -%}
+  {%- if page.url == "/" -%}{%- assign entry_posts = site.posts | slice: 0, 15 -%}{%- endif -%}
 {%- endif -%}
 <div class="entries-shell">
 <div class="orbit-rail" aria-hidden="true"><span class="comet"></span></div>
