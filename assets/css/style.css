@@ -1467,6 +1467,7 @@ html, body { overflow-x: clip; }
 .news-head h1 { font-size: clamp(40px, 6vw, 56px); margin: 0; }
 .news-head p { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); margin: 4px 0 0; }
 .news-lead { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; color: var(--white-dim); }
+.news-lead + .news-lead { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .news-lead--text { grid-template-columns: 1fr; max-width: 44em; }
 .news-lead:hover, .news-card:hover { color: var(--white-dim); }
 .news-lead img, .news-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }

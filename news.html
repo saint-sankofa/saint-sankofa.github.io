@@ -11,21 +11,19 @@ description: "News from Simply Sankofa Creative Arts: full stories on book relea
   <p>The full story behind what we are making and where it is headed.</p>
 </header>
 {% if stories and stories.size > 0 %}
-{% assign lead = stories | first %}
-<a class="news-lead{% unless lead.image %} news-lead--text{% endunless %}" href="{{ lead.url | relative_url }}">
-  {% if lead.image %}<img src="{{ lead.image | relative_url }}" alt="{{ lead.image_alt | default: '' | escape }}">{% endif %}
+<div class="news-list">
+{% for story in stories %}
+<a class="news-lead{% unless story.image %} news-lead--text{% endunless %}" href="{{ story.url | relative_url }}">
+  {% if story.image %}<img src="{{ story.image | relative_url }}" alt="{{ story.image_alt | default: '' | escape }}">{% endif %}
   <div>
-    <time datetime="{{ lead.date | date: '%Y-%m-%d' }}">{{ lead.date | date: '%B %-d, %Y' }}</time>
-    <h2>{{ lead.title }}</h2>
-    <p>{{ lead.description | default: lead.excerpt | strip_html | normalize_whitespace | truncate: 240 }}</p>
+    <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%B %-d, %Y' }}</time>
+    <h2>{{ story.title }}</h2>
+    <p>{{ story.description | default: story.excerpt | strip_html | normalize_whitespace | truncate: 240 }}</p>
     <span class="ann-link">Read the full story →</span>
   </div>
 </a>
-{% if stories.size > 1 %}
-<div class="news-grid">
-  {% for s in stories offset: 1 %}{% include news-card.html story=s %}{% endfor %}
+{% endfor %}
 </div>
-{% endif %}
 {% else %}
 <p class="empty">The first stories are on the way.</p>
 {% endif %}
