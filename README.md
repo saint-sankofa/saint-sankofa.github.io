@@ -22,3 +22,20 @@ The YouTube ID is the part after `v=` or after `youtu.be/` in the link.
 The Music page shows a thumbnail grid when every music post has a video; otherwise a list.
 
 Posts in My Social Media show vertical (9:16) video, for YouTube Shorts / reels. Add `vertical: true` to any other post to do the same, or `vertical: false` to make a social post widescreen.
+
+## Adding a News article
+
+Create `_posts/news/YYYY-MM-DD-title-with-dashes.md`. Layout, category and web address (`/news/title-with-dashes/`) are set for you.
+
+```
+---
+title: Headline
+subtitle: Optional line under the headline
+description: One or two sentences shown on the News page
+image: /assets/img/news/picture.webp
+image_alt: What the picture shows
+---
+The article. Use ## for section headings.
+```
+
+The News menu link appears once there is at least one article. To announce it on the home page, add an entry to `_data/announcements.yml` with `link: /news/title-with-dashes/` and `link_text: "Read the full story"`.

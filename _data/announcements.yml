@@ -1,4 +1,9 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
+- date: 2026-12-24
+  title: "Outside of Honor arrives January 26"
+  text: "Dr. Al-Tariq Toussaint Sankofa Roberson's poetry memoir of grief, family secrets, faith, and the Black women who raised him. Read the story behind the book."
+  link: /news/outside-of-honor-release/
+  link_text: "Read the full story"
 - date: 2026-12-21
   title: "Coming January 5: the Alien Nation podcast"
   text: "Sun-Day Sessions, Alien-Nation Interviews, and spoken word, now in your ears. Take us to work, on your commute, or while you do the chores. New episodes every Tuesday and Friday on Spotify, Apple Podcasts, and wherever you listen."

@@ -1,5 +1,6 @@
 {%- assign tl = "Post" -%}
 {%- if include.post.categories contains "interviews" -%}{%- assign tl = "Interview" -%}{%- endif -%}
+{%- if include.post.categories contains "news" -%}{%- assign tl = "News" -%}{%- endif -%}
 {%- for s in site.data.sections -%}
   {%- if include.post.categories contains s.key -%}{%- assign tl = s.short | default: s.label -%}{%- break -%}{%- endif -%}
 {%- endfor -%}

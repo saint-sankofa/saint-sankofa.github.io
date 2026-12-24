@@ -16,7 +16,7 @@ layout: default
   {% if page.loop_video %}
     <figure class="post-image post-image--wide post-image--loop"><video src="{{ page.loop_video | relative_url }}"{% if page.poster %} poster="{{ page.poster | relative_url }}"{% endif %} autoplay muted loop playsinline disablepictureinpicture aria-label="{{ page.image_alt | default: '' | escape }}"></video></figure>
   {% elsif page.image %}
-    <figure class="post-image{% if page.image_wide %} post-image--wide{% endif %}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
+    <figure class="post-image{% if page.categories contains 'news' %} post-image--news{% elsif page.image_wide %} post-image--wide{% endif %}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}" loading="lazy"></figure>
   {% endif %}
   {% if page.audio %}
     {% include audio.html src=page.audio section=page.categories.first duration=page.duration producer=page.producer created=page.created date=page.date license=page.license %}
@@ -36,7 +36,7 @@ layout: default
     </div>
   {% endif %}
 
-  <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.youtube or page.bunny or page.audio or page.video %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
+  <div class="post-body {% if page.categories contains 'poetry' or page.categories contains 'spoken-word' %}poem{% endif %}{% if page.categories contains 'journal' %} journal{% elsif page.categories contains 'news' %} news{% elsif page.youtube or page.bunny or page.audio or page.video %}{% unless page.categories contains 'poetry' or page.categories contains 'spoken-word' %} caption{% endunless %}{% endif %}">
     {{ content }}
   </div>
   {% if page.interview %}{% include interview-parts.html %}{% endif %}
@@ -63,12 +63,20 @@ layout: default
 
   <div class="like-row">
     {% assign like_id = page.id | slugify %}{% include like-button.html id=like_id %}
-    {% if page.categories contains 'journal' or page.categories contains 'spoken-word' %}{% include share-button.html %}{% endif %}
+    {% if page.categories contains 'journal' or page.categories contains 'spoken-word' or page.categories contains 'news' %}{% include share-button.html %}{% endif %}
   </div>
   <script src="{{ '/assets/js/likes.js' | relative_url }}" data-api="{{ site.like_url }}" defer></script>
 
+  {% if page.categories contains 'news' %}
+  <section class="news-more">
+    <p><a class="ann-link" href="{{ '/news/' | relative_url }}">← All news</a></p>
+    {% assign others = site.categories.news | where_exp: "n", "n.url != page.url" %}
+    {% if others.size > 0 %}<div class="news-grid">{% for s in others limit: 3 %}{% include news-card.html story=s %}{% endfor %}</div>{% endif %}
+  </section>
+  {% else %}
   <nav class="post-nav">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {% if page.previous.categories contains 'poetry' %}{{ page.previous.title | downcase }}{% else %}{{ page.previous.title }}{% endif %}</a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a href="{{ page.next.url | relative_url }}">{% if page.next.categories contains 'poetry' %}{{ page.next.title | downcase }}{% else %}{{ page.next.title }}{% endif %} &rarr;</a>{% endif %}
   </nav>
+  {% endif %}
 </article>
