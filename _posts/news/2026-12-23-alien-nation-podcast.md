@@ -1,6 +1,6 @@
 ---
 title: "The Alien Nation podcast arrives January 5, 2027"
-date: 2026-12-24 12:00:00 -0500
+date: 2026-12-23 12:00:00 -0500
 subtitle: "Long conversations with poets are coming to your headphones. The projected launch is Tuesday, January 5, starting on Spotify."
 description: "Long conversations with poets are coming to your headphones. The projected launch is Tuesday, January 5, starting on Spotify."
 image: /assets/img/news/podcast-launch.webp
