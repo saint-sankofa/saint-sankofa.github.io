@@ -1,5 +1,6 @@
 ---
 title: "Outside of Honor arrives January 26, 2027"
+date: 2026-12-24 12:00:00 -0500
 subtitle: "Ten years after losing his mother, poet Al-Tariq Toussaint Sankofa Roberson releases a poetry memoir for her and for the aunts who helped raise him."
 description: "Ten years after losing his mother, poet Al-Tariq Toussaint Sankofa Roberson releases a poetry memoir for her and for the aunts who helped raise him."
 image: /assets/img/news/outside-of-honor-release.webp
