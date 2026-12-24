@@ -2,7 +2,7 @@
 title: "The Table Was Set"
 date: 2026-12-24 09:00:00 -0500
 subtitle: "Notes on Alien Nation and the Architecture of Communion"
-byline: "By Ramon Carty"
+byline: "Written by Ramon Carty"
 description: "Poet Ramon Carty logged into our first Cypher and got fed. He wrote about the night, and he let us share it here."
 image: /assets/img/news/the-table-was-set.webp
 card_image: /assets/img/news/the-table-was-set-card.webp

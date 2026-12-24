@@ -18,6 +18,7 @@ description: "News from Simply Sankofa Creative Arts: full stories on book relea
   <div>
     <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%B %-d, %Y' }}</time>
     <h2>{{ story.title | replace: 'Al-Tariq', '<span class="nowrap">Al-Tariq</span>' }}</h2>
+    {% if story.byline %}<p class="news-byline">{{ story.byline }}</p>{% endif %}
     <p>{{ story.description | default: story.excerpt | strip_html | normalize_whitespace | truncate: 240 }}</p>
     <span class="ann-link">Read the full story →</span>
   </div>

@@ -1491,6 +1491,8 @@ html, body { overflow-x: clip; }
 .post-body.news h2 { clear: both; }
 .post-image--square { max-width: 600px; }
 .news-byline { margin: 14px 0 0; font-size: 16px; color: var(--gold-soft); }
+.news-lead .news-byline { margin: -6px 0 12px; }
+.news-card .news-byline { margin: 0 0 6px; }
 .news-guest { display: grid; grid-template-columns: 170px 1fr; gap: 26px; align-items: center; margin: 0 0 44px; padding: 24px; border: 1px solid var(--line); background: var(--black-2); }
 .news-guest img { display: block; width: 100%; height: auto; }
 .post-body.news .news-guest p { margin: 0 0 16px; font-size: 16px; line-height: 1.65; }
