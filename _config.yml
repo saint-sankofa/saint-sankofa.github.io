@@ -68,3 +68,14 @@ workshop_pay_url: "https://square.link/u/5pqxulu5"
 zelle: hello@simplysankofa.com
 # Venmo tips/donations only
 venmo: simplysankofa26
+
+# News articles live in _posts/news/ and get these settings automatically
+defaults:
+  - scope:
+      path: "_posts/news"
+      type: posts
+    values:
+      layout: post
+      categories: [news]
+      permalink: /news/:title/
+      full_width: true

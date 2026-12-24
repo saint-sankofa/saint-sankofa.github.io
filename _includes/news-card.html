@@ -1,0 +1,7 @@
+{%- assign st = include.story -%}
+<a class="news-card" href="{{ st.url | relative_url }}">
+  {% if st.image %}<img src="{{ st.image | relative_url }}" alt="{{ st.image_alt | default: '' | escape }}" loading="lazy">{% endif %}
+  <time datetime="{{ st.date | date: '%Y-%m-%d' }}">{{ st.date | date: '%B %-d, %Y' }}</time>
+  <h3>{{ st.title }}</h3>
+  <p>{{ st.description | default: st.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</p>
+</a>

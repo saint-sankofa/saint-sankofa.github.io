@@ -62,7 +62,7 @@ intro: true
 <section class="announcements">
   <h2 class="section-title">Announcements</h2>
   <div class="ann-list">
-    {% for a in site.data.announcements limit: 5 %}
+    {% for a in site.data.announcements limit: 3 %}
     <article class="ann">
       <time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: '%b %-d, %Y' }}</time>
       <div>
@@ -73,6 +73,7 @@ intro: true
     </article>
     {% endfor %}
   </div>
+  {% if site.categories.news %}<p class="ann-all"><a class="ann-link" href="{{ '/news/' | relative_url }}">All news →</a></p>{% endif %}
 </section>
 {% endif %}
 

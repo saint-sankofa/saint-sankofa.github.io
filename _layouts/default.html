@@ -60,6 +60,7 @@
               <a href="{{ '/discussions/' | relative_url }}" {% if path contains '/discussions/' %}class="active"{% endif %}>Discuss</a>
             </div>
           </div>
+          {% if site.categories.news %}<a href="{{ '/news/' | relative_url }}" {% if path contains '/news/' %}class="active"{% endif %}>News</a>{% endif %}
           <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active"{% endif %}>About</a>
         </div>
         <div class="nav-row nav-row--community">
