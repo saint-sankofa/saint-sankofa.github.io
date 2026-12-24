@@ -1,6 +1,6 @@
 ---
 title: "The Table Was Set"
-date: 2026-12-24 17:30:00 -0500
+date: 2026-12-24 09:00:00 -0500
 subtitle: "Notes on Alien Nation and the Architecture of Communion"
 byline: "By Ramon Carty"
 description: "Poet Ramon Carty logged into our first Cypher and got fed. He wrote about the night, and he let us share it here."
