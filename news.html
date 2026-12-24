@@ -14,7 +14,7 @@ description: "News from Simply Sankofa Creative Arts: full stories on book relea
 <div class="news-list">
 {% for story in stories %}
 <a class="news-lead{% unless story.image %} news-lead--text{% endunless %}" href="{{ story.url | relative_url }}">
-  {% if story.image %}<img{% if story.image_whole %} class="whole"{% endif %} src="{{ story.image | relative_url }}" alt="{{ story.image_alt | default: '' | escape }}">{% endif %}
+  {% if story.image %}<img{% if story.image_whole %} class="whole"{% endif %} src="{{ story.card_image | default: story.image | relative_url }}" alt="{{ story.image_alt | default: '' | escape }}">{% endif %}
   <div>
     <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%B %-d, %Y' }}</time>
     <h2>{{ story.title | replace: 'Al-Tariq', '<span class="nowrap">Al-Tariq</span>' }}</h2>
