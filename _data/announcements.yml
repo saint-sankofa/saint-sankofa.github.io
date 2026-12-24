@@ -1,5 +1,10 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
 - date: 2026-12-24
+  title: "Nima Shams takes the host's chair"
+  text: "The Stockholm poet turns the tables and interviews Dr. Al-Tariq Toussaint Sankofa Roberson about mothers, church, magic, and Outside of Honor."
+  link: /news/nima-shams-interview/
+  link_text: "Read the full story"
+- date: 2026-12-24
   title: "Sankofa Notes: a notebook app for poets"
   text: "A private place to write, revise, and find a home for the finished poem. It arrives February 1, and poets are invited to try it first."
   link: /news/sankofa-notes/

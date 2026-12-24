@@ -1484,11 +1484,16 @@ html, body { overflow-x: clip; }
 .post-body.news h2 { font-family: var(--serif); font-size: 30px; line-height: 1.2; color: var(--white); margin: 1.6em 0 .5em; }
 .post-image--news { max-width: 860px; }
 .post-image--news img { -webkit-mask-image: none; mask-image: none; border: 1px solid var(--line); }
+.nowrap { white-space: nowrap; }
+.news-lead img.whole, .news-card img.whole { object-fit: contain; }
+.news-portrait { float: right; width: 250px; margin: 6px 0 20px 30px; }
+.news-portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.post-body.news h2 { clear: both; }
 .news-more { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
 .news-more .news-grid { margin-top: 20px; padding-top: 0; border-top: 0; }
 .ann-all { margin: 20px 0 0; text-align: right; }
 @media (max-width: 800px) { .news-lead { grid-template-columns: 1fr; gap: 20px; } .news-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .news-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .news-grid { grid-template-columns: 1fr; } .news-portrait { float: none; margin: 8px auto 26px; } }
 .post-header h1, .news-lead h2, .news-card h3 { text-wrap: balance; }
 /* Keep the first menu row on one line on phones */
 @media (max-width: 480px) {
