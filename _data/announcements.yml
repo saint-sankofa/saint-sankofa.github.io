@@ -1,5 +1,10 @@
 # Newest first. Fields: date (YYYY-MM-DD), title, text, and optional link + link_text.
 - date: 2026-12-24
+  title: "Sankofa Notes: a notebook app for poets"
+  text: "A private place to write, revise, and find a home for the finished poem. It arrives February 1, and poets are invited to try it first."
+  link: /news/sankofa-notes/
+  link_text: "Read the full story"
+- date: 2026-12-24
   title: "Outside of Honor arrives January 26"
   text: "Dr. Al-Tariq Toussaint Sankofa Roberson's poetry memoir of grief, family secrets, faith, and the Black women who raised him. Read the story behind the book."
   link: /news/outside-of-honor-release/
