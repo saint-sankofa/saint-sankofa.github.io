@@ -1349,6 +1349,8 @@ html, body { overflow-x: clip; }
 .iv-parts li.is-here a { color: var(--teal); }
 .iv-all { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 
+.iv-content-note { max-width: 680px; margin: 0 auto 26px; padding: 16px 20px; border: 1px solid var(--gold); border-radius: 6px; text-align: center; font-size: 16px; line-height: 1.6; }
+.iv-content-note p { margin: 0; }
 .iv-tech-note { font-style: italic; font-size: 14px; color: var(--white-dim); max-width: 620px; margin: 10px auto 0; text-align: center; line-height: 1.55; }
 
 /* Zelle tap-to-copy (tips/donations) */

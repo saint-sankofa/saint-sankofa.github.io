@@ -23,6 +23,7 @@ layout: default
     {% include audio.html src=page.audio section=page.categories.first duration=page.duration producer=page.producer created=page.created date=page.date license=page.license %}
   {% endif %}
   {% if page.youtube %}
+    {% if page.content_note %}<div class="iv-content-note" role="note">{{ page.content_note | markdownify }}</div>{% endif %}
     {% assign vert = page.vertical %}
     {% if vert == nil and page.categories contains 'social' %}{% assign vert = true %}{% endif %}
     {% include youtube.html id=page.youtube title=page.title vertical=vert %}
