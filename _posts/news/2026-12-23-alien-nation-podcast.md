@@ -70,7 +70,7 @@ The conversation with Stockholm poet Nima Shams is headed to the podcast, too, i
 
 ## When and where to listen
 
-Alien Nation is available now on Spotify. All four Will Diggs episodes are up, so you can hear the whole conversation from start to finish. All four Ramon Carty episodes will follow together.
+Alien Nation is available now on Spotify. All four Will Diggs episodes are up, so you can hear the whole conversation from start to finish. The first three Ramon Carty episodes are up, too, and his fourth is on the way.
 
 [**Listen on Spotify**](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND)
 
