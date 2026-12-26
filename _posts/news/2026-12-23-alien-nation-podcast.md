@@ -1,8 +1,8 @@
 ---
 title: "The Alien Nation podcast is now on Spotify"
 date: 2026-12-23 12:00:00 -0500
-subtitle: "Long conversations with poets, now in your headphones. The complete Will Diggs interview is ready to play."
-description: "Long conversations with poets, now in your headphones. The complete Will Diggs interview is ready to play."
+subtitle: "Long conversations with poets, now in your headphones. The complete Will Diggs and Ramon Carty interviews are ready to play."
+description: "Long conversations with poets, now in your headphones. The complete Will Diggs and Ramon Carty interviews are ready to play."
 image: /assets/img/news/podcast-launch.webp
 image_alt: "Cover of the Alien Nation podcast: a face that is half human and half blue alien inside a gold and teal ring, above the words Alien Nation, A Simply Sankofa Podcast"
 image_whole: true
@@ -12,7 +12,7 @@ Will Diggs and poetry don't always get along.
 
 "I wake up some days, and me and poetry, we bicker earnestly about the weather and why I don't have an umbrella," he says. "But I always come back to poetry at the end of the day and ask her if she would like a cup of tea." He wants to be right with poetry, he explains, because it saved his life.
 
-That is the kind of thing people say when they have been given time to talk. Alien Nation, the new podcast from Simply Sankofa Creative Arts, is built to give them that time. Its host is Dr. Al-Tariq Toussaint Sankofa: poet, teacher, and founder of Simply Sankofa. The show is [on Spotify now](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND), and it opens with a complete interview in four episodes.
+That is the kind of thing people say when they have been given time to talk. Alien Nation, the new podcast from Simply Sankofa Creative Arts, is built to give them that time. Its host is Dr. Al-Tariq Toussaint Sankofa: poet, teacher, and founder of Simply Sankofa. The show is [on Spotify now](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND), and it opens with two complete interviews, four episodes each.
 
 Each episode opens with an invitation in the host's own voice:
 
@@ -70,7 +70,7 @@ The conversation with Stockholm poet Nima Shams is headed to the podcast, too, i
 
 ## When and where to listen
 
-Alien Nation is available now on Spotify. All four Will Diggs episodes are up, so you can hear the whole conversation from start to finish. The first three Ramon Carty episodes are up, too, and his fourth is on the way.
+Alien Nation is available now on Spotify. All four Will Diggs episodes and all four Ramon Carty episodes are up, so you can hear both conversations from start to finish.
 
 [**Listen on Spotify**](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND)
 
