@@ -23,6 +23,8 @@ The Music page shows a thumbnail grid when every music post has a video; otherwi
 
 Posts in My Social Media show vertical (9:16) video, for YouTube Shorts / reels. Add `vertical: true` to any other post to do the same, or `vertical: false` to make a social post widescreen.
 
+Every post gets a comment box (FastComments) automatically. Add `comments: false` to a post to leave it off.
+
 ## Adding a News article
 
 Create `_posts/news/YYYY-MM-DD-title-with-dashes.md`. Layout, category and web address (`/news/title-with-dashes/`) are set for you.

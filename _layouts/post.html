@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{%- assign show_comments = false -%}{%- if site.fastcomments_tenant and page.comments != false -%}{%- assign show_comments = true -%}{%- endif -%}
 <article class="post">
   <header class="post-header">
     {% assign psec = site.data.sections | where: "key", page.categories.first | first %}
@@ -12,6 +13,7 @@ layout: default
     <h1>{{ page.title | replace: 'Al-Tariq', '<span class="nowrap">Al-Tariq</span>' }}</h1>
     {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
     {% if page.byline %}<p class="news-byline">{{ page.byline }}</p>{% endif %}
+    {% if show_comments %}<p class="comment-jump"><a href="#comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4.500 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Leave a comment</a></p>{% endif %}
   </header>
 
   {% if page.loop_video %}
@@ -67,6 +69,8 @@ layout: default
     {% if page.categories contains 'journal' or page.categories contains 'spoken-word' or page.categories contains 'news' %}{% include share-button.html %}{% endif %}
   </div>
   <script src="{{ '/assets/js/likes.js' | relative_url }}" data-api="{{ site.like_url }}" defer></script>
+
+  {% if show_comments %}{% include comments.html %}{% endif %}
 
   {% if page.categories contains 'news' %}
   <section class="news-more">
