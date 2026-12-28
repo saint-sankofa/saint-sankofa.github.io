@@ -11,6 +11,7 @@ guest_note: "Stockholm poet, sitting in the host's chair (@waterthelight)"
 recorded: 2026-12-22
 part: 1
 parts: 5
+video_note: "**A note about this video:** We had issues with the video feed in the very beginning portion of this interview, so what you're seeing here picks up midway through, when those issues were resolved. For the full beginning, head over to the [Alien Nation podcast on Spotify](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND)."
 description: "Alien-Nation Interviews with Nima Shams, Part 1 of 5: When You Love a Man. A conversation about Outside of Honor."
 ---
 Stockholm poet Nima Shams turns the tables and interviews Dr. Al-Tariq Toussaint Sankofa about his poetry memoir, *Outside of Honor: Black Motherverse & Queer Black Boyspeak*. They talk about being different in a small town, what the church asked his mother to give up, and why he started preaching at 19.
