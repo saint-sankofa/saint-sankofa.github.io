@@ -1359,6 +1359,8 @@ html, body { overflow-x: clip; }
 
 .iv-content-note { max-width: 680px; margin: 0 auto 26px; padding: 16px 20px; border: 1px solid var(--gold); border-radius: 6px; text-align: center; font-size: 16px; line-height: 1.6; }
 .iv-content-note p { margin: 0; }
+.iv-video-note { max-width: 680px; margin: 18px auto 0; padding: 14px 20px; border-left: 3px solid var(--gold); font-size: 16px; line-height: 1.6; }
+.iv-video-note p { margin: 0; }
 .iv-tech-note { font-style: italic; font-size: 14px; color: var(--white-dim); max-width: 620px; margin: 10px auto 0; text-align: center; line-height: 1.55; }
 
 /* Zelle tap-to-copy (tips/donations) */
