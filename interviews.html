@@ -47,10 +47,15 @@ description: "Alien-Nation Interviews: one-on-one conversations with poets about
   {% assign eps = site.categories['interviews'] %}
   {% if eps and eps.size > 0 %}
   {% assign convos = eps | group_by: "interview" %}
+  {% comment %}Conversations with "pinned: true" on their first part stay at the top; the rest follow, newest first. Transmission numbers go by the first part's date, so they never change.{% endcomment %}
+  {% for pass in (1..2) %}
   {% for c in convos %}
   {% assign parts = c.items | sort: "part" %}{% assign first = parts | first %}
+  {% assign slot = 2 %}{% if first.pinned %}{% assign slot = 1 %}{% endif %}
+  {% if slot == pass %}
+  {% assign tnum = 0 %}{% for o in convos %}{% assign ofirst = o.items | sort: "part" | first %}{% if ofirst.date <= first.date %}{% assign tnum = tnum | plus: 1 %}{% endif %}{% endfor %}
   <div class="iv-convo">
-    <p class="kicker"><span class="ani-dot"></span>Transmission {{ forloop.rindex | prepend: '0' | slice: -2, 2 }}{% if first.recorded %} · Recorded {{ first.recorded | date: '%B %-d, %Y' }}{% endif %}</p>
+    <p class="kicker"><span class="ani-dot"></span>Transmission {{ tnum | prepend: '0' | slice: -2, 2 }}{% if first.recorded %} · Recorded {{ first.recorded | date: '%B %-d, %Y' }}{% endif %}</p>
     <h3 class="iv-convo-guest">{{ first.guest }}</h3>
     {% if first.guest_note %}<p class="iv-convo-note">{{ first.guest_note }}{% if first.guest_url %} · <a href="{{ first.guest_url }}" target="_blank" rel="noopener">{{ first.guest_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}</p>{% endif %}
     {% assign noted = parts | where_exp: "p", "p.tech_note" %}{% if noted.size > 0 %}<p class="iv-tech-note">A few early Wi-Fi hiccups in this one (the video freezes for a moment in Parts 1 and 2), but the conversation was too good not to share.</p>{% endif %}
@@ -66,6 +71,8 @@ description: "Alien-Nation Interviews: one-on-one conversations with poets about
       {% endfor %}
     </div>
   </div>
+  {% endif %}
+  {% endfor %}
   {% endfor %}
   {% else %}
   <div class="ani-empty">
