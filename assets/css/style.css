@@ -297,6 +297,14 @@ h1, h2, h3 { font-family: var(--serif); color: var(--white); font-weight: 600; l
 .guestbook-text { margin: 0 0 18px; color: var(--white-dim); }
 #fastcomments-widget { min-height: 120px; }
 
+/* Comments under every post */
+.post-comments { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.post-comments-box { min-height: 180px; }
+.comment-jump { margin: 16px 0 0; }
+.comment-jump a { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; color: #d9d6cf; background: #151515; border: 1px solid #c9a227; border-radius: 999px; padding: 6px 14px; }
+.comment-jump svg { width: 17px; height: 17px; color: #c9a227; }
+.comment-jump a:hover, .comment-jump a:focus-visible { color: #e2c56b; border-color: #e2c56b; }
+
 /* Follow (home) */
 .follow { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .follow-text { margin: 0 0 16px; }
