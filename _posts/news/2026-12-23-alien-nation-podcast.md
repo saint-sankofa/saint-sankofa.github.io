@@ -66,7 +66,7 @@ His interview comes in four episodes as well:
 
 ## Then the host takes the other chair
 
-The conversation with Stockholm poet Nima Shams is headed to the podcast, too, in seven episodes. In that one, Shams asks the questions and the host answers them, about his mother, his faith, and his forthcoming poetry memoir, *Outside of Honor*. You can [read the story of that interview](/news/nima-shams-interview/) now.
+The conversation with Stockholm poet Nima Shams is on the podcast now, too. The first two of its seven episodes are up, and the rest are on the way. In that one, Shams asks the questions and the host answers them, about his mother, his faith, and his forthcoming poetry memoir, *Outside of Honor*. You can [read the story of that interview](/news/nima-shams-interview/) now.
 
 ## When and where to listen
 
