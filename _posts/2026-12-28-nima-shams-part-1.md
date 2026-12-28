@@ -10,6 +10,7 @@ guest: Nima Shams
 guest_note: "Stockholm poet, sitting in the host's chair (@waterthelight)"
 recorded: 2026-12-22
 part: 1
+pinned: true
 parts: 5
 video_note: "**A note about this video:** We had issues with the video feed in the very beginning portion of this interview, so what you're seeing here picks up midway through, when those issues were resolved. For the full beginning, head over to the [Alien Nation podcast on Spotify](https://open.spotify.com/show/0GRntWpkaJGHgHczfwQUND)."
 description: "Alien-Nation Interviews with Nima Shams, Part 1 of 5: When You Love a Man. A conversation about Outside of Honor."
