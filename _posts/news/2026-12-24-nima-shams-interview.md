@@ -138,7 +138,7 @@ Before they sign off, he thanks his friend for such thoughtful questions and say
 
 ## Watch and listen
 
-The conversation comes to YouTube in five parts and to the Alien Nation podcast in seven episodes. The podcast includes the opening stretch, with the dragonflies and the story of his name, which isn't in the video. Find both through [Alien-Nation Interviews](/interviews/).
+The conversation comes to YouTube in five parts and to the Alien Nation podcast in seven episodes. The podcast includes the opening stretch, with the dragonflies and the story of his name, which isn't in the video. [Watch Part 1, "When You Love a Man,"](/interviews/nima-shams/when-you-love-a-man/) now, and find the rest through [Alien-Nation Interviews](/interviews/) as they arrive.
 
 *Please note: Part 4 on YouTube and episode 6 of the podcast, both titled "The Quilt," discuss childhood sexual abuse. In the U.S., RAINN is available 24/7 at 800-656-4673 or [rainn.org](https://rainn.org).*
 
