@@ -36,7 +36,7 @@ layout: default
     {% include bunny.html id=page.bunny title=page.title vertical=page.vertical %}
   {% endif %}
   {% if page.video %}
-    <div class="video-frame video-frame--vertical video-frame--native">
+    <div class="video-frame{% unless page.vertical == false %} video-frame--vertical{% endunless %} video-frame--native">
       <video src="{{ page.video | relative_url }}"{% if page.poster %} poster="{{ page.poster | relative_url }}"{% endif %} controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" title="{{ page.title | escape }}"></video>
     </div>
   {% endif %}
